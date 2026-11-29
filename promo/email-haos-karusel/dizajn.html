@@ -20,14 +20,18 @@
 * { box-sizing: border-box; margin: 0; }
 body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
 .slide { position: relative; overflow: hidden; background: var(--ljubicasta); width: 1080px; height: 1440px; }
-.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; z-index: 3; }
+.podnozje { position: absolute; left: 0; right: 0; top: 1250px; bottom: 0; background: #35275a; z-index: 2; }
+.podnozje::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }
+.dno { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); z-index: 3; }
+.dno b { color: #fff; font-weight: 700; }
 .nb { white-space: nowrap; }
 
-/* Sadržaj na sredini slajda (malo iznad, zbog loga) */
-.sredina { position: absolute; left: 0; right: 0; top: 0; bottom: 120px; display: flex; flex-direction: column; justify-content: center; }
+/* Sadržaj na sredini prostora iznad poda */
+.sredina { position: absolute; left: 0; right: 0; top: 0; bottom: 190px; display: flex; flex-direction: column; justify-content: center; }
 
 /* 2: primljen e-mail */
-.mail { margin: 0 64px; padding: 64px 68px 72px; background: #fff; border-radius: 44px; color: var(--tinta);
+.mail { margin: 0 64px; padding: 56px 68px 64px; background: #fff; border-radius: 44px; color: var(--tinta);
 	box-shadow: 0 40px 90px rgba(16, 8, 36, .5), 0 6px 16px rgba(16, 8, 36, .25); }
 .predmet { font-size: 56px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
 .od { display: flex; align-items: center; gap: 24px; margin-top: 40px; }
@@ -35,7 +39,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; }
 .ime { flex: 1 1 auto; font-size: 40px; font-weight: 700; }
 .kad { flex: 0 0 auto; font-size: 30px; color: rgba(20, 20, 20, .5); }
-.tijelo { margin-top: 40px; padding-top: 40px; border-top: 2px solid var(--siva); font-size: 44px; line-height: 1.36; color: rgba(20, 20, 20, .88); text-wrap: pretty; }
+.tijelo { margin-top: 36px; padding-top: 36px; border-top: 2px solid var(--siva); font-size: 42px; line-height: 1.36; color: rgba(20, 20, 20, .88); text-wrap: pretty; }
 
 /* 3: podebljana rečenica + tekst */
 .uvod { margin: 0 96px; font-size: 70px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
@@ -47,10 +51,10 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .poziv p { margin-top: 32px; font-size: 40px; line-height: 1.3; color: rgba(255, 255, 255, .72); }
 .poziv p b { color: #fff; font-weight: 700; }
 
-.stupac { position: absolute; left: 96px; top: 640px; width: 700px; display: flex; flex-direction: column; gap: 16px; }
-.m { position: relative; height: 112px; border-radius: 22px; background: #4a3d6e; --sk: rgba(255, 255, 255, .24); }
-.m::before { content: ""; position: absolute; left: 32px; top: 38px; width: 16px; height: 16px; border-radius: 50%; background: var(--sk); }
-.m::after { content: ""; position: absolute; left: 72px; top: 34px; width: var(--a, 220px); height: 14px; border-radius: 7px; background: var(--sk); box-shadow: 0 30px 0 -2px var(--sk); }
+.stupac { position: absolute; left: 96px; bottom: 190px; width: 700px; display: flex; flex-direction: column; gap: 14px; }
+.m { position: relative; height: 104px; border-radius: 20px; background: #4a3d6e; --sk: rgba(255, 255, 255, .24); }
+.m::before { content: ""; position: absolute; left: 30px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: var(--sk); }
+.m::after { content: ""; position: absolute; left: 70px; top: 30px; width: var(--a, 220px); height: 14px; border-radius: 7px; background: var(--sk); box-shadow: 0 28px 0 -2px var(--sk); }
 .m.o { background: var(--narandza); --sk: rgba(255, 255, 255, .62); transform: translateX(150px); box-shadow: 0 26px 56px rgba(16, 8, 36, .5); }
 </style>
 </head>
@@ -65,6 +69,8 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 			<p class="tijelo">Otvoriti školski <span class="nb">e-mail</span> nekada je značilo provjeriti postoji li neka važna informacija. Danas to ponekad više liči na otvaranje još jedne nastavne jedinice koju nismo planirali učiti. Između obavijesti o predstojećim testovima, zadacima, rokovima i promjenama rasporeda, tu su i ankete, upitnici, molbe za učešće u istraživanjima i obavijesti o aktivnostima koje se možda uopće ne odnose na naš razred.</p>
 		</div>
 	</div>
+	<div class="podnozje"></div>
+	<p class="dno">Piše: <b>Uma Veladžić</b></p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
@@ -74,6 +80,8 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 		<p class="uvod">Problem nije u&nbsp;tome što informacije postoje, već u&nbsp;tome što sve one, bez obzira na svoju važnost, često dobijaju jednako mjesto u&nbsp;našoj pažnji.</p>
 		<p class="tekst">Možda nam ne treba manje <span class="nb">e-mailova.</span> Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.</p>
 	</div>
+	<div class="podnozje"></div>
+	<p class="dno">Piše: <b>Uma Veladžić</b></p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
@@ -90,6 +98,8 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 		<div class="m" style="--a: 230px"></div>
 		<div class="m" style="--a: 170px"></div>
 	</div>
+	<div class="podnozje"></div>
+	<p class="dno">Piše: <b>Uma Veladžić</b></p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
