@@ -5,9 +5,11 @@
 <title>DP: Treba li nam bolja organizacija e-mailova? (karusel)</title>
 <!--
 	Karusel od 4 slajda za tekst Ume Veladžić (Mišljenje). Slajd 1 je animirani cover u promo/email-haos/,
-	ovdje su slajdovi 2–4. Dizajn je samo posuda za tekst: odlomci su doslovno iz članka.
-	2) dvije rečenice u kartici maila iz videa   3) odlomak kao čist tekst-slajd   4) poziv da se pročita cijeli tekst
-	render.mjs pravi email-haos-karusel-1.png … -3.png (to su slajdovi 2, 3 i 4), u 2x.
+	ovdje su slajdovi 2–4: klasični citati (veliki „ , rečenica u Lato Bold, “ na kraju).
+	Samo doslovne, cijele rečenice iz teksta.
+	Izvor citata je kartica maila iz videa (pošiljalac: autorica, predmet: naslov teksta).
+	Kroz karusel se kartica ispravlja: nakrivljena (haos iz videa) → ravna na zadnjem slajdu (svaki mail na svom mjestu).
+	render.mjs pravi email-haos-karusel-1.png … -3.png (slajdovi 2, 3, 4), u 2x.
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
@@ -21,60 +23,65 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
 .nb { white-space: nowrap; }
 
-/* Kartica maila iz videa: bijela, zaobljena, ljubičasta tačka, podebljan pošiljalac */
-.kartica { position: absolute; left: 96px; right: 96px; top: 690px; transform: translateY(-50%);
-	padding: 56px 60px 68px 84px; background: #fff; border-radius: 30px; color: var(--tinta);
-	box-shadow: 0 30px 70px rgba(16, 8, 36, .45), 0 4px 12px rgba(16, 8, 36, .28); }
-.kartica .tacka { position: absolute; left: 48px; top: 72px; width: 20px; height: 20px; border-radius: 50%; background: var(--ljubicasta); }
-.kartica .ko { font-size: 44px; font-weight: 700; }
-.kartica .sta { margin-top: 30px; font-size: 48px; line-height: 1.36; color: rgba(20, 20, 20, .82); text-wrap: pretty; }
-.kartica .sta b { color: var(--ljubicasta); font-weight: 700; }
+/* Citat: blok centriran po visini, poravnat lijevo na 96 px */
+.blok { position: absolute; left: 96px; right: 96px; top: 0; bottom: 120px; display: flex; flex-direction: column; justify-content: center; }
+.navod { height: 170px; font-size: 440px; font-weight: 700; line-height: 1; margin-left: -14px; position: relative; }
+.navod span { position: absolute; left: 0; bottom: -6px; }
+.citat { margin-top: 44px; font-size: 76px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.citat .r { display: block; }
+.citat .r + .r { margin-top: 0.34em; }
 
-/* Tekst-slajd */
-.tekst { position: absolute; left: 96px; right: 96px; top: 150px; font-size: 52px; line-height: 1.34; letter-spacing: -0.005em; text-wrap: pretty; }
+/* Izvor: kartica maila iz videa (720×150 × 0.8, isti crtež) */
+.kartica { position: relative; margin-top: 76px; width: 720px; height: 150px; border-radius: 18px; background: #fff; color: var(--tinta);
+	box-shadow: 0 16px 40px rgba(16, 8, 36, .45); transform-origin: 30% 50%; }
+.kartica .t { position: absolute; left: 31px; top: 42px; width: 18px; height: 18px; border-radius: 50%; background: var(--ljubicasta); }
+.kartica .ko { position: absolute; left: 68px; top: 28px; right: 34px; font-size: 38px; font-weight: 700; white-space: nowrap; }
+.kartica .sta { position: absolute; left: 68px; top: 84px; right: 34px; font-size: 31px; color: rgba(20, 20, 20, .68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.link { margin-top: 44px; font-size: 30px; color: rgba(255, 255, 255, .82); }
+.link b { color: #fff; font-weight: 700; }
 </style>
 </head>
 <body>
 
-<!-- 2: otvaranje teksta, u kartici -->
+<!-- 2 -->
 <section class="slide">
-	<div class="kartica">
-		<span class="tacka"></span>
-		<div class="ko">Uma Veladžić</div>
-		<p class="sta">Otvoriti školski <span class="nb">e-mail</span> nekada je značilo provjeriti postoji li neka važna informacija. Danas to ponekad više liči na otvaranje još jedne nastavne jedinice koju nismo planirali učiti.</p>
+	<div class="blok">
+		<div class="navod"><span>„</span></div>
+		<p class="citat">Problem nije u tome što informacije postoje, već u tome što sve one, bez obzira na svoju važnost, često dobijaju jednako mjesto u našoj pažnji.“</p>
+		<div class="kartica" style="transform: rotate(-5deg)"><span class="t"></span><div class="ko">Uma Veladžić</div><div class="sta">Treba li nam bolja organizacija e-mailova?</div></div>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 3: prijedlog, čist tekst -->
+<!-- 3 -->
 <section class="slide">
-	<p class="tekst">Zamislimo inbox u kojem odmah možemo prepoznati šta zahtijeva našu pažnju, šta je važno za naš školski rad, a šta predstavlja dodatnu mogućnost za učešće. Obavijesti o obavezama ne bi trebale biti izgubljene među desetinama drugih poruka. Možda bi nam čak i jednostavna podjela na hitne i informativne obavijesti napravila značajnu razliku.</p>
+	<div class="blok">
+		<div class="navod"><span>„</span></div>
+		<p class="citat">Ako je anketa namijenjena učenicima četvrtih razreda ili određenoj grupi učenika, zašto bi nužno morala stići do svakog učenika u školi?“</p>
+		<div class="kartica" style="transform: rotate(2.5deg)"><span class="t"></span><div class="ko">Uma Veladžić</div><div class="sta">Treba li nam bolja organizacija e-mailova?</div></div>
+	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 4: poziv na cijeli tekst -->
+<!-- 4 -->
 <section class="slide">
-	<div class="kartica">
-		<span class="tacka"></span>
-		<div class="ko">Druga perspektiva</div>
-		<p class="sta">Pročitajte cijeli tekst na <b>drugaperspektiva.org</b></p>
+	<div class="blok">
+		<div class="navod"><span>„</span></div>
+		<p class="citat"><span class="r">Možda nam ne treba manje <span class="nb">e-mailova.</span></span><span class="r">Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.“</span></p>
+		<div class="kartica"><span class="t"></span><div class="ko">Uma Veladžić</div><div class="sta">Treba li nam bolja organizacija e-mailova?</div></div>
+		<p class="link">Cijeli tekst na <b>drugaperspektiva.org</b></p>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
 <script>
-/* Bosanska tipografija: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
+/* Jednoslovne riječi vezane za sljedeću (navodnici su već upisani ručno). */
 (function () {
 	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 	var n;
 	while ((n = walker.nextNode())) {
 		if (n.parentNode.closest('script, style')) continue;
-		n.nodeValue = n.nodeValue
-			.replace(/\.\.\./g, '…')
-			.replace(/(^|[\s (\[])["“”″˝]/g, '$1„')
-			.replace(/["“”″˝]/g, '“')
-			.replace(/ - /g, ' – ')
-			.replace(/(?<=^|[\s („])([aiouskvzAIOUSKVZ]) +/g, '$1 ');
+		n.nodeValue = n.nodeValue.replace(/(?<=^|[\s („])([aiouskvzAIOUSKVZ]) +/g, '$1 ');
 	}
 })();
 </script>
