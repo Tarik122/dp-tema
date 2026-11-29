@@ -5,70 +5,71 @@
 <title>DP: Treba li nam bolja organizacija e-mailova? (karusel)</title>
 <!--
 	Karusel od 4 slajda za tekst Ume Veladžić (Mišljenje). Slajd 1 je animirani cover u promo/email-haos/,
-	ovdje su slajdovi 2–4. Citat je postavljen kao inbox: svaki red citata je jedan red između tankih linija
-	(kao u DP rasporedu), a jedan red je istaknut zaobljenom narandžastom trakom: onaj koji je važan.
-	Citati su doslovne cijele rečenice iz članka. Lista počinje na istoj visini na sva tri slajda.
-	render.mjs pravi email-haos-karusel-1.png … -3.png (slajdovi 2, 3, 4), u 2x.
+	ovdje su slajdovi 2–4, sva tri sa sadržajem vertikalno na sredini:
+	  2) u čemu je problem (njene riječi iz teksta, bez ičega drugog)
+	  3) primljen e-mail u zaobljenoj bijeloj kartici na sredini; tijelo maila je citat iz članka
+	  4) poziv da se pročita cijeli tekst na sajtu
+	Sav tekst je doslovno iz članka. render.mjs pravi email-haos-karusel-1.png … -3.png (slajdovi 2, 3, 4), u 2x.
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
 @font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
 
-:root { --ljubicasta: #402f65; --narandza: #ee8031; }
+:root { --ljubicasta: #402f65; --tinta: #141414; --siva: #ebebee; }
 
 * { box-sizing: border-box; margin: 0; }
 body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
 .slide { position: relative; overflow: hidden; background: var(--ljubicasta); width: 1080px; height: 1440px; }
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+.nb { white-space: nowrap; }
 
-/* Inbox-citat */
-.lista { position: absolute; left: 64px; right: 64px; top: 290px; }
-.red { display: flex; align-items: center; height: 150px; padding-left: 32px; white-space: nowrap;
-	font-size: 66px; font-weight: 700; letter-spacing: -0.022em; border-top: 2px solid rgba(255, 255, 255, .24); }
-.red:first-child { border-top-color: transparent; }
-.red.o { text-indent: -0.41em; }
-.red.vazno { background: var(--narandza); border-radius: 30px; border-top-color: transparent; }
-.red.vazno + .red { border-top-color: transparent; }
-.red.tiho { font-weight: 400; color: rgba(255, 255, 255, .72); }
-.ko { margin: 44px 0 0 32px; font-size: 30px; color: rgba(255, 255, 255, .72); }
-.ko b { color: #fff; font-weight: 700; }
+/* Sadržaj na sredini slajda (malo iznad, zbog loga) */
+.sredina { position: absolute; left: 0; right: 0; top: 0; bottom: 100px; display: flex; flex-direction: column; justify-content: center; }
+
+/* 2 i 4: tekst */
+.tekst { margin: 0 96px; font-size: 70px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.sub { margin: 32px 96px 0; font-size: 40px; line-height: 1.3; color: rgba(255, 255, 255, .72); }
+.sub b { color: #fff; font-weight: 700; }
+
+/* 3: primljen e-mail */
+.mail { margin: 0 72px; padding: 68px 72px 76px; background: #fff; border-radius: 44px; color: var(--tinta);
+	box-shadow: 0 40px 90px rgba(16, 8, 36, .5), 0 6px 16px rgba(16, 8, 36, .25); }
+.predmet { font-size: 56px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.od { display: flex; align-items: center; gap: 24px; margin-top: 44px; }
+.avatar { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%; background: var(--ljubicasta); color: #fff;
+	display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; }
+.ime { flex: 1 1 auto; font-size: 40px; font-weight: 700; }
+.kad { flex: 0 0 auto; font-size: 30px; color: rgba(20, 20, 20, .5); }
+.tijelo { margin-top: 44px; padding-top: 44px; border-top: 2px solid var(--siva); font-size: 52px; line-height: 1.36; color: rgba(20, 20, 20, .88); text-wrap: pretty; }
 </style>
 </head>
 <body>
 
-<!-- 2 -->
+<!-- 2: u čemu je problem -->
 <section class="slide">
-	<div class="lista">
-		<div class="red o">„Ako je anketa namijenjena</div>
-		<div class="red">učenicima četvrtih razreda</div>
-		<div class="red">ili određenoj grupi učenika,</div>
-		<div class="red">zašto bi nužno morala stići</div>
-		<div class="red vazno">do svakog učenika u školi?“</div>
-		<p class="ko"><b>Uma Veladžić,</b> I-2</p>
+	<div class="sredina">
+		<p class="tekst">Problem nije u&nbsp;tome što informacije postoje, već u&nbsp;tome što sve one, bez obzira na svoju važnost, često dobijaju jednako mjesto u&nbsp;našoj pažnji.</p>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 3 -->
+<!-- 3: primljen e-mail s citatom -->
 <section class="slide">
-	<div class="lista">
-		<div class="red o">„Možda nam ne treba</div>
-		<div class="red">manje e-mailova.</div>
-		<div class="red">Možda nam samo treba</div>
-		<div class="red">da svaki e-mail zna</div>
-		<div class="red vazno">gdje mu je mjesto.“</div>
-		<p class="ko"><b>Uma Veladžić,</b> I-2</p>
+	<div class="sredina">
+		<div class="mail">
+			<h2 class="predmet">Treba li nam bolja organizacija <span class="nb">e-mailova?</span></h2>
+			<div class="od"><div class="avatar">UV</div><div class="ime">Uma Veladžić</div><div class="kad">10:15</div></div>
+			<p class="tijelo">Možda nam ne treba manje <span class="nb">e-mailova.</span> Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.</p>
+		</div>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 4 -->
+<!-- 4: poziv na cijeli tekst -->
 <section class="slide">
-	<div class="lista">
-		<div class="red">Cijeli tekst je objavljen</div>
-		<div class="red">na stranici Druge perspektive</div>
-		<div class="red vazno">drugaperspektiva.org</div>
-		<div class="red tiho">u rubrici Mišljenje</div>
+	<div class="sredina">
+		<p class="tekst">Cijeli tekst je objavljen na stranici Druge perspektive</p>
+		<p class="sub"><b>drugaperspektiva.org,</b> u rubrici Mišljenje</p>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
