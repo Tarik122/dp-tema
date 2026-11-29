@@ -8,7 +8,7 @@
 	ovdje su slajdovi 2–4:
 	  2) primljen e-mail u velikoj zaobljenoj bijeloj kartici na sredini; tijelo maila je početak članka
 	  3) podebljana rečenica (u čemu je problem) i tekst ispod (njen odgovor)
-	  4) poziv da se pročita cijeli tekst, a ispod grafika: uredan stupac mailova iz kojeg je izvučen jedan, narandžasti
+	  4) poziv da se pročita cijeli tekst; uz podnožje vire vrhovi mailova s kraja videa (mali detalj)
 	Sav tekst je doslovno iz članka. render.mjs pravi email-haos-karusel-1.png … -3.png (slajdovi 2, 3, 4), u 2x.
 -->
 <style>
@@ -53,11 +53,13 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .poziv p { margin-top: 32px; font-size: 40px; line-height: 1.3; color: rgba(255, 255, 255, .72); }
 .poziv p b { color: #fff; font-weight: 700; }
 
-.stupac { position: absolute; left: 96px; bottom: 190px; width: 700px; display: flex; flex-direction: column; gap: 14px; }
-.m { position: relative; height: 104px; border-radius: 20px; background: #4a3d6e; --sk: rgba(255, 255, 255, .24); }
-.m::before { content: ""; position: absolute; left: 30px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: var(--sk); }
-.m::after { content: ""; position: absolute; left: 70px; top: 30px; width: var(--a, 220px); height: 14px; border-radius: 7px; background: var(--sk); box-shadow: 0 28px 0 -2px var(--sk); }
-.m.o { background: var(--narandza); --sk: rgba(255, 255, 255, .62); transform: translateX(150px); box-shadow: 0 26px 56px rgba(16, 8, 36, .5); }
+/* Detalj s kraja videa: vrhovi mailova viri iznad poda (isti crtež kartice kao u videu, 576×120) */
+.kartica { position: absolute; width: 576px; height: 120px; border-radius: 14px; background: #fff; color: var(--tinta);
+	box-shadow: 0 13px 32px rgba(16, 8, 36, .45); z-index: 1; }
+.kartica .t { position: absolute; left: 25px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: var(--ljubicasta); }
+.kartica .ko { position: absolute; left: 54px; top: 22px; right: 120px; font-size: 30px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kartica .kad { position: absolute; right: 27px; top: 29px; font-size: 21px; color: rgba(20, 20, 20, .5); }
+.kartica .sta { position: absolute; left: 54px; top: 66px; right: 27px; font-size: 25px; color: rgba(20, 20, 20, .68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -93,13 +95,9 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 		<h2>Cijeli tekst je objavljen na stranici Druge perspektive</h2>
 		<p><b>drugaperspektiva.org,</b> u rubrici Mišljenje</p>
 	</div>
-	<div class="stupac">
-		<div class="m" style="--a: 250px"></div>
-		<div class="m" style="--a: 190px"></div>
-		<div class="m o" style="--a: 280px"></div>
-		<div class="m" style="--a: 230px"></div>
-		<div class="m" style="--a: 170px"></div>
-	</div>
+	<div class="kartica" style="left: -70px; top: 1176px; transform: rotate(-6deg)"><span class="t"></span><div class="ko">Classroom</div><div class="kad">08:52</div><div class="sta">Rok za predaju: 23:59</div></div>
+	<div class="kartica" style="left: 250px; top: 1160px; transform: rotate(3deg)"><span class="t"></span><div class="ko">Anketa iz sociologije</div><div class="kad">09:03</div><div class="sta">Google forma</div></div>
+	<div class="kartica" style="left: 600px; top: 1184px; transform: rotate(-8deg)"><span class="t"></span><div class="ko">Volontiranje</div><div class="kad">09:09</div><div class="sta">Poziv na volontiranje</div></div>
 	<div class="podnozje"></div>
 	<p class="dno">Piše: <b>Uma Veladžić</b></p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
