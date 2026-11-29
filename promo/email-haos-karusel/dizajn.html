@@ -4,18 +4,14 @@
 <meta charset="utf-8">
 <title>DP: Treba li nam bolja organizacija e-mailova? (karusel)</title>
 <!--
-	Slajdovi 2–4 karusela za tekst Ume Veladžić (Mišljenje). Slajd 1 je animirani cover u promo/email-haos/.
-	Dizajn je samo posuda za tekst: svi odlomci su doslovno iz članka.
-	1) odlomak u kartici iz videa (isti izgled maila)
-	2) isti stil kao DP tekst-slajd: prva rečenica podebljana, ostalo ispod
-	3) zadnja rečenica, a ispod uredan stupac istih kartica iz videa (svaki mail na svom mjestu)
-	Slajd „Pročitajte cijeli tekst“ već postoji u dodatku DP objave, pa ga ovdje nema.
-	render.mjs pravi email-haos-karusel-1.png … -3.png (2x).
+	Karusel od 4 slajda za tekst Ume Veladžić (Mišljenje). Slajd 1 je animirani cover u promo/email-haos/,
+	ovdje su slajdovi 2–4. Dizajn je samo posuda za tekst: odlomci su doslovno iz članka.
+	2) dvije rečenice u kartici maila iz videa   3) odlomak kao čist tekst-slajd   4) poziv da se pročita cijeli tekst
+	render.mjs pravi email-haos-karusel-1.png … -3.png (to su slajdovi 2, 3 i 4), u 2x.
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
 @font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
-@font-face { font-family: "Lato"; font-weight: 900; src: url("../../dp-objave/assets/fonts/lato-900.woff2") format("woff2"); }
 
 :root { --ljubicasta: #402f65; --tinta: #141414; }
 
@@ -25,72 +21,44 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
 .nb { white-space: nowrap; }
 
-/* Kartica maila: isti izgled kao u videu (bijela, zaobljena, ljubičasta tačka, podebljan pošiljalac, siv sat) */
-.kartica { position: relative; background: #fff; border-radius: 28px; color: var(--tinta);
+/* Kartica maila iz videa: bijela, zaobljena, ljubičasta tačka, podebljan pošiljalac */
+.kartica { position: absolute; left: 96px; right: 96px; top: 690px; transform: translateY(-50%);
+	padding: 56px 60px 68px 84px; background: #fff; border-radius: 30px; color: var(--tinta);
 	box-shadow: 0 30px 70px rgba(16, 8, 36, .45), 0 4px 12px rgba(16, 8, 36, .28); }
-.kartica .tacka { position: absolute; left: 44px; width: 20px; height: 20px; border-radius: 50%; background: var(--ljubicasta); }
-.kartica .ko { font-weight: 700; }
-.kartica .kad { color: rgba(20, 20, 20, .5); }
-.kartica .sta { color: rgba(20, 20, 20, .8); }
+.kartica .tacka { position: absolute; left: 48px; top: 72px; width: 20px; height: 20px; border-radius: 50%; background: var(--ljubicasta); }
+.kartica .ko { font-size: 44px; font-weight: 700; }
+.kartica .sta { margin-top: 30px; font-size: 48px; line-height: 1.36; color: rgba(20, 20, 20, .82); text-wrap: pretty; }
+.kartica .sta b { color: var(--ljubicasta); font-weight: 700; }
 
-/* 1: odlomak u kartici */
-.s1 .kartica { position: absolute; left: 96px; right: 96px; top: 690px; transform: translateY(-50%); padding: 52px 56px 64px 76px; }
-.s1 .tacka { top: 70px; }
-.s1 .gore { display: flex; justify-content: space-between; align-items: baseline; }
-.s1 .ko { font-size: 44px; }
-.s1 .kad { font-size: 28px; }
-.s1 .sta { margin-top: 30px; font-size: 40px; line-height: 1.38; text-wrap: pretty; }
-
-/* 2: DP tekst-slajd */
-.s2 .blok { position: absolute; left: 96px; right: 96px; top: 150px; }
-.s2 .uvod { font-size: 60px; font-weight: 700; line-height: 1.12; letter-spacing: -0.018em; text-wrap: balance; }
-.s2 .tekst { margin-top: 40px; font-size: 42px; line-height: 1.38; color: rgba(255, 255, 255, .84); text-wrap: pretty; }
-
-/* 3: zadnja rečenica + uredan stupac kartica na "podu", kao na coveru */
-.s3 .izjava { position: absolute; left: 96px; right: 96px; top: 130px; font-size: 86px; font-weight: 900; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
-.s3 .rj { display: block; text-wrap: balance; }
-.s3 .rj + .rj { margin-top: 28px; }
-.s3 .pod { position: absolute; left: 0; right: 0; bottom: 190px; top: auto; height: 0; }
-.s3 .stupac { position: absolute; left: 96px; right: 96px; bottom: 190px; display: flex; flex-direction: column; gap: 18px; }
-.s3 .kartica { height: 150px; padding: 32px 40px 0 76px; }
-.s3 .tacka { top: 46px; }
-.s3 .gore { display: flex; justify-content: space-between; align-items: baseline; }
-.s3 .ko { font-size: 38px; }
-.s3 .kad { font-size: 26px; }
-.s3 .sta { margin-top: 8px; font-size: 31px; color: rgba(20, 20, 20, .68); }
-.s3 .podnozje { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: #35275a; border-top: 2px solid rgba(255, 255, 255, .34); }
+/* Tekst-slajd */
+.tekst { position: absolute; left: 96px; right: 96px; top: 150px; font-size: 52px; line-height: 1.34; letter-spacing: -0.005em; text-wrap: pretty; }
 </style>
 </head>
 <body>
 
-<!-- 1: otvaranje teksta, u kartici -->
-<section class="slide s1">
+<!-- 2: otvaranje teksta, u kartici -->
+<section class="slide">
 	<div class="kartica">
 		<span class="tacka"></span>
-		<div class="gore"><span class="ko">Uma Veladžić</span><span class="kad">09:15</span></div>
-		<p class="sta">Otvoriti školski <span class="nb">e-mail</span> nekada je značilo provjeriti postoji li neka važna informacija. Danas to ponekad više liči na otvaranje još jedne nastavne jedinice koju nismo planirali učiti. Između obavijesti o predstojećim testovima, zadacima, rokovima i promjenama rasporeda, tu su i ankete, upitnici, molbe za učešće u istraživanjima i obavijesti o aktivnostima koje se možda uopće ne odnose na naš razred.</p>
+		<div class="ko">Uma Veladžić</div>
+		<p class="sta">Otvoriti školski <span class="nb">e-mail</span> nekada je značilo provjeriti postoji li neka važna informacija. Danas to ponekad više liči na otvaranje još jedne nastavne jedinice koju nismo planirali učiti.</p>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 2: prijedlog, tekst-slajd -->
-<section class="slide s2">
-	<div class="blok">
-		<p class="uvod">Zamislimo inbox u kojem odmah možemo prepoznati šta zahtijeva našu pažnju, šta je važno za naš školski rad, a šta predstavlja dodatnu mogućnost za učešće.</p>
-		<p class="tekst">Obavijesti o obavezama ne bi trebale biti izgubljene među desetinama drugih poruka. Možda bi nam čak i jednostavna podjela na hitne i informativne obavijesti napravila značajnu razliku.</p>
-	</div>
+<!-- 3: prijedlog, čist tekst -->
+<section class="slide">
+	<p class="tekst">Zamislimo inbox u kojem odmah možemo prepoznati šta zahtijeva našu pažnju, šta je važno za naš školski rad, a šta predstavlja dodatnu mogućnost za učešće. Obavijesti o obavezama ne bi trebale biti izgubljene među desetinama drugih poruka. Možda bi nam čak i jednostavna podjela na hitne i informativne obavijesti napravila značajnu razliku.</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 3: zadnja rečenica, svaki mail na svom mjestu -->
-<section class="slide s3">
-	<p class="izjava"><span class="rj">Možda nam ne treba manje <span class="nb">e-mailova.</span></span><span class="rj">Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.</span></p>
-	<div class="stupac">
-		<div class="kartica"><span class="tacka"></span><div class="gore"><span class="ko">Profesorica matematike</span><span class="kad">08:56</span></div><p class="sta">Test se pomjera za četvrtak</p></div>
-		<div class="kartica"><span class="tacka"></span><div class="gore"><span class="ko">Sekretarijat</span><span class="kad">08:41</span></div><p class="sta">Promjena rasporeda časova</p></div>
-		<div class="kartica"><span class="tacka"></span><div class="gore"><span class="ko">Classroom</span><span class="kad">07:12</span></div><p class="sta">Rok za predaju: 23:59</p></div>
+<!-- 4: poziv na cijeli tekst -->
+<section class="slide">
+	<div class="kartica">
+		<span class="tacka"></span>
+		<div class="ko">Druga perspektiva</div>
+		<p class="sta">Pročitajte cijeli tekst na <b>drugaperspektiva.org</b></p>
 	</div>
-	<div class="podnozje"></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
@@ -102,12 +70,12 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	while ((n = walker.nextNode())) {
 		if (n.parentNode.closest('script, style')) continue;
 		n.nodeValue = n.nodeValue
-			.replace(/\.\.\./g, '\u2026')
-			.replace(/(^|[\s\u00a0(\[])["\u201c\u201d\u2033\u02dd]/g, '$1\u201e')
-			.replace(/["\u201c\u201d\u2033\u02dd]/g, '\u201c')
-			.replace(/ - /g, ' \u2013 ')
-			.replace(/(?<=^|[\s\u00a0(\u201e])([aiouskvzAIOUSKVZ]) +/g, '$1\u00a0');
-		}
+			.replace(/\.\.\./g, '…')
+			.replace(/(^|[\s (\[])["“”″˝]/g, '$1„')
+			.replace(/["“”″˝]/g, '“')
+			.replace(/ - /g, ' – ')
+			.replace(/(?<=^|[\s („])([aiouskvzAIOUSKVZ]) +/g, '$1 ');
+	}
 })();
 </script>
 </body>
