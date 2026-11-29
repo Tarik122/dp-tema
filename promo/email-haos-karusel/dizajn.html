@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>DP: Treba li nam bolja organizacija e-mailova? (karusel)</title>
+<!--
+	Slajdovi 2–4 karusela za tekst Ume Veladžić (Mišljenje). Slajd 1 je animirani cover u promo/email-haos/.
+	1) inbox: ankete, a jedini važan mail (rok za zadaću) zakopan je među njima
+	2) tekst: šta autorica predlaže
+	3) kraj: njena zadnja rečenica i jedan miran mail od DP-a s linkom na cijeli tekst
+	render.mjs pravi email-haos-karusel-1.png … -3.png (2x).
+-->
+<style>
+@font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("../../dp-objave/assets/fonts/lato-900.woff2") format("woff2"); }
+
+:root {
+	--plava: #5271fe;
+	--narandza: #ee8031;
+	--tinta: #141414;
+	--ljubicasta: #402f65;
+	--linija: rgba(255, 255, 255, 0.24);
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
+.slide { position: relative; overflow: hidden; background: var(--ljubicasta); }
+.post { width: 1080px; height: 1440px; }
+.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+
+.naslov { font-size: 64px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.tekst { font-size: 40px; line-height: 1.38; color: rgba(255, 255, 255, .84); text-wrap: pretty; }
+
+/* ---- 1: inbox ---- */
+.inbox { position: absolute; left: 0; right: 0; top: -38px; }
+.red { position: relative; height: 128px; padding: 22px 96px 0; border-bottom: 2px solid var(--linija); }
+.red .gore { display: flex; align-items: baseline; gap: 24px; }
+.red .ko { flex: 1 1 auto; font-size: 38px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.red .kad { flex: 0 0 auto; font-size: 28px; color: rgba(255, 255, 255, .55); font-variant-numeric: tabular-nums; }
+.red .sta { margin-top: 6px; font-size: 32px; color: rgba(255, 255, 255, .66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.red::before { content: ""; position: absolute; left: 44px; top: 42px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.red.procitano::before { display: none; }
+.red.procitano .ko { font-weight: 400; color: rgba(255, 255, 255, .72); }
+.red.vazno { background: var(--narandza); border-bottom-color: var(--narandza); }
+.red.vazno .sta, .red.vazno .kad { color: rgba(255, 255, 255, .94); }
+.inbox-dno { position: absolute; left: 96px; right: 200px; bottom: 72px; }
+.inbox-dno .tekst { margin-top: 22px; font-size: 34px; }
+
+/* ---- 2: tekst ---- */
+.prijedlog { position: absolute; left: 96px; right: 96px; top: 150px; }
+.prijedlog .tekst + .tekst { margin-top: 30px; }
+.prijedlog .naslov { margin-bottom: 48px; font-size: 76px; line-height: 1.03; }
+
+/* ---- 3: kraj ---- */
+.kraj { background: var(--plava); }
+.kraj .izjava { position: absolute; left: 96px; right: 96px; top: 150px; font-size: 106px; font-weight: 700; line-height: 1.03; letter-spacing: -0.022em; text-wrap: balance; }
+.mail { position: absolute; left: 64px; right: 64px; bottom: 236px; height: 252px; padding: 46px 48px 0 96px; background: #fff; border-radius: 22px; color: var(--tinta);
+	box-shadow: 0 34px 70px rgba(16, 24, 90, .38), 0 4px 10px rgba(16, 24, 90, .22); }
+.mail::before { content: ""; position: absolute; left: 44px; top: 66px; width: 22px; height: 22px; border-radius: 50%; background: var(--narandza); }
+.mail .gore { display: flex; align-items: baseline; justify-content: space-between; }
+.mail .ko { font-size: 46px; font-weight: 700; letter-spacing: -0.01em; }
+.mail .kad { font-size: 30px; color: rgba(20, 20, 20, .5); }
+.mail .sta { margin-top: 14px; font-size: 38px; color: rgba(20, 20, 20, .72); }
+.mail .link { margin-top: 6px; font-size: 38px; font-weight: 700; color: var(--ljubicasta); }
+</style>
+</head>
+<body>
+
+<!-- 1: inbox -->
+<section class="slide post">
+	<div class="inbox">
+		<div class="red"><div class="gore"><span class="ko">Digital design anketa</span><span class="kad">09:47</span></div><div class="sta">Google forma</div></div>
+		<div class="red"><div class="gore"><span class="ko">Poziv na volontiranje</span><span class="kad">09:46</span></div><div class="sta">Prijave za akciju u subotu</div></div>
+		<div class="red"><div class="gore"><span class="ko">Anketa za projekat iz geografije</span><span class="kad">09:45</span></div><div class="sta">Google forma</div></div>
+		<div class="red"><div class="gore"><span class="ko">Anketa iz sociologije</span><span class="kad">09:44</span></div><div class="sta">Još samo 20 odgovora nedostaje!</div></div>
+		<div class="red procitano"><div class="gore"><span class="ko">Upitnik za završni rad iz psihologije</span><span class="kad">09:43</span></div><div class="sta">Google forma</div></div>
+		<div class="red vazno"><div class="gore"><span class="ko">Classroom</span><span class="kad">09:42</span></div><div class="sta">Rok za predaju zadaće: danas do 23:59</div></div>
+		<div class="red"><div class="gore"><span class="ko">Digital design anketa</span><span class="kad">09:41</span></div><div class="sta">Podsjetnik: anketa se zatvara danas</div></div>
+		<div class="red"><div class="gore"><span class="ko">Istraživanje o navikama spavanja</span><span class="kad">09:40</span></div><div class="sta">Google forma</div></div>
+	</div>
+	<div class="inbox-dno">
+		<h2 class="naslov">Sve dobija jednako mjesto u našoj pažnji.</h2>
+		<p class="tekst">Obavijesti o testovima i rokovima gube se među desetinama anketa, upitnika i poziva.</p>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<!-- 2: tekst -->
+<section class="slide post">
+	<div class="prijedlog">
+		<h2 class="naslov">Anketa za četvrte razrede ne&nbsp;mora stići svakom učeniku.</h2>
+		<p class="tekst">Autorica predlaže da se ankete šalju samo onima kojima su namijenjene, a da učenici dobiju poseban e-mail za ankete, volontiranje i projekte.</p>
+		<p class="tekst">Glavni e-mail tako bi ostao za ono što određuje naš školski dan: testove, zadatke i rokove.</p>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<!-- 3: kraj -->
+<section class="slide post kraj">
+	<p class="izjava">Možda nam samo treba da svaki <span style="white-space: nowrap">e-mail</span> zna gdje mu je mjesto.</p>
+	<div class="mail">
+		<div class="gore"><span class="ko">Druga perspektiva</span><span class="kad">sada</span></div>
+		<div class="sta">Pročitajte cijeli tekst na</div>
+		<div class="link">drugaperspektiva.org</div>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<script>
+/* Bosanska tipografija: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
+(function () {
+	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	var n;
+	while ((n = walker.nextNode())) {
+		if (n.parentNode.closest('script, style')) continue;
+		n.nodeValue = n.nodeValue
+			.replace(/\.\.\./g, '…')
+			.replace(/(^|[\s(\[ ])["“”″˝]/g, '$1„')
+			.replace(/["“”″˝]/g, '“')
+			.replace(/ - /g, ' – ')
+			.replace(/(?<=^|[\s („])([aiouskvzAIOUSKVZ]) +/g, '$1 ');
+	}
+})();
+</script>
+</body>
+</html>
