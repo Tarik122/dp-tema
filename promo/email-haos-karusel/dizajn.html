@@ -30,6 +30,8 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 /* Sadržaj na sredini prostora iznad poda */
 .sredina { position: absolute; left: 0; right: 0; top: 0; bottom: 190px; display: flex; flex-direction: column; justify-content: center; }
 
+.sredina.gore { justify-content: flex-start; padding-top: 150px; }
+
 /* 2: primljen e-mail */
 .mail { margin: 0 64px; padding: 56px 68px 64px; background: #fff; border-radius: 44px; color: var(--tinta);
 	box-shadow: 0 40px 90px rgba(16, 8, 36, .5), 0 6px 16px rgba(16, 8, 36, .25); }
@@ -76,7 +78,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 
 <!-- 3: problem i odgovor -->
 <section class="slide">
-	<div class="sredina">
+	<div class="sredina gore">
 		<p class="uvod">Problem nije u&nbsp;tome što informacije postoje, već u&nbsp;tome što sve one, bez obzira na svoju važnost, često dobijaju jednako mjesto u&nbsp;našoj pažnji.</p>
 		<p class="tekst">Možda nam ne treba manje <span class="nb">e-mailova.</span> Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.</p>
 	</div>
