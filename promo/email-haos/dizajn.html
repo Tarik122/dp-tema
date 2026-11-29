@@ -7,7 +7,7 @@
 	Animirani cover u stilu naslovnica rubrike Mišljenje (ljubičasta pozadina, oznaka i naslov gore,
 	ravna ilustracija na liniji dolje). Ilustracija su mailovi: svaki novi iskoči u sredini i odgurne
 	ostale, sve brže, dok se prostor ne prenatrpa. Fizika: vlastita, meka (kartice se blago odguruju, bez tvrdih sudara). render.mjs pravi MP4 i PNG.
-	Ime autora: upiši ga u AUTOR ispod (prazno = podnaslov umjesto "Piše:").
+	Ime autora: upiši ga u AUTOR ispod (prazno = bez reda "Piše:").
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
@@ -16,10 +16,12 @@
 body { background: #777; font-family: "Lato", sans-serif; color: #fff; }
 .slide { position: relative; overflow: hidden; width: 1080px; height: 1440px; background: #402f65; }
 canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
-.gore { position: absolute; left: 96px; right: 96px; top: 120px; }
+.gore { position: absolute; left: 96px; right: 96px; top: 104px; }
 .oznaka { display: inline-block; padding: 0 0.45em; height: 1.45em; line-height: 1.45em; font-size: 38px; font-weight: 700; color: #fff; background: #141414; }
-.naslov { margin-top: 30px; font-size: 100px; font-weight: 700; line-height: 1.03; letter-spacing: -0.022em; }
-.pise { margin-top: 30px; font-size: 40px; line-height: 1.3; color: rgba(255,255,255,.72); }
+.naslov { margin-top: 28px; font-size: 92px; font-weight: 700; line-height: 1.03; letter-spacing: -0.022em; }
+.nb { white-space: nowrap; }
+.dek { margin-top: 26px; font-size: 38px; line-height: 1.3; color: rgba(255,255,255,.8); }
+.pise { margin-top: 18px; font-size: 32px; line-height: 1.3; color: rgba(255,255,255,.66); }
 .pise b { color: #fff; font-weight: 700; }
 .brojac { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255,255,255,.82); font-variant-numeric: tabular-nums; }
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
@@ -31,7 +33,8 @@ canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
 	<canvas id="c"></canvas>
 	<div class="gore">
 		<span class="oznaka">Mišljenje</span>
-		<h1 class="naslov">Digitalni haos u&nbsp;školskim klupama</h1>
+		<h1 class="naslov">Treba li nam bolja organizacija <span class="nb">e-mailova?</span></h1>
+		<p class="dek">Možda problem nije u&nbsp;broju anketa, već u&nbsp;načinu na koji do nas dolaze.</p>
 		<p class="pise" id="pise"></p>
 	</div>
 	<p class="brojac" id="brojac"></p>
@@ -41,9 +44,9 @@ canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
 <script>
 (function () {
 	var AUTOR = 'Uma Veladžić'; // npr. 'Ime Prezime'
-	document.getElementById('pise').innerHTML = AUTOR ? 'Piše: <b>' + AUTOR + '</b>' : 'Treba li nam bolja organizacija e-mailova?';
+	document.getElementById('pise').innerHTML = AUTOR ? 'Piše: <b>' + AUTOR + '</b>' : '';
 
-	var W = 1080, H = 1440, FPS = 30, FLOOR = 1198, CEIL = 610;
+	var W = 1080, H = 1440, FPS = 30, FLOOR = 1236, CEIL = 690;
 	var dpr = window.devicePixelRatio || 1;
 	var cv = document.getElementById('c'), ctx = cv.getContext('2d');
 	cv.width = W * dpr; cv.height = H * dpr;
@@ -77,7 +80,7 @@ canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
 	// ---- Meka fizika ----
 	// Kartice su pravougaonici koji se blago odguruju oprugom kad se približe (bez tvrdih sudara).
 	// Sudari ih samo guraju, ne okreću: svaka ima svoj mali nagib i lagano se njiše dok se kreće.
-	var CW = 720, CH = 150, R = 18, CX = W / 2, CY = 900;
+	var CW = 720, CH = 150, R = 18, CX = W / 2, CY = 960;
 	var SC = 0.8, PW = CW * SC, PH = CH * SC; // SC: veličina kartica (1 = 720×150)
 	var OVX = 0.56, OVY = 0.62; // koliko se kartice smiju preklopiti prije nego se počnu odgurivati
 	var GAP = 14;            // razmak koji kartice pokušavaju održati
