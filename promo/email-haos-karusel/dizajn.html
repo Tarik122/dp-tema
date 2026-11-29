@@ -5,77 +5,105 @@
 <title>DP: Treba li nam bolja organizacija e-mailova? (karusel)</title>
 <!--
 	Karusel od 4 slajda za tekst Ume Veladžić (Mišljenje). Slajd 1 je animirani cover u promo/email-haos/,
-	ovdje su slajdovi 2–4: klasični citati (veliki „ , rečenica u Lato Bold, “ na kraju).
-	Samo doslovne, cijele rečenice iz teksta.
-	Izvor citata je kartica maila iz videa (pošiljalac: autorica, predmet: naslov teksta).
-	Kroz karusel se kartica ispravlja: nakrivljena (haos iz videa) → ravna na zadnjem slajdu (svaki mail na svom mjestu).
+	ovdje su slajdovi 2–4, isti raspored kao u karuselu „Iz arhive“:
+	  – citat: narandžasta crta, rečenica u Lato Bold sa „ “ u tekstu, ispod ime autorice
+	  – ravna ilustracija bez teksta na podu (mailovi, kao knjige u „Iz arhive“), na zadnjem slajdu jedan narandžasti
+	  – isto podnožje kao na coveru (pod na 1250 px), s naslovom teksta
+	Citati su doslovne cijele rečenice iz članka.
 	render.mjs pravi email-haos-karusel-1.png … -3.png (slajdovi 2, 3, 4), u 2x.
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
 @font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
 
-:root { --ljubicasta: #402f65; --tinta: #141414; }
+:root { --ljubicasta: #402f65; --narandza: #ee8031; --pod: 1250px; }
 
 * { box-sizing: border-box; margin: 0; }
 body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
 .slide { position: relative; overflow: hidden; background: var(--ljubicasta); width: 1080px; height: 1440px; }
-.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
 .nb { white-space: nowrap; }
 
-/* Citat: blok centriran po visini, poravnat lijevo na 96 px */
-.blok { position: absolute; left: 96px; right: 96px; top: 0; bottom: 120px; display: flex; flex-direction: column; justify-content: center; }
-.navod { height: 170px; font-size: 440px; font-weight: 700; line-height: 1; margin-left: -14px; position: relative; }
-.navod span { position: absolute; left: 0; bottom: -6px; }
-.citat { margin-top: 44px; font-size: 76px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
-.citat .r { display: block; }
-.citat .r + .r { margin-top: 0.34em; }
+/* Citat */
+.blok { position: absolute; left: 96px; right: 96px; top: 150px; padding-left: 44px; border-left: 12px solid var(--narandza); }
+.citat { font-size: 68px; font-weight: 700; line-height: 1.05; letter-spacing: -0.022em; text-wrap: balance; }
+.ko { margin-top: 30px; font-size: 30px; color: rgba(255, 255, 255, .72); }
+.ko b { color: #fff; font-weight: 700; }
 
-/* Izvor: kartica maila iz videa (720×150 × 0.8, isti crtež) */
-.kartica { position: relative; margin-top: 76px; width: 720px; height: 150px; border-radius: 18px; background: #fff; color: var(--tinta);
-	box-shadow: 0 16px 40px rgba(16, 8, 36, .45); transform-origin: 30% 50%; }
-.kartica .t { position: absolute; left: 31px; top: 42px; width: 18px; height: 18px; border-radius: 50%; background: var(--ljubicasta); }
-.kartica .ko { position: absolute; left: 68px; top: 28px; right: 34px; font-size: 38px; font-weight: 700; white-space: nowrap; }
-.kartica .sta { position: absolute; left: 68px; top: 84px; right: 34px; font-size: 31px; color: rgba(20, 20, 20, .68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.link { margin-top: 44px; font-size: 30px; color: rgba(255, 255, 255, .82); }
-.link b { color: #fff; font-weight: 700; }
+/* Zadnji slajd */
+.poziv { position: absolute; left: 96px; right: 96px; top: 150px; }
+.poziv h2 { font-size: 60px; font-weight: 700; line-height: 1.05; letter-spacing: -0.022em; }
+.poziv p { margin-top: 28px; font-size: 40px; line-height: 1.3; color: rgba(255, 255, 255, .72); }
+
+/* Podnožje kao na coveru */
+.podnozje { position: absolute; left: 0; right: 0; top: var(--pod); bottom: 0; background: #35275a; }
+.podnozje::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }
+.dno { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); }
+.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+
+/* Ilustracija: ravni mailovi bez teksta, složeni u stupce na podu */
+.stupci { position: absolute; left: 0; right: 0; bottom: calc(1440px - var(--pod)); display: flex; align-items: flex-end; gap: 8px; padding: 0 4px; }
+.stupac { flex: 1 1 0; display: flex; flex-direction: column-reverse; gap: 8px; }
+.m { position: relative; height: 66px; border-radius: 9px; background: #4a3d6e; --sk: rgba(255, 255, 255, .22); }
+.m::before { content: ""; position: absolute; left: 18px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--sk); }
+.m::after { content: ""; position: absolute; left: 40px; top: 18px; width: 100px; height: 8px; border-radius: 4px; background: var(--sk); box-shadow: 0 20px 0 -1px var(--sk); }
+.m.w { background: #fff; --sk: rgba(64, 47, 101, .28); }
+.m.l { background: #a8a1bb; --sk: rgba(20, 20, 20, .2); }
+.m.k { background: #141414; --sk: rgba(255, 255, 255, .3); }
+.m.o { background: var(--narandza); --sk: rgba(255, 255, 255, .6); }
 </style>
 </head>
 <body>
 
-<!-- 2 -->
-<section class="slide">
+<!-- 2: pitanje -->
+<section class="slide" data-stupci="m,m,m|m,w,m,m|m,m|m,m,l|k,m,m">
 	<div class="blok">
-		<div class="navod"><span>„</span></div>
-		<p class="citat">Problem nije u tome što informacije postoje, već u tome što sve one, bez obzira na svoju važnost, često dobijaju jednako mjesto u našoj pažnji.“</p>
-		<div class="kartica" style="transform: rotate(-5deg)"><span class="t"></span><div class="ko">Uma Veladžić</div><div class="sta">Treba li nam bolja organizacija e-mailova?</div></div>
+		<p class="citat">„Ako je anketa namijenjena učenicima četvrtih razreda ili određenoj grupi učenika, zašto bi nužno morala stići do svakog učenika u školi?“</p>
+		<p class="ko"><b>Uma Veladžić,</b> I-2</p>
 	</div>
+	<div class="podnozje"></div>
+	<p class="dno">Treba li nam bolja organizacija e-mailova?</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 3 -->
-<section class="slide">
+<!-- 3: zadnja misao -->
+<section class="slide" data-stupci="m,m|m,m,m,m|m,w,m|m,m,m|l,m,m,m">
 	<div class="blok">
-		<div class="navod"><span>„</span></div>
-		<p class="citat">Ako je anketa namijenjena učenicima četvrtih razreda ili određenoj grupi učenika, zašto bi nužno morala stići do svakog učenika u školi?“</p>
-		<div class="kartica" style="transform: rotate(2.5deg)"><span class="t"></span><div class="ko">Uma Veladžić</div><div class="sta">Treba li nam bolja organizacija e-mailova?</div></div>
+		<p class="citat">„Možda nam ne treba manje <span class="nb">e-mailova.</span> Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.“</p>
+		<p class="ko"><b>Uma Veladžić,</b> I-2</p>
 	</div>
+	<div class="podnozje"></div>
+	<p class="dno">Treba li nam bolja organizacija e-mailova?</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<!-- 4 -->
-<section class="slide">
-	<div class="blok">
-		<div class="navod"><span>„</span></div>
-		<p class="citat"><span class="r">Možda nam ne treba manje <span class="nb">e-mailova.</span></span><span class="r">Možda nam samo treba da svaki <span class="nb">e-mail</span> zna gdje mu je mjesto.“</span></p>
-		<div class="kartica"><span class="t"></span><div class="ko">Uma Veladžić</div><div class="sta">Treba li nam bolja organizacija e-mailova?</div></div>
-		<p class="link">Cijeli tekst na <b>drugaperspektiva.org</b></p>
+<!-- 4: poziv na cijeli tekst -->
+<section class="slide" data-stupci="m,m,m|m,m,m,m|m,o,m|m,m|m,m,m">
+	<div class="poziv">
+		<h2>Cijeli tekst je objavljen na stranici Druge perspektive</h2>
+		<p>drugaperspektiva.org, u rubrici Mišljenje</p>
 	</div>
+	<div class="podnozje"></div>
+	<p class="dno">Treba li nam bolja organizacija e-mailova?</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
 <script>
-/* Jednoslovne riječi vezane za sljedeću (navodnici su već upisani ručno). */
+/* Stupci mailova na podu. Svako slovo je jedan mail: m običan, w bijeli, l svijetli, k crni, o narandžasti. */
+(function () {
+	document.querySelectorAll('[data-stupci]').forEach(function (s) {
+		var box = document.createElement('div');
+		box.className = 'stupci';
+		s.dataset.stupci.split('|').forEach(function (col) {
+			var c = document.createElement('div');
+			c.className = 'stupac';
+			col.split(',').forEach(function (t) { var m = document.createElement('div'); m.className = 'm ' + t; c.appendChild(m); });
+			box.appendChild(c);
+		});
+		s.insertBefore(box, s.querySelector('.podnozje'));
+	});
+})();
+
+/* Jednoslovne riječi vezane za sljedeću (navodnici su upisani ručno). */
 (function () {
 	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 	var n;
