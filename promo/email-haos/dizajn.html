@@ -21,7 +21,8 @@ canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
 .naslov { margin-top: 28px; font-size: 90px; font-weight: 700; line-height: 1.03; letter-spacing: -0.022em; }
 .nb { white-space: nowrap; }
 .dek { margin-top: 26px; font-size: 38px; line-height: 1.3; color: rgba(255,255,255,.8); }
-.pise { position: absolute; left: 96px; bottom: 92px; font-size: 36px; line-height: 1.3; color: rgba(255,255,255,.85); }
+.pise { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255,255,255,.82); }
+.pise b { color: #fff; font-weight: 700; }
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
 </style>
 </head>
@@ -41,7 +42,7 @@ canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
 <script>
 (function () {
 	var AUTOR = 'Uma Veladžić'; // npr. 'Ime Prezime'
-	document.getElementById('pise').innerHTML = AUTOR ? 'Piše: ' + AUTOR : '';
+	document.getElementById('pise').innerHTML = AUTOR ? 'Piše: <b>' + AUTOR + '</b>' : '';
 
 	var W = 1080, H = 1440, FPS = 30, FLOOR = 1250, CEIL = 590;
 	var dpr = window.devicePixelRatio || 1;
