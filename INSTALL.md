@@ -23,7 +23,9 @@ DP logo se sam postavlja kao logo sajta. Datumi se sami pišu kao "11. april 202
 
 ## Stranica "O nama"
 
-Pri aktivaciji teme sama se pravi stranica **O nama** kao **nacrt** (adresa `/o-nama/`, link je u podnožju). Otvorite je u **Stranice**, pročitajte tekst, po želji ga izmijenite (npr. dodajte imena redakcije) i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji". Ako sajt već ima stranicu sa adresom `o-nama`, ništa se ne mijenja. Isti tekst možete ubaciti i bilo gdje drugdje: **Uzorci → Druga perspektiva → O nama**.
+Kad otvorite administraciju (wp-admin) nakon postavljanja teme, sama se jednom napravi stranica **O nama** kao **skica** (adresa `/o-nama/`, link je u podnožju). Radi i kad temu samo zamijenite novom verzijom. Otvorite **Stranice → O nama**, pročitajte tekst, po želji ga izmijenite (npr. dodajte imena redakcije) i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji". Ako sajt već ima stranicu sa adresom `o-nama`, ništa se ne mijenja.
+
+Isti tekst je i šablon: u editoru kliknite **+** gore lijevo → kartica **Šabloni** → **Druga perspektiva** → **O nama**.
 
 ## 4. Stara tema i njeni dodaci
 
@@ -152,7 +154,7 @@ Tema radi i bez ovog dodatka; tada vrijede zadane postavke.
 
 **Izgled → Editor** (Site Editor). Tu se mijenjaju zaglavlje (meni), podnožje (tekst "O nama", linkovi) i rasporedi. Meni je u **Šabloni → Zaglavlje**.
 
-Korisni blokovi za pisanje su u editoru članka pod **Uzorci → Druga perspektiva**: info okvir, intervju, foto galerija, ispravka, napomena redakcije.
+Korisni blokovi za pisanje su u editoru članka pod **+ → Šabloni → Druga perspektiva**: info okvir, intervju, foto galerija, ispravka, napomena redakcije.
 
 Meni se mijenja u **Zaglavlje**.
 

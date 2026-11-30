@@ -481,12 +481,17 @@ function dp_set_default_logo() {
 add_action( 'after_switch_theme', 'dp_set_default_logo' );
 
 /**
- * Pri aktivaciji teme pravi se stranica "O nama" (slug o-nama) kao NACRT,
- * s tekstom iz uzorka "O nama". Urednici je pročitaju, po želji izmijene i
- * objave. Ako stranica s tim slugom već postoji, ništa se ne dira.
+ * Stranica "O nama" (slug o-nama) pravi se jednom kao NACRT, s tekstom iz
+ * uzorka "O nama". Radi i kad se tema samo ažurira (zamijeni), ne samo pri
+ * prvoj aktivaciji. Urednici je pročitaju, po želji izmijene i objave.
+ * Ako stranica s tim slugom već postoji (i u otpadu), ništa se ne dira.
  */
 function dp_create_about_page() {
-	if ( get_page_by_path( 'o-nama' ) ) {
+	if ( get_option( 'dp_about_page_created' ) || ! current_user_can( 'publish_pages' ) ) {
+		return;
+	}
+	update_option( 'dp_about_page_created', 1 );
+	if ( get_page_by_path( 'o-nama', OBJECT, 'page' ) || get_page_by_path( 'o-nama__trashed', OBJECT, 'page' ) ) {
 		return;
 	}
 	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'druga-perspektiva/o-nama' );
@@ -503,7 +508,7 @@ function dp_create_about_page() {
 		)
 	);
 }
-add_action( 'after_switch_theme', 'dp_create_about_page' );
+add_action( 'admin_init', 'dp_create_about_page' );
 
 /* -------------------------------------------------------------------------
  * Podnaslov (dek)
