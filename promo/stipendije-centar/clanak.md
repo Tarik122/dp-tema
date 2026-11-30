@@ -1,7 +1,7 @@
 # Općina Centar raspisala konkurs za stipendije učenicima srednjih škola
 
 **Izvod (upisati u polje Izvod, prikazuje se kao podnaslov):**
-Stipendije iznose od 120 do 200 KM mjesečno, a prijave se predaju online do 7. decembra. Šta treba znati prije prijave.
+Uslovi, iznosi i rok za stipendije Općine Centar za školsku 2026/2027. godinu. Prijave se podnose online do 7. decembra.
 
 **Kategorija:** Ostale vijesti (ili Vijesti o školi)
 
