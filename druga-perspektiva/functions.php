@@ -480,22 +480,58 @@ function dp_set_default_logo() {
 }
 add_action( 'after_switch_theme', 'dp_set_default_logo' );
 
+/* -------------------------------------------------------------------------
+ * Stranica "O nama"
+ * ---------------------------------------------------------------------- */
+
+/** Verzija teksta stranice "O nama"; povećajte je kad se uzorak bitno promijeni. */
+const DP_ABOUT_VERSION = 2;
+
+/*
+ * Rečenica uz svaku rubriku na stranici "O nama", ako kategorija nema svoj
+ * Opis (Članci → Kategorije). Opis kategorije uvijek ima prednost.
+ */
+const DP_ABOUT_SECTION_LINES = array(
+	'vijesti' => 'Šta se dešava u školi i gradu, prije nego što to čuješ na hodniku.',
+	'opinion' => 'Imamo stav i ne bojimo se da ga napišemo.',
+	'kultura' => 'Knjige, filmovi, muzika i izložbe: šta smo vidjeli, čuli i pročitali.',
+	'sport'   => 'Ko je pobijedio, ko je izgubio i ko se još žali sudiji.',
+	'nauka'   => 'Takmičenja, eksperimenti i pitanja na koja ni profesori nemaju odmah odgovor.',
+	'igre'    => 'Za veliki odmor, autobus i put do kuće.',
+);
+
+/** Redoslijed rubrika na stranici "O nama"; ostale idu na kraj, po imenu. */
+const DP_ABOUT_SECTION_ORDER = array( 'vijesti', 'opinion', 'kultura', 'sport', 'nauka' );
+
 /**
  * Stranica "O nama" (slug o-nama) pravi se jednom kao NACRT, s tekstom iz
- * uzorka "O nama". Radi i kad se tema samo ažurira (zamijeni), ne samo pri
- * prvoj aktivaciji. Urednici je pročitaju, po želji izmijene i objave.
- * Ako stranica s tim slugom već postoji (i u otpadu), ništa se ne dira.
+ * uzorka "O nama". Radi i kad se tema samo ažurira (zamijeni). Ako stranica
+ * već postoji kao nacrt sa starim tekstom, tekst se zamijeni novim; objavljena
+ * stranica se nikad ne dira.
  */
 function dp_create_about_page() {
-	if ( get_option( 'dp_about_page_created' ) || ! current_user_can( 'publish_pages' ) ) {
-		return;
-	}
-	update_option( 'dp_about_page_created', 1 );
-	if ( get_page_by_path( 'o-nama', OBJECT, 'page' ) || get_page_by_path( 'o-nama__trashed', OBJECT, 'page' ) ) {
+	if ( (int) get_option( 'dp_about_page_version' ) >= DP_ABOUT_VERSION || ! current_user_can( 'publish_pages' ) ) {
 		return;
 	}
 	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'druga-perspektiva/o-nama' );
 	if ( ! $pattern ) {
+		return;
+	}
+	update_option( 'dp_about_page_version', DP_ABOUT_VERSION );
+
+	$page = get_page_by_path( 'o-nama', OBJECT, 'page' );
+	if ( $page ) {
+		if ( 'draft' === $page->post_status && false === strpos( $page->post_content, 'dp-about-hero' ) ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => $pattern['content'],
+				)
+			);
+		}
+		return;
+	}
+	if ( get_page_by_path( 'o-nama__trashed', OBJECT, 'page' ) ) {
 		return;
 	}
 	wp_insert_post(
@@ -509,6 +545,134 @@ function dp_create_about_page() {
 	);
 }
 add_action( 'admin_init', 'dp_create_about_page' );
+
+/** Oznaka (chip) u boji, kao na Instagramu. */
+function dp_about_chip( $label, $url, $color ) {
+	return sprintf(
+		'<a class="dp-about-chip" style="--dp-chip: var(--wp--preset--color--%1$s)" href="%2$s">%3$s</a>',
+		esc_attr( $color ),
+		esc_url( $url ),
+		esc_html( $label )
+	);
+}
+
+/** Lista rubrika (samo one sa tekstovima) + Igre, svaka sa svojom rečenicom. */
+function dp_about_sections_html() {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => true,
+			'exclude'    => dp_rubrike_excluded_ids(),
+		)
+	);
+	$terms = is_array( $terms ) ? $terms : array();
+
+	usort(
+		$terms,
+		function ( $a, $b ) {
+			$ia = array_search( $a->slug, DP_ABOUT_SECTION_ORDER, true );
+			$ib = array_search( $b->slug, DP_ABOUT_SECTION_ORDER, true );
+			$ia = false === $ia ? 99 : $ia;
+			$ib = false === $ib ? 99 : $ib;
+			return $ia === $ib ? strcmp( $a->name, $b->name ) : $ia - $ib;
+		}
+	);
+
+	$rows = array();
+	foreach ( $terms as $term ) {
+		$line = trim( wp_strip_all_tags( $term->description ) );
+		if ( '' === $line ) {
+			$line = DP_ABOUT_SECTION_LINES[ $term->slug ] ?? '';
+		}
+		$rows[] = array( dp_about_chip( $term->name, get_category_link( $term ), dp_category_color( $term ) ), $line );
+	}
+
+	if ( dp_games_hub_id() ) {
+		$rows[] = array( dp_about_chip( 'Igre', get_permalink( dp_games_hub_id() ), 'plava-chip' ), DP_ABOUT_SECTION_LINES['igre'] );
+	}
+
+	if ( ! $rows ) {
+		return '';
+	}
+
+	$html = '<ul class="dp-about-rubrike-list">';
+	foreach ( $rows as $row ) {
+		$html .= '<li>' . $row[0] . ( '' !== $row[1] ? '<p>' . esc_html( $row[1] ) . '</p>' : '' ) . '</li>';
+	}
+	return $html . '</ul>';
+}
+
+/**
+ * Redakcija: svi koji su objavili tekst, prvo oni koji su objavili nedavno,
+ * svako sa rubrikama za koje najčešće piše.
+ */
+function dp_about_team_html() {
+	$ids = get_posts(
+		array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'numberposts'      => 300,
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+		)
+	);
+
+	$people = array();
+	foreach ( $ids as $post_id ) {
+		$author = (int) get_post_field( 'post_author', $post_id );
+		if ( ! isset( $people[ $author ] ) ) {
+			$people[ $author ] = array();
+		}
+		$term = dp_primary_category( $post_id );
+		if ( $term ) {
+			$people[ $author ][ $term->term_id ] = ( $people[ $author ][ $term->term_id ] ?? 0 ) + 1;
+		}
+	}
+
+	$html = '';
+	foreach ( $people as $author => $counts ) {
+		$user = get_userdata( $author );
+		// Nalog "admin" nije osoba iz redakcije.
+		if ( ! $user || in_array( strtolower( $user->display_name ), array( 'admin', 'administrator' ), true ) ) {
+			continue;
+		}
+		arsort( $counts );
+		$chips = '';
+		foreach ( array_slice( array_keys( $counts ), 0, 2 ) as $term_id ) {
+			$term   = get_term( $term_id, 'category' );
+			$chips .= $term && ! is_wp_error( $term ) ? dp_about_chip( $term->name, get_category_link( $term ), dp_category_color( $term ) ) : '';
+		}
+		$html .= sprintf(
+			'<li><a class="dp-about-person" href="%1$s">%2$s</a>%3$s</li>',
+			esc_url( get_author_posts_url( $author ) ),
+			esc_html( $user->display_name ),
+			$chips ? '<span class="dp-about-person-chips">' . $chips . '</span>' : ''
+		);
+	}
+
+	return $html ? '<ul class="dp-about-team">' . $html . '</ul>' : '';
+}
+
+/**
+ * Grupe "dp-about-rubrike" i "dp-about-redakcija" pune se same: paragraf
+ * s objašnjenjem za urednike zamijeni se listom. Ako je lista prazna,
+ * ne prikazuje se ni naslov.
+ */
+function dp_about_auto_sections( $content, $block ) {
+	$class = $block['attrs']['className'] ?? '';
+	if ( false !== strpos( $class, 'dp-about-rubrike' ) ) {
+		$list = dp_about_sections_html();
+	} elseif ( false !== strpos( $class, 'dp-about-redakcija' ) ) {
+		$list = dp_about_team_html();
+	} else {
+		return $content;
+	}
+	if ( '' === $list ) {
+		return '';
+	}
+	return preg_replace( '#<p[^>]*class="[^"]*\bdp-about-auto\b[^"]*"[^>]*>.*?</p>#s', $list, $content, 1 );
+}
+add_filter( 'render_block_core/group', 'dp_about_auto_sections', 10, 2 );
 
 /* -------------------------------------------------------------------------
  * Podnaslov (dek)

@@ -23,9 +23,16 @@ DP logo se sam postavlja kao logo sajta. Datumi se sami pišu kao "11. april 202
 
 ## Stranica "O nama"
 
-Kad otvorite administraciju (wp-admin) nakon postavljanja teme, sama se jednom napravi stranica **O nama** kao **skica** (adresa `/o-nama/`, link je u podnožju). Radi i kad temu samo zamijenite novom verzijom. Otvorite **Stranice → O nama**, pročitajte tekst, po želji ga izmijenite (npr. dodajte imena redakcije) i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji". Ako sajt već ima stranicu sa adresom `o-nama`, ništa se ne mijenja.
+Kad otvorite administraciju (wp-admin) nakon postavljanja teme, sama se napravi stranica **O nama** kao **skica** (adresa `/o-nama/`, link je u podnožju). Radi i kad temu samo zamijenite novom verzijom. Otvorite **Stranice → O nama**, pročitajte, izmijenite šta želite i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji".
 
-Isti tekst je i šablon: u editoru kliknite **+** gore lijevo → kartica **Šabloni** → **Druga perspektiva** → **O nama**.
+Šta se puni samo, bez ikakvog rada:
+- **Rubrike**: samo rubrike koje imaju tekstove, plus Igre. Rečenicu uz rubriku mijenjate u **Članci → Kategorije** → rubrika → polje **Opis**. Ako je Opis prazan, ide rečenica teme.
+- **Redakcija**: svako ko je objavio tekst, sa rubrikama za koje najčešće piše. Nalog "admin" se ne prikazuje. Ime se uzima iz **Korisnici → Profil → Prikaži ime javno kao**.
+- **Najnovije od nas**: zadnja tri teksta.
+
+Sve ostalo (veliki naslov, naljepnica, citat, koraci, plavi blok) je običan tekst koji mijenjate direktno u editoru. Riječi u bojama u naslovu su **Istaknuto** (Highlight) u alatnoj traci: označite riječ → strelica ▾ → **Istaknuto** → boja pozadine.
+
+Ako je stranica "O nama" već postojala kao skica sa starim tekstom, tekst se zamijeni novim. Objavljena stranica se nikad ne dira; novi izgled tada ubacite sami: otvorite stranicu, obrišite stari tekst, pa **+** gore lijevo → **Šabloni** → **Druga perspektiva** → **O nama**.
 
 ## 4. Stara tema i njeni dodaci
 
