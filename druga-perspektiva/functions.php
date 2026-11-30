@@ -584,27 +584,20 @@ function dp_about_sections_html() {
 		if ( '' === $line ) {
 			$line = DP_ABOUT_SECTION_LINES[ $term->slug ] ?? '';
 		}
-		$rows[] = array( $term->name, get_category_link( $term ), dp_category_color( $term ), $line );
+		$rows[] = array( dp_about_chip( $term->name, get_category_link( $term ), dp_category_color( $term ) ), $line );
 	}
 
 	if ( dp_games_hub_id() ) {
-		$rows[] = array( 'Igre', get_permalink( dp_games_hub_id() ), 'plava-chip', DP_ABOUT_SECTION_LINES['igre'] );
+		$rows[] = array( dp_about_chip( 'Igre', get_permalink( dp_games_hub_id() ), 'plava-chip' ), DP_ABOUT_SECTION_LINES['igre'] );
 	}
 
 	if ( ! $rows ) {
 		return '';
 	}
 
-	// Kartice kao na stranici Igre: sjenka u boji rubrike.
 	$html = '<ul class="dp-about-rubrike-list">';
 	foreach ( $rows as $row ) {
-		$html .= sprintf(
-			'<li style="--dp-card: var(--wp--preset--color--%3$s)"><a class="dp-about-card" href="%2$s"><span class="dp-about-card-name">%1$s</span>%4$s</a></li>',
-			esc_html( $row[0] ),
-			esc_url( $row[1] ),
-			esc_attr( $row[2] ),
-			'' !== $row[3] ? '<span class="dp-about-card-line">' . esc_html( $row[3] ) . '</span>' : ''
-		);
+		$html .= '<li>' . $row[0] . ( '' !== $row[1] ? '<p>' . esc_html( $row[1] ) . '</p>' : '' ) . '</li>';
 	}
 	return $html . '</ul>';
 }
@@ -645,17 +638,18 @@ function dp_about_team_html() {
 		}
 		arsort( $counts );
 		$chips = '';
-		$color = 'tinta';
-		foreach ( array_slice( array_keys( $counts ), 0, 2 ) as $i => $term_id ) {
+		$color = '';
+		foreach ( array_slice( array_keys( $counts ), 0, 2 ) as $term_id ) {
 			$term = get_term( $term_id, 'category' );
 			if ( ! $term || is_wp_error( $term ) ) {
 				continue;
 			}
-			$color  = 0 === $i ? dp_category_color( $term ) : $color;
+			// Sjenka kartice je u boji rubrike za koju autor najčešće piše.
+			$color  = $color ? $color : dp_category_color( $term );
 			$chips .= dp_about_chip( $term->name, get_category_link( $term ), dp_category_color( $term ) );
 		}
 		$html .= sprintf(
-			'<li style="--dp-card: var(--wp--preset--color--' . esc_attr( $color ) . ')"><a class="dp-about-person" href="%1$s">%2$s</a>%3$s</li>',
+			'<li style="--dp-card: var(--wp--preset--color--' . esc_attr( $color ? $color : 'tinta' ) . ')"><a class="dp-about-person" href="%1$s">%2$s</a>%3$s</li>',
 			esc_url( get_author_posts_url( $author ) ),
 			esc_html( $user->display_name ),
 			$chips ? '<span class="dp-about-person-chips">' . $chips . '</span>' : ''
@@ -685,31 +679,6 @@ function dp_about_auto_sections( $content, $block ) {
 	return preg_replace( '#<p[^>]*class="[^"]*\bdp-about-auto\b[^"]*"[^>]*>.*?</p>#s', $list, $content, 1 );
 }
 add_filter( 'render_block_core/group', 'dp_about_auto_sections', 10, 2 );
-
-/**
- * Naslov sa klasom "dp-about-tiles" (stranica "O nama") složen je od
- * pločica sa slovima, kao naslov stranice Igre, ali za svaku riječ.
- */
-function dp_about_tiles_title( $content, $block, $instance ) {
-	$class = $block['attrs']['className'] ?? '';
-	if ( false === strpos( $class, 'dp-about-tiles' ) ) {
-		return $content;
-	}
-	$post_id = isset( $instance->context['postId'] ) ? $instance->context['postId'] : get_the_ID();
-	$title   = get_the_title( $post_id );
-	$words   = preg_split( '/[^\p{L}]+/u', html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, 'UTF-8' ), -1, PREG_SPLIT_NO_EMPTY );
-	$tiles   = '';
-	foreach ( array_slice( $words, 0, 3 ) as $word ) {
-		$tiles .= dp_letter_tiles( $word );
-	}
-	return sprintf(
-		'<h1 class="%1$s"><span class="screen-reader-text">%2$s</span><span class="dp-about-tiles-row" aria-hidden="true">%3$s</span></h1>',
-		esc_attr( trim( 'wp-block-post-title dp-tiles-title ' . $class ) ),
-		esc_html( $title ),
-		$tiles
-	);
-}
-add_filter( 'render_block_core/post-title', 'dp_about_tiles_title', 10, 3 );
 
 /* -------------------------------------------------------------------------
  * Podnaslov (dek)

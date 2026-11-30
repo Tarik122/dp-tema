@@ -30,7 +30,7 @@ Kad otvorite administraciju (wp-admin) nakon postavljanja teme, sama se napravi 
 - **Redakcija**: svako ko je objavio tekst, sa rubrikama za koje najčešće piše. Nalog "admin" se ne prikazuje. Ime se uzima iz **Korisnici → Profil → Prikaži ime javno kao**.
 - **Najnovije od nas**: zadnja tri teksta.
 
-Sve ostalo (naslov, podnaslov, koraci, okvir "Želiš pisati s nama?") je običan tekst koji mijenjate direktno u editoru. Stranica je u stilu stranice Igre (sveska na linije, naslov od pločica, kartice sa selotejpom, žuti papirići), sa istim slovima kao ostatak sajta. Naslov od pločica pravi se sam od naslova stranice ("O nama"). Redakcija je jedan red koji se lista u stranu, pa ne zauzima mnogo mjesta ni kad ima puno autora.
+Sve ostalo (naslov, podnaslov, koraci, okvir "Želiš pisati s nama?") je običan tekst koji mijenjate direktno u editoru. Stranica koristi ista slova i isti izgled kao članak. Redakcija je jedan red koji se lista u stranu, pa ne zauzima mnogo mjesta ni kad ima puno autora.
 
 Ako je stranica "O nama" već postojala kao skica sa starim tekstom, tekst se zamijeni novim. Objavljena stranica se nikad ne dira; novi izgled tada ubacite sami: otvorite stranicu, obrišite stari tekst, pa **+** gore lijevo → **Šabloni** → **Druga perspektiva** → **O nama**.
 
