@@ -1,7 +1,7 @@
 # Općina Centar raspisala konkurs za stipendije učenicima srednjih škola
 
 **Izvod (upisati u polje Izvod, prikazuje se kao podnaslov):**
-Stipendije iznose od 120 do 200 KM mjesečno, a prijave se predaju online do 7. decembra. Šta treba znati prije prijave.
+Stipendije iznose od 120 do 200 KM mjesečno, odnosno do 2.000 KM ukupno, a prijave se predaju online do 7. decembra. Šta treba znati prije prijave.
 
 **Kategorija:** Ostale vijesti (ili Vijesti o školi)
 
@@ -29,6 +29,8 @@ Visina stipendije zavisi od prosjeka ocjena, a isplaćuje se mjesečno:
 - 200 KM za prosjek 5,00,
 - 150 KM za učenike bez oba roditelja.
 
+Stipendija se isplaćuje deset mjeseci, što je ukupno od 1.200 do 2.000 KM.
+
 Učenici s prosjekom 5,00 dobijaju stipendiju bez obzira na broj bodova po ostalim kriterijima. Isto vrijedi za učenike bez oba roditelja koji ispunjavaju ostale uslove, i to bez obzira na prosjek.
 
 Pored prosjeka, dodatne bodove donose rezultati na takmičenjima iz oblasti obrazovanja, nauke i umjetnosti, završeno osnovno muzičko obrazovanje, status perspektivnog sportiste Kantona Sarajevo u prethodnoj školskoj godini te invaliditet.
@@ -53,6 +55,6 @@ Dodatne informacije mogu se dobiti u Službi za obrazovanje, društvene djelatno
 
 <!-- PROVJERITI prije objave (nisam mogao kopirati tekst poziva doslovno):
 1. Rok: stranica kaže „15 dana, počev od 20. novembra do 7. decembra“, što se ne poklapa (20. 11. + 15 dana = 5. 12.). U članku je 7. decembar.
-2. Isplata „mjesečno“ (stranica navodi 10 mjeseci; u članku nije navedeno) i iznosi po prosjeku.
+2. Isplata deset mjeseci i ukupni iznos 1.200 do 2.000 KM (120 do 200 KM puta 10; isto kao na prošlogodišnjoj objavi, ali provjeriti u pozivu).
 3. Sve brojeve i uslove uporediti s pozivom na centar.ba/javni-pozivi-i-konkursi.
 -->
