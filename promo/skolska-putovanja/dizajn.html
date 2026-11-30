@@ -8,7 +8,8 @@
 	Isti sistem kao cover „Treba li nam bolja organizacija e-mailova?“: oznaka, naslov, podnaslov gore,
 	ilustracija na „podu“ (1250 px), tamno podnožje s potpisom i logom.
 	Ilustracija: autobus izbliza; u svakom prozoru učenik na sjedištu, osim u srednjem (prazno sjedište = fokus).
-	render.mjs pravi skolska-putovanja-1.png (2x).
+	Slajdovi 2–4: brojevi (stupci na podu), podebljana rečenica s tekstom, poziv na cijeli tekst (autobus odlazi iz kadra).
+	render.mjs pravi skolska-putovanja-1.png … -4.png (2x).
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
@@ -29,6 +30,21 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .pise { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); }
 .pise b { color: #fff; font-weight: 700; }
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+
+/* Zajedničko za slajdove 2–4 */
+.blok { position: absolute; left: 96px; right: 96px; top: 150px; }
+.veliki { font-size: 70px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.sitno { margin-top: 30px; font-size: 40px; line-height: 1.3; color: rgba(255, 255, 255, .72); }
+.sitno b { color: #fff; font-weight: 700; }
+.tekst { margin-top: 44px; font-size: 44px; line-height: 1.34; color: rgba(255, 255, 255, .84); text-wrap: pretty; }
+
+/* 2: stupci na podu */
+.stub { position: absolute; bottom: 190px; width: 400px; border-radius: 26px 26px 0 0; padding: 34px 32px 0; color: #141414; }
+.stub .iznos { font-size: 80px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.stub .opis { margin-top: 16px; font-size: 30px; line-height: 1.3; color: rgba(20, 20, 20, .66); }
+
+/* 4: autobus odlazi iz kadra */
+.odlazi { position: absolute; left: 0; bottom: 190px; width: 420px; height: 282px; }
 </style>
 </head>
 <body>
@@ -86,5 +102,85 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
+<!-- 2: brojevi -->
+<section class="slide">
+	<div class="blok">
+		<p class="veliki">Iste aktivnosti, 125&nbsp;KM manje</p>
+		<p class="sitno">Putovanje u Zagreb na sajam knjiga Interliber</p>
+	</div>
+	<div class="stub" style="left: 96px; height: 700px; background: #ffffff">
+		<div class="iznos">475 KM</div>
+		<div class="opis">cijena po učeniku</div>
+	</div>
+	<div class="stub" style="left: 520px; height: 516px; background: #a8a1bb">
+		<div class="iznos">350 KM</div>
+		<div class="opis">prema istraživanju</div>
+	</div>
+	<div class="podnozje"></div>
+	<p class="pise">Piše: <b>Ema Kamber</b></p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<!-- 3: podebljana rečenica + tekst -->
+<section class="slide">
+	<div class="blok">
+		<p class="veliki">Nijedno dijete ne bi smjelo snositi posljedice finansijskih okolnosti svoje porodice.</p>
+		<p class="tekst">Školska putovanja, izleti i ekskurzije su prilika da se učenici spoje, a ne rastave.</p>
+	</div>
+	<div class="podnozje"></div>
+	<p class="pise">Piše: <b>Ema Kamber</b></p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<!-- 4: poziv na cijeli tekst; autobus odlazi iz kadra -->
+<section class="slide">
+	<div class="blok">
+		<p class="veliki">Cijeli tekst je objavljen na stranici Druge perspektive</p>
+		<p class="sitno"><b>drugaperspektiva.org,</b> u rubrici Mišljenje</p>
+	</div>
+	<svg class="odlazi" viewBox="0 0 700 470" aria-hidden="true">
+		<defs>
+			<clipPath id="prozori2">
+				<rect x="-54" y="80" width="210" height="180" rx="18"/>
+				<rect x="172" y="80" width="210" height="180" rx="18"/>
+				<rect x="398" y="80" width="210" height="180" rx="18"/>
+			</clipPath>
+			<clipPath id="karoserija2"><rect x="-500" y="40" width="1140" height="370" rx="60"/></clipPath>
+		</defs>
+		<g clip-path="url(#karoserija2)">
+			<rect x="-500" y="40" width="1140" height="370" fill="#ffffff"/>
+			<rect x="-500" y="330" width="1140" height="80" fill="#e2deed"/>
+			<rect x="-500" y="290" width="1140" height="14" fill="#e2deed"/>
+		</g>
+		<g fill="#4a3d6e">
+			<rect x="-54" y="80" width="210" height="180" rx="18"/>
+			<rect x="172" y="80" width="210" height="180" rx="18"/>
+			<rect x="398" y="80" width="210" height="180" rx="18"/>
+		</g>
+		<g clip-path="url(#prozori2)">
+			<rect x="64" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M64 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="-10" y="200" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="38" cy="166" r="31" fill="#c9c4d8"/>
+			<rect x="290" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M290 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="216" y="200" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="264" cy="166" r="31" fill="#a8a1bb"/>
+			<rect x="516" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M516 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="442" y="200" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="490" cy="166" r="31" fill="#c9c4d8"/>
+		</g>
+		<circle cx="470" cy="406" r="78" fill="#402f65"/>
+		<circle cx="470" cy="406" r="64" fill="#141414"/>
+		<circle cx="470" cy="406" r="24" fill="#a8a1bb"/>
+	</svg>
+	<div class="podnozje"></div>
+	<p class="pise">Piše: <b>Ema Kamber</b></p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<script>
+/* Jednoslovne riječi (i, u, o, a, s, k, v, z) vezane za sljedeću riječ. */
+(function () {
+	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	var n;
+	while ((n = walker.nextNode())) {
+		if (n.parentNode.closest('script, style')) continue;
+		n.nodeValue = n.nodeValue.replace(/(?<=^|[\s\u00a0])([aiouskvzAIOUSKVZ]) +/g, '$1\u00a0');
+	}
+})();
+</script>
 </body>
 </html>
