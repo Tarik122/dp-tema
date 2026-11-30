@@ -89,7 +89,7 @@ html = f'''<!doctype html>
 <html lang="bs">
 <head>
 <meta charset="utf-8">
-<title>DP: Moraju li školska putovanja biti ovako skupa? (Mišljenje)</title>
+<title>DP: Moraju li školska putovanja biti tako skupa? (Mišljenje)</title>
 <!--
 	Karusel od 4 slajda za tekst Eme Kamber o cijenama školskih putovanja (Mišljenje), 1080×1440.
 	Isti sistem kao karusel „Treba li nam bolja organizacija e-mailova?“: pod na 1250 px, tamno podnožje s potpisom i logom.
@@ -139,7 +139,7 @@ body {{ background: #777; font-family: "Lato", sans-serif; color: #fff; padding:
 <section class="slide">
 	<div class="gore">
 		<span class="oznaka">Mišljenje</span>
-		<h1 class="naslov">Moraju li školska<br>putovanja biti<br>ovako skupa?</h1>
+		<h1 class="naslov">Moraju li školska<br>putovanja biti<br>tako skupa?</h1>
 		<p class="dek">O putovanju u&nbsp;Zagreb, cijeni maturalne ekskurzije i&nbsp;učenicima koji zbog novca ostaju kod kuće.</p>
 	</div>
 {bus(0, 'A')}

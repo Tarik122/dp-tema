@@ -9,7 +9,7 @@ Instagram objava: Tarik Bećarević
 
 Varijanta 2 (počinje pitanjem s naslovne):
 
-Moraju li školska putovanja biti ovako skupa?
+Moraju li školska putovanja biti tako skupa?
 
 Putovanje u Zagreb na sajam knjiga Interliber koštalo je 475 KM po učeniku, a maturalna ekskurzija košta od 1.300 do 1.600 KM. Ema Kamber piše o tome ko zbog cijene ostaje kod kuće i šta se tu može promijeniti.
 
