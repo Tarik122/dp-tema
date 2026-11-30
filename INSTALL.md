@@ -21,6 +21,10 @@ DP logo se sam postavlja kao logo sajta. Datumi se sami pišu kao "11. april 202
 - **/igre**: da li igra radi normalno (ispod plave trake "IGRE"). Plugin za igru mora ostati uključen. Zatim uradite korake iz dijela **Igre** ispod.
 - Na telefonu: dugme **Rubrike** otvara meni.
 
+## Stranica "O nama"
+
+Pri aktivaciji teme sama se pravi stranica **O nama** kao **nacrt** (adresa `/o-nama/`, link je u podnožju). Otvorite je u **Stranice**, pročitajte tekst, po želji ga izmijenite (npr. dodajte imena redakcije) i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji". Ako sajt već ima stranicu sa adresom `o-nama`, ništa se ne mijenja. Isti tekst možete ubaciti i bilo gdje drugdje: **Uzorci → Druga perspektiva → O nama**.
+
 ## 4. Stara tema i njeni dodaci
 
 Stara tema (tagDiv Newspaper) je instalirala svoje dodatke (tagDiv Composer, tagDiv Cloud Library i slično). Kad nova tema radi nekoliko dana bez problema, te dodatke možete **deaktivirati** u **Dodaci**. Ne brišite ih odmah.

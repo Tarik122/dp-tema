@@ -480,6 +480,31 @@ function dp_set_default_logo() {
 }
 add_action( 'after_switch_theme', 'dp_set_default_logo' );
 
+/**
+ * Pri aktivaciji teme pravi se stranica "O nama" (slug o-nama) kao NACRT,
+ * s tekstom iz uzorka "O nama". Urednici je pročitaju, po želji izmijene i
+ * objave. Ako stranica s tim slugom već postoji, ništa se ne dira.
+ */
+function dp_create_about_page() {
+	if ( get_page_by_path( 'o-nama' ) ) {
+		return;
+	}
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'druga-perspektiva/o-nama' );
+	if ( ! $pattern ) {
+		return;
+	}
+	wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'O nama',
+			'post_name'    => 'o-nama',
+			'post_content' => $pattern['content'],
+		)
+	);
+}
+add_action( 'after_switch_theme', 'dp_create_about_page' );
+
 /* -------------------------------------------------------------------------
  * Podnaslov (dek)
  * ---------------------------------------------------------------------- */
