@@ -2779,3 +2779,11 @@ nav.dp-nav {
 		grid-template-areas: "side lead";
 	}
 }
+
+/* ---------- Stranica "O nama": uvodna rečenica kao kurzivni podnaslov ---------- */
+
+.dp-about-dek {
+	font-size: var(--wp--preset--font-size--dek);
+	font-style: italic;
+	line-height: 1.4;
+}
