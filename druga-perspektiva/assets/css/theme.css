@@ -2789,22 +2789,21 @@ nav.dp-nav {
 	margin-bottom: var(--wp--preset--spacing--50);
 }
 
-/* Pečat "Od 2024.", isti kao "beta" na stranici Igre. */
-.dp-about-head > .dp-about-stamp {
-	display: inline-block;
-	margin: 0 auto 1.5rem !important;
-	transform: rotate(-6deg);
-}
-
-/* Odvojen pasus o tome ko piše novine, s velikim početnim slovom. */
-.dp-about-intro::first-letter {
-	float: left;
-	margin: 0.06em 0.1em 0 0;
-	font-family: var(--dp-display);
-	font-size: 3.6em;
-	font-weight: 500;
-	line-height: 0.85;
-	color: var(--wp--preset--color--plava-chip);
+/*
+ * Riječ označena u naslovu (Istaknuto / Highlight u editoru) izgleda kao
+ * potez žutim markerom, iste boje kao papirići niže na stranici.
+ */
+.dp-about-head mark {
+	padding: 0 0.08em;
+	margin: 0 -0.04em;
+	color: inherit !important;
+	background-color: transparent !important;
+	background-image: linear-gradient(100deg, rgba(255, 226, 92, 0) 0.4%, rgba(255, 226, 92, 0.85) 2.5%, rgba(255, 226, 92, 0.75) 97%, rgba(255, 226, 92, 0) 99.5%);
+	background-repeat: no-repeat;
+	background-size: 100% 0.42em;
+	background-position: 0 88%;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }
 
 .dp-about-dek {

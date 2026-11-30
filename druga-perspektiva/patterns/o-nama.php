@@ -10,14 +10,10 @@
 
 $dp_ig = 'https://www.instagram.com/drugaperspektiva.dgs/';
 ?>
-<!-- wp:group {"align":"wide","className":"dp-article-head dp-about-head dp-about-v6","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"constrained","contentSize":"860px"}} -->
-<div class="wp-block-group alignwide dp-article-head dp-about-head dp-about-v6">
-	<!-- wp:paragraph {"className":"dp-stamp dp-about-stamp"} -->
-	<p class="dp-stamp dp-about-stamp">Od 2024.</p>
-	<!-- /wp:paragraph -->
-
+<!-- wp:group {"align":"wide","className":"dp-article-head dp-about-head dp-about-v7","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div class="wp-block-group alignwide dp-article-head dp-about-head dp-about-v7">
 	<!-- wp:heading {"level":1,"className":"dp-article-title","fontSize":"display"} -->
-	<h1 class="wp-block-heading dp-article-title has-display-font-size">Pišemo o školi u kojoj sjedimo i o svemu oko nje</h1>
+	<h1 class="wp-block-heading dp-article-title has-display-font-size">Pišemo o školi u kojoj sjedimo i o svemu <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color">oko nje</mark></h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"dp-about-dek"} -->
