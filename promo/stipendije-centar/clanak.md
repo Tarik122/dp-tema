@@ -1,53 +1,25 @@
 # Općina Centar raspisala konkurs za stipendije učenicima srednjih škola
 
 **Izvod (upisati u polje Izvod, prikazuje se kao podnaslov):**
-Stipendije iznose od 120 do 200 KM mjesečno, odnosno do 2.000 KM ukupno, a prijave se predaju online do 7. decembra. Šta treba znati prije prijave.
+Stipendije iznose od 120 do 200 KM mjesečno, a prijave se predaju online do 7. decembra. Šta treba znati prije prijave.
 
 **Kategorija:** Ostale vijesti (ili Vijesti o školi)
 
 ---
 
-Općina Centar Sarajevo objavila je javni poziv za dodjelu općinskih stipendija „prof. dr. Husein Kulenović“ učenicima srednjih škola za školsku 2026/2027. godinu. Poziv je objavljen 20. novembra, a prijave se primaju do 7. decembra 2026. godine.
+Općina Centar Sarajevo raspisala je javni poziv za dodjelu općinskih stipendija „prof. dr. Husein Kulenović“ učenicima srednjih škola za školsku 2026/2027. godinu. Poziv je objavljen 20. novembra, a prijave se primaju do 7. decembra 2026. godine.
 
-## Ko može konkurisati
+Pravo učešća imaju učenici koji su državljani Bosne i Hercegovine, redovno pohađaju srednju školu i najmanje godinu dana neprekidno imaju prebivalište na području Općine Centar. Osnovni uslov je prosjek ocjena od najmanje 4,00 u prethodnoj školskoj godini, a učenici prvih razreda prosjek dokazuju svjedočanstvom iz devetog razreda. Stipendiju ne mogu dobiti oni koji već primaju stipendiju po istom osnovu, kao ni učenici koji su obnavljali razred.
 
-Pravo učešća imaju učenici koji:
+Visina stipendije zavisi od prosjeka. Učenici s prosjekom od 4,00 do 4,49 primaju 120 KM mjesečno, oni s prosjekom od 4,50 do 4,99 primaju 150 KM, a učenici s prosjekom 5,00 primaju 200 KM. Isti iznos od 150 KM predviđen je i za učenike bez oba roditelja. Stipendija se isplaćuje deset mjeseci, što je ukupno između 1.200 i 2.000 KM.
 
-- su državljani Bosne i Hercegovine,
-- najmanje godinu dana neprekidno imaju prebivalište na području Općine Centar,
-- su redovni učenici srednje škole,
-- su u prethodnoj školskoj godini imali prosjek ocjena najmanje 4,00.
+Učenici s prosjekom 5,00 dobijaju stipendiju bez obzira na broj bodova po ostalim kriterijima, a isto vrijedi za učenike bez oba roditelja koji ispunjavaju ostale uslove, bez obzira na njihov prosjek. Ostali kandidati rangiraju se prema prosjeku ocjena i dodatnim bodovima. Njih donose rezultati na takmičenjima iz oblasti obrazovanja, nauke i umjetnosti, završeno osnovno muzičko obrazovanje, status perspektivnog sportiste Kantona Sarajevo u prethodnoj školskoj godini te invaliditet.
 
-Učenici prvih razreda prosjek dokazuju svjedočanstvom iz devetog razreda. Stipendiju ne mogu dobiti učenici koji već primaju stipendiju po istom osnovu, kao ni oni koji su obnavljali razred.
+Prijave se podnose online, putem portala estipendije.centar.ba, uz propisanu dokumentaciju. Učenici škola koje nisu u EMIS sistemu prijavu mogu predati putem protokola Općine Centar. Tekst poziva, prijavni obrazac, popis potrebne dokumentacije i izjava o davanju saglasnosti dostupni su na stranici centar.ba/javni-pozivi-i-konkursi, a mogu se dobiti i na info-pultu Općine.
 
-## Koliko iznosi stipendija
+Prilikom prijave kandidati e-mailom dobijaju šifru, pod kojom će biti objavljeni rezultati. Nakon obrade prijava Općina će objaviti preliminarnu rang-listu, na oglasnoj ploči i internetskoj stranici, a na nju je moguće uložiti pismeni prigovor u roku od osam dana od objave.
 
-Visina stipendije zavisi od prosjeka ocjena, a isplaćuje se mjesečno:
-
-- 120 KM za prosjek od 4,00 do 4,49,
-- 150 KM za prosjek od 4,50 do 4,99,
-- 200 KM za prosjek 5,00,
-- 150 KM za učenike bez oba roditelja.
-
-Stipendija se isplaćuje deset mjeseci, što je ukupno od 1.200 do 2.000 KM.
-
-Učenici s prosjekom 5,00 dobijaju stipendiju bez obzira na broj bodova po ostalim kriterijima. Isto vrijedi za učenike bez oba roditelja koji ispunjavaju ostale uslove, i to bez obzira na prosjek.
-
-Pored prosjeka, dodatne bodove donose rezultati na takmičenjima iz oblasti obrazovanja, nauke i umjetnosti, završeno osnovno muzičko obrazovanje, status perspektivnog sportiste Kantona Sarajevo u prethodnoj školskoj godini te invaliditet.
-
-## Kako se prijaviti
-
-Prijava se podnosi online, putem portala estipendije.centar.ba, uz propisanu dokumentaciju. Učenici škola koje nisu u EMIS sistemu mogu prijavu predati putem protokola Općine Centar.
-
-Tekst poziva, prijavni obrazac, popis potrebne dokumentacije i izjava o davanju saglasnosti dostupni su na stranici centar.ba/javni-pozivi-i-konkursi, kao i na info-pultu Općine Centar.
-
-## Šta slijedi nakon prijave
-
-Prilikom prijave kandidati e-mailom dobijaju šifru, pod kojom će se prikazivati rezultati. Nakon obrade prijava objavit će se preliminarna rang-lista, na oglasnoj ploči i internetskoj stranici Općine Centar. Na nju je moguće uložiti pismeni prigovor u roku od osam dana od objave.
-
-Stipendije će biti dodijeljene tek nakon što se usvoji budžet Općine Centar za 2027. godinu. U nacrtu budžeta za stipendije učenicima i studentima predviđeno je 2.000.000 KM.
-
-Dodatne informacije mogu se dobiti u Službi za obrazovanje, društvene djelatnosti, kulturu i sport Općine Centar, na telefon 033/562-453.
+Stipendije će biti dodijeljene tek nakon što se usvoji budžet Općine Centar za 2027. godinu. U nacrtu budžeta za stipendije učenicima i studentima predviđeno je 2.000.000 KM. Dodatne informacije mogu se dobiti u Službi za obrazovanje, društvene djelatnosti, kulturu i sport Općine Centar, na telefon 033/562-453.
 
 ---
 
