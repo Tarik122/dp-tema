@@ -2781,93 +2781,35 @@ nav.dp-nav {
 }
 
 /* =========================================================================
- * Stranica "O nama"
+ * Stranica "O nama": isti izgled kao članak (naslov, podnaslov, tekst).
+ * Ovdje su samo liste koje članak nema.
  * ====================================================================== */
 
-.dp-about-content > * + * {
-	margin-block-start: 0;
-}
-
-.dp-about-sec {
-	margin-top: clamp(3.5rem, 8vw, 5.5rem) !important;
-}
-
-/* Veliki naslov sa oznakama u boji, kao na Instagramu. */
-.dp-about-hero {
-	position: relative;
-	text-align: center;
-}
-
-.dp-about-title {
-	margin: 0 auto;
-	max-width: 16ch;
-	font-family: var(--dp-serif);
-	font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.25rem);
-	font-weight: 400;
-	line-height: 1.08;
-	letter-spacing: -0.015em;
-	text-wrap: balance;
-}
-
-.dp-about-title mark {
-	display: inline-block;
-	padding: 0.06em 0.22em 0.12em;
-	color: var(--wp--preset--color--papir);
-	font-family: var(--dp-sans);
-	font-size: 0.8em;
-	font-weight: 700;
-	letter-spacing: -0.01em;
-	line-height: 1;
-	vertical-align: 0.04em;
-}
-
-.dp-about-title mark:nth-of-type(2) {
-	transform: rotate(-1.5deg);
-}
-
-.dp-about-sticker {
-	display: inline-block;
-	margin: 1.75rem auto 0;
-	padding: 0.45em 0.8em 0.5em;
-	background: var(--wp--preset--color--narandza);
-	color: var(--wp--preset--color--tinta);
-	font-family: var(--dp-sans);
-	font-size: 1rem;
-	font-weight: 700;
-	line-height: 1;
-	border-radius: 999px;
-	transform: rotate(-6deg);
-	transition: transform 0.25s ease;
-}
-
-.dp-about-hero:hover .dp-about-sticker {
-	transform: rotate(5deg);
+.dp-about-head {
+	margin-bottom: var(--wp--preset--spacing--50);
 }
 
 .dp-about-dek {
-	max-width: 36rem;
-	margin: 1.75rem auto 0 !important;
+	max-width: 40rem;
+	margin: 1.25rem auto 0 !important;
 	font-size: var(--wp--preset--font-size--dek);
 	font-style: italic;
 	line-height: 1.45;
 }
 
-@media (min-width: 900px) {
-	.dp-about-sticker {
-		position: absolute;
-		top: 2.5rem;
-		right: 7%;
-		margin: 0;
-		font-size: 1.125rem;
-		transform: rotate(10deg);
-	}
-
-	.dp-about-hero:hover .dp-about-sticker {
-		transform: rotate(-4deg);
-	}
+.dp-about-rubrike,
+.dp-about-redakcija,
+.dp-about-latest {
+	margin-top: 2.2em;
 }
 
-/* Oznaka (chip) */
+.dp-about-rubrike > h2,
+.dp-about-redakcija > h2,
+.dp-about-latest > h2 {
+	margin-top: 0;
+	margin-bottom: 0.8em;
+}
+
 .dp-about-chip {
 	display: inline-block;
 	background: var(--dp-chip, var(--wp--preset--color--tinta));
@@ -2877,73 +2819,87 @@ nav.dp-nav {
 	font-weight: 700;
 	line-height: 1.2;
 	padding: 0.3em 0.55em 0.32em;
-	text-decoration: none;
+	text-decoration: none !important;
+	white-space: nowrap;
 }
 
 .dp-about-chip:hover {
-	text-decoration: underline;
+	text-decoration: underline !important;
 }
 
-/* Rubrike: oznaka lijevo, rečenica desno, tanke linije između. */
-.dp-about-rubrike-list {
+/* Rubrike: oznaka, ispod nje rečenica; tanke linije između. */
+.dp-article-body .dp-about-rubrike-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	border-top: var(--dp-line);
 }
 
-.dp-about-rubrike-list li {
-	display: grid;
-	grid-template-columns: 11rem 1fr;
-	gap: 1rem;
-	align-items: baseline;
-	padding: 1rem 0;
+.dp-article-body .dp-about-rubrike-list li {
+	margin: 0;
+	padding: 0.9rem 0;
 	border-bottom: var(--dp-line);
 }
 
-.dp-about-rubrike-list .dp-about-chip {
-	justify-self: start;
-	white-space: nowrap;
-	font-size: 0.9375rem;
+.dp-about-rubrike-list li:first-child {
+	border-top: var(--dp-line);
 }
 
 .dp-about-rubrike-list p {
-	margin: 0;
-	font-size: 1.125rem;
-	line-height: 1.4;
+	margin: 0.4rem 0 0;
 }
 
-/* Redakcija: imena prva, velika, rubrike kao oznake. */
-.dp-about-team {
+/* Redakcija: jedan red koji se lista u stranu, da ne zauzima mnogo mjesta. */
+.dp-about-scroll {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	padding-bottom: 0.75rem;
+	scrollbar-width: thin;
+	border-top: var(--dp-line);
+	border-bottom: var(--dp-line);
+}
+
+.dp-about-scroll:focus-visible {
+	outline: 3px solid var(--wp--preset--color--plava-chip);
+	outline-offset: 2px;
+}
+
+.dp-article-body .dp-about-team {
+	display: flex;
+	width: max-content;
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	display: grid;
-	gap: 1.5rem 2rem;
-	grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-	text-align: center;
 }
 
-.dp-about-person {
+.dp-article-body .dp-about-team li {
+	flex: 0 0 11rem;
+	margin: 0;
+	padding: 0.9rem 1.25rem 0.25rem 0;
+	scroll-snap-align: start;
+}
+
+.dp-article-body .dp-about-team li + li {
+	padding-left: 1.25rem;
+	border-left: var(--dp-line);
+}
+
+.dp-article-body .dp-about-person {
 	display: block;
-	font-family: var(--dp-serif);
-	font-size: 1.5rem;
-	line-height: 1.15;
 	color: inherit;
+	font-weight: 600;
+	line-height: 1.25;
 	text-decoration: none;
 }
 
-.dp-about-person:hover {
+.dp-article-body .dp-about-person:hover {
 	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.15em;
 }
 
 .dp-about-person-chips {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.35rem;
+	gap: 0.3rem;
 	margin-top: 0.5rem;
 }
 
@@ -2951,192 +2907,49 @@ nav.dp-nav {
 	font-size: 0.75rem;
 }
 
-/* Citat */
-.dp-about-quote {
-	margin: clamp(3.5rem, 8vw, 5.5rem) auto 0 !important;
-	padding: 0;
-	border: 0;
-	text-align: center;
-}
-
-.dp-about-quote blockquote {
-	margin: 0;
-}
-
-.dp-about-quote p {
-	margin: 0;
-	font-family: var(--dp-serif);
-	font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
-	font-style: italic;
-	line-height: 1.15;
-	text-wrap: balance;
-}
-
-.dp-about-quote p::before,
-.dp-about-quote p::after {
-	color: var(--wp--preset--color--narandza);
-}
-
-.dp-about-quote p::before {
-	content: "„";
-}
-
-.dp-about-quote p::after {
-	content: "“";
-}
-
-/* Kako nastaje tekst: ovo je stvarno redoslijed, pa su koraci numerisani. */
-.dp-about-steps {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	counter-reset: dp-step;
-	display: grid;
-	gap: 1.5rem;
-}
-
-.dp-about-steps li {
-	counter-increment: dp-step;
-	position: relative;
-	margin: 0;
-	padding-left: 3.25rem;
-	font-size: 1.125rem;
-	line-height: 1.45;
-}
-
-.dp-about-steps li::before {
-	content: counter(dp-step);
-	position: absolute;
-	left: 0;
-	top: -0.05em;
-	width: 2.25rem;
-	height: 2.25rem;
-	display: grid;
-	place-items: center;
-	border-radius: 50%;
-	background: var(--wp--preset--color--plava-chip);
-	color: var(--wp--preset--color--papir);
-	font-family: var(--dp-sans);
-	font-size: 1rem;
-	font-weight: 700;
-}
-
-.dp-about-steps li:nth-child(even)::before {
-	background: var(--wp--preset--color--narandza-chip);
-}
-
-.dp-about-steps strong {
-	display: block;
-	font-family: var(--dp-sans);
-	font-size: 1.0625rem;
-}
-
-@media (min-width: 900px) {
-	.dp-about-steps {
-		grid-template-columns: repeat(4, 1fr);
-		gap: 2rem;
-	}
-
-	.dp-about-steps li {
-		padding: 3.25rem 0 0;
-		font-size: 1.0625rem;
-	}
-}
-
-/* Najnovije od nas: tekstualna lista sa tankim linijama. */
-.dp-about-latest-list {
-	border-top: var(--dp-line);
+/* Najnovije od nas: lista naslova sa tankim linijama. */
+.dp-article-body .dp-about-latest-list {
+	padding-left: 0;
 }
 
 .dp-about-latest-list > li {
-	padding: 1.1rem 0;
+	margin: 0 !important;
+	padding: 1rem 0;
 	border-bottom: var(--dp-line);
 }
 
-.dp-about-latest-list .dp-chip {
-	margin-bottom: 0.5rem;
+.dp-about-latest-list > li:first-child {
+	border-top: var(--dp-line);
 }
 
-.dp-about-latest-title {
-	margin: 0;
-	font-size: 1.375rem;
+.dp-article-body .dp-about-latest-title {
+	margin: 0.45rem 0 0;
+	font-size: var(--wp--preset--font-size--naslov-s);
 	font-weight: 500;
 	line-height: 1.2;
 }
 
-.dp-about-latest-title a {
+.dp-article-body .dp-about-latest-title a,
+.dp-article-body .dp-about-latest-author a {
 	color: inherit;
 	text-decoration: none;
 }
 
-.dp-about-latest-author {
-	margin-top: 0.35rem;
-	font-family: var(--dp-sans);
-	font-size: var(--wp--preset--font-size--small);
-	font-weight: 700;
-}
-
-.dp-about-latest-author a {
-	color: inherit;
-	text-decoration: none;
-}
-
-/* Plavi blok: poziv da nam se pridružite. */
-.dp-about-join {
-	margin-top: clamp(4rem, 9vw, 6.5rem) !important;
-	padding: clamp(3rem, 7vw, 5rem) var(--dp-gutter) !important;
-	text-align: center;
-}
-
-.dp-about-join-title {
-	margin: 0;
-	font-family: var(--dp-serif);
-	font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
-	font-weight: 400;
-	line-height: 1.05;
-	color: inherit;
-}
-
-.dp-about-join-text {
-	max-width: 32rem;
-	margin: 1.25rem auto 0 !important;
-	font-size: 1.1875rem;
-	line-height: 1.45;
-}
-
-.dp-about-join-buttons {
-	justify-content: center;
-	margin-top: 1.75rem !important;
-}
-
-.dp-about-join-button .wp-block-button__link {
-	padding: 0.85em 1.4em;
-	border-radius: 999px;
-	font-family: var(--dp-sans);
-	font-size: 1rem;
-	font-weight: 700;
-	text-decoration: none;
-}
-
-.dp-about-join-button .wp-block-button__link:hover {
+.dp-article-body .dp-about-latest-title a:hover {
 	text-decoration: underline;
 }
 
-.dp-about-join-button .wp-block-button__link:focus-visible {
-	outline: 3px solid var(--wp--preset--color--papir);
-	outline-offset: 3px;
-}
-
-.dp-about-join-small {
-	margin-top: 1.25rem !important;
+.dp-about-latest-author {
+	margin-top: 0.3rem;
 	font-family: var(--dp-sans);
 	font-size: var(--wp--preset--font-size--small);
-	opacity: 0.9;
+	font-weight: 700;
 }
 
-@media (max-width: 480px) {
-	.dp-about-rubrike-list li {
-		grid-template-columns: 1fr;
-		gap: 0.5rem;
-	}
+.dp-about-join {
+	margin-top: 2.5em !important;
+}
+
+.dp-about-join h2 {
+	margin: 0;
 }
