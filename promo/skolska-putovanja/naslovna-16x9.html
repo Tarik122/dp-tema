@@ -5,64 +5,73 @@
 <title>DP: Moraju li školska putovanja biti tako skupa? (naslovna 16:9)</title>
 <!--
 	Naslovna slika 16:9 (bez teksta) za članak Eme Kamber o cijenama školskih putovanja, za sajt.
-	Isti motiv kao naslovna na Instagramu: autobus u kojem je u svakom prozoru učenik, osim u srednjem.
-	Autobus je odrezan s desne strane (odlazi iz kadra), pod i tamna traka kao na ostalim naslovnicama.
+	Na sajtu se ista slika prikazuje na tri načina: cijela (stranica članka), 3:2 (naslovna, kartice) i kao centralni kvadrat (sličice).
+	Zato je autobus izbliza i širi od kadra, prazno sjedište je tačno u sredini, a točkovi su simetrično
+	±630 px od sredine: u kvadratu se ne vide, u 3:2 i 16:9 se vide oba. Nema ničeg bitnog uz ivice.
 	render-16x9.mjs pravi skolska-putovanja-16x9.png (3840×2160).
 -->
 <style>
 * { box-sizing: border-box; margin: 0; }
 body { background: #777; }
 .slide { position: relative; overflow: hidden; width: 1920px; height: 1080px; background: #402f65; }
-.autobus { position: absolute; left: 0; top: 221px; width: 1920px; height: 629px; }
-.pod { position: absolute; left: 0; right: 0; top: 850px; bottom: 0; background: #35275a; }
-.pod::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }
+svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
 </style>
 </head>
 <body>
 <section class="slide">
-	<!-- Autobus uvećan 1,3×, odrezan s desne strane; prazno sjedište u sredini kadra -->
-	<svg class="autobus" viewBox="0 0 1477 484" aria-hidden="true">
+	<svg viewBox="0 0 1920 1080" aria-hidden="true">
 		<defs>
-			<clipPath id="prozori">
-				<rect x="222" y="80" width="210" height="180" rx="18"/>
-				<rect x="448" y="80" width="210" height="180" rx="18"/>
-				<rect x="674" y="80" width="210" height="180" rx="18"/>
-				<rect x="900" y="80" width="210" height="180" rx="18"/>
-				<rect x="1126" y="80" width="210" height="180" rx="18"/>
-				<rect x="1352" y="80" width="210" height="180" rx="18"/>
-			</clipPath>
-			<clipPath id="karoserija"><rect x="40" y="40" width="1700" height="370" rx="60"/></clipPath>
+			<clipPath id="okno"><rect x="0" y="0" width="210" height="180" rx="18"/></clipPath>
 		</defs>
-		<g clip-path="url(#karoserija)">
-			<rect x="40" y="40" width="1700" height="370" fill="#ffffff"/>
-			<rect x="40" y="330" width="1700" height="80" fill="#e2deed"/>
-			<rect x="40" y="290" width="1700" height="14" fill="#e2deed"/>
+		<!-- tlo ispod poda -->
+		<rect x="0" y="909" width="1920" height="171" fill="#35275a"/>
+		<rect x="0" y="908" width="1920" height="2" fill="rgba(255,255,255,.34)"/>
+		<!-- karoserija preko cijele širine -->
+		<rect x="-50" y="110" width="2020" height="666" fill="#ffffff"/>
+		<rect x="-50" y="560" width="2020" height="25" fill="#e2deed"/>
+		<rect x="-50" y="632" width="2020" height="144" fill="#e2deed"/>
+		<!-- prozori s putnicima; srednji je prazan -->
+		<g transform="translate(-69 182) scale(1.8)">
+			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
+			<g clip-path="url(#okno)">
+				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
+				<g transform="translate(4 6)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="92" cy="86" r="31" fill="#c9c4d8"/></g>
+			</g>
 		</g>
-		<rect x="66" y="80" width="134" height="200" rx="22" fill="#4a3d6e"/>
-		<g fill="#4a3d6e">
-			<rect x="222" y="80" width="210" height="180" rx="18"/>
-			<rect x="448" y="80" width="210" height="180" rx="18"/>
-			<rect x="674" y="80" width="210" height="180" rx="18"/>
-			<rect x="900" y="80" width="210" height="180" rx="18"/>
-			<rect x="1126" y="80" width="210" height="180" rx="18"/>
-			<rect x="1352" y="80" width="210" height="180" rx="18"/>
+		<g transform="translate(351 182) scale(1.8)">
+			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
+			<g clip-path="url(#okno)">
+				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
+				<g transform="translate(-6 0)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="92" cy="86" r="31" fill="#a8a1bb"/></g>
+			</g>
 		</g>
-		<g clip-path="url(#prozori)">
-			<rect x="340" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M340 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="266" y="200" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="314" cy="166" r="31" fill="#a8a1bb"/>
-			<rect x="566" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M566 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="492" y="200" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="540" cy="166" r="31" fill="#c9c4d8"/>
-			<rect x="792" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M792 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
-			<rect x="1018" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M1018 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="944" y="200" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="992" cy="166" r="31" fill="#a8a1bb"/>
-			<rect x="1244" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M1244 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="1170" y="200" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="1218" cy="166" r="31" fill="#c9c4d8"/>
-			<rect x="1470" y="126" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M1470 170 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/><rect x="1396" y="200" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="1444" cy="166" r="31" fill="#a8a1bb"/>
+		<g transform="translate(771 182) scale(1.8)">
+			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
+			<g clip-path="url(#okno)">
+				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
+				
+			</g>
 		</g>
-		<circle cx="300" cy="406" r="78" fill="#402f65"/>
-		<circle cx="1300" cy="406" r="78" fill="#402f65"/>
-		<circle cx="300" cy="406" r="64" fill="#141414"/>
-		<circle cx="1300" cy="406" r="64" fill="#141414"/>
-		<circle cx="300" cy="406" r="24" fill="#a8a1bb"/>
-		<circle cx="1300" cy="406" r="24" fill="#a8a1bb"/>
+		<g transform="translate(1191 182) scale(1.8)">
+			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
+			<g clip-path="url(#okno)">
+				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
+				<g transform="translate(8 -4)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="92" cy="86" r="31" fill="#c9c4d8"/></g>
+			</g>
+		</g>
+		<g transform="translate(1611 182) scale(1.8)">
+			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
+			<g clip-path="url(#okno)">
+				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
+				<g transform="translate(-4 8)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="92" cy="86" r="31" fill="#a8a1bb"/></g>
+			</g>
+		</g>
+		<!-- točkovi, simetrično od sredine -->
+		<g>
+			<circle cx="330" cy="769" r="140" fill="#402f65"/><circle cx="330" cy="769" r="115" fill="#141414"/><circle cx="330" cy="769" r="43" fill="#a8a1bb"/>
+			<circle cx="1590" cy="769" r="140" fill="#402f65"/><circle cx="1590" cy="769" r="115" fill="#141414"/><circle cx="1590" cy="769" r="43" fill="#a8a1bb"/>
+		</g>
 	</svg>
-	<div class="pod"></div>
 </section>
 </body>
 </html>
