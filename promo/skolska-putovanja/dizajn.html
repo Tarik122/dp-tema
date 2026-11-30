@@ -7,7 +7,7 @@
 	Naslovna za tekst Eme Kamber o cijenama školskih putovanja (Mišljenje), 1080×1440.
 	Isti sistem kao cover „Treba li nam bolja organizacija e-mailova?“: oznaka, naslov, podnaslov gore,
 	ilustracija na „podu“ (1250 px), tamno podnožje s potpisom i logom.
-	Ilustracija: autobus koji izlazi iz kadra; u svakom prozoru je učenik, osim u jednom.
+	Ilustracija: sjedišta u autobusu s leđa; iznad svakog je glava učenika, osim iznad srednjeg (fokus na onome ko fali).
 	render.mjs pravi skolska-putovanja-1.png (2x).
 -->
 <style>
@@ -24,7 +24,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .naslov { margin-top: 28px; font-size: 90px; font-weight: 700; line-height: 1.03; letter-spacing: -0.022em; text-wrap: balance; }
 .dek { margin-top: 26px; font-size: 38px; line-height: 1.3; color: rgba(255, 255, 255, .8); text-wrap: pretty; }
 
-.autobus { position: absolute; left: 0; top: 860px; width: 1080px; height: 390px; }
+.autobus { position: absolute; left: 0; top: 700px; width: 1080px; height: 550px; }
 .podnozje { position: absolute; left: 0; right: 0; top: 1250px; bottom: 0; background: #35275a; }
 .podnozje::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }
 .pise { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); }
@@ -37,54 +37,28 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 <section class="slide">
 	<div class="gore">
 		<span class="oznaka">Mišljenje</span>
-		<h1 class="naslov">Ko ostaje kod kuće<br>kad je putovanje<br>preskupo?</h1>
+		<h1 class="naslov">Koliko košta<br>mjesto u&nbsp;autobusu?</h1>
 		<p class="dek">Školska putovanja, izleti i&nbsp;ekskurzije su prilika da se učenici spoje, a&nbsp;ne rastave.</p>
 	</div>
 
-	<!-- Autobus: okrenut lijevo, izlazi iz kadra desno. Pod je na dnu (y = 390). -->
-	<svg class="autobus" viewBox="0 0 1080 390" aria-hidden="true">
-		<defs>
-			<clipPath id="prozori">
-				<rect x="262" y="62" width="150" height="124" rx="16"/>
-				<rect x="426" y="62" width="150" height="124" rx="16"/>
-				<rect x="590" y="62" width="150" height="124" rx="16"/>
-				<rect x="754" y="62" width="150" height="124" rx="16"/>
-				<rect x="918" y="62" width="150" height="124" rx="16"/>
-			</clipPath>
-			<clipPath id="karoserija"><rect x="110" y="30" width="1100" height="304" rx="40"/></clipPath>
-		</defs>
-		<!-- karoserija -->
-		<g clip-path="url(#karoserija)">
-			<rect x="110" y="30" width="1100" height="304" fill="#ffffff"/>
-			<rect x="110" y="250" width="1100" height="84" fill="#e2deed"/>
-			<rect x="110" y="214" width="1100" height="12" fill="#e2deed"/>
-		</g>
-		<!-- vjetrobran i prozori -->
-		<rect x="128" y="62" width="112" height="152" rx="18" fill="#4a3d6e"/>
-		<g fill="#4a3d6e">
-			<rect x="262" y="62" width="150" height="124" rx="16"/>
-			<rect x="426" y="62" width="150" height="124" rx="16"/>
-			<rect x="590" y="62" width="150" height="124" rx="16"/>
-			<rect x="754" y="62" width="150" height="124" rx="16"/>
-			<rect x="918" y="62" width="150" height="124" rx="16"/>
-		</g>
-		<!-- učenici u prozorima (treći prozor je prazan) -->
-		<g clip-path="url(#prozori)">
-			<!-- glava malo ispred ramena: gledaju naprijed; različite veličine i nijanse -->
-			<g fill="#a8a1bb"><ellipse cx="338" cy="196" rx="54" ry="40"/><circle cx="324" cy="122" r="28"/></g>
-			<g fill="#c9c4d8"><ellipse cx="510" cy="200" rx="46" ry="36"/><circle cx="498" cy="134" r="23"/></g>
-			<g fill="#a8a1bb"><ellipse cx="832" cy="194" rx="50" ry="38"/><circle cx="818" cy="124" r="26"/></g>
-			<g fill="#c9c4d8"><ellipse cx="1004" cy="198" rx="52" ry="38"/><circle cx="990" cy="126" r="27"/></g>
-		</g>
-		<!-- točkovi -->
-		<g>
-			<circle cx="300" cy="338" r="64" fill="#402f65"/>
-			<circle cx="920" cy="338" r="64" fill="#402f65"/>
-			<circle cx="300" cy="338" r="52" fill="#141414"/>
-			<circle cx="920" cy="338" r="52" fill="#141414"/>
-			<circle cx="300" cy="338" r="20" fill="#a8a1bb"/>
-			<circle cx="920" cy="338" r="20" fill="#a8a1bb"/>
-		</g>
+	<!-- Sjedišta u autobusu, gledano s leđa. Iznad svakog je glava učenika, osim iznad srednjeg. Pod je na dnu (y = 550). -->
+	<svg class="autobus" viewBox="0 0 1080 550" aria-hidden="true">
+		<!-- glave (iza naslona); srednje sjedište je prazno -->
+		<circle cx="-6" cy="150" r="76" fill="#1c1531"/>
+		<circle cx="240" cy="150" r="72" fill="#6f6690"/>
+		<circle cx="786" cy="150" r="76" fill="#141414"/>
+		<circle cx="1086" cy="150" r="74" fill="#2b2147"/>
+		<!-- nasloni s bijelom navlakom -->
+		<path d="M-121 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 V550 H-121z" fill="#5a4c82"/>
+		<path d="M-121 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 v36 h-230z" fill="#e9e6f2"/>
+		<path d="M125 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 V550 H125z" fill="#5a4c82"/>
+		<path d="M125 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 v36 h-230z" fill="#e9e6f2"/>
+		<path d="M425 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 V550 H425z" fill="#5a4c82"/>
+		<path d="M425 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 v36 h-230z" fill="#e9e6f2"/>
+		<path d="M671 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 V550 H671z" fill="#5a4c82"/>
+		<path d="M671 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 v36 h-230z" fill="#e9e6f2"/>
+		<path d="M971 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 V550 H971z" fill="#5a4c82"/>
+		<path d="M971 210 a40 40 0 0 1 40 -40 h150 a40 40 0 0 1 40 40 v36 h-230z" fill="#e9e6f2"/>
 	</svg>
 
 	<div class="podnozje"></div>
