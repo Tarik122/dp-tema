@@ -9,7 +9,7 @@
 	1) naslovna: autobus izbliza, u srednjem prozoru prazno sjedište
 	2) autobus se nastavlja s naslovne (jedna panorama preko dva slajda); podebljana rečenica i tekst iz članka
 	3) cijene: stupci 475 KM i 350 KM na podu, tekst iz članka
-	4) poziv na cijeli tekst
+	4) poziv na cijeli tekst; uz podnožje vire sjedišta autobusa, srednje je prazno (onaj ko fali)
 	Ovaj fajl pravi skripta gen_putovanja.py. render.mjs pravi skolska-putovanja-1.png … -4.png (2x).
 -->
 <style>
@@ -28,6 +28,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .autobus { position: absolute; left: 0; top: 780px; width: 1080px; height: 470px; }
 .podnozje { position: absolute; left: 0; right: 0; top: 1250px; bottom: 0; background: #35275a; }
 .podnozje::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }
+.sjedista { position: absolute; left: 0; bottom: 190px; width: 1080px; height: 330px; }
 .pise { position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); }
 .pise b { color: #fff; font-weight: 700; }
 .logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
@@ -164,7 +165,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	</div>
 	<div class="stub" style="left: 432px; height: 442px; background: #a8a1bb">
 		<div class="iznos">350 KM</div>
-		<div class="opis">prema istraživanju</div>
+		<div class="opis">prema istraživanju autora</div>
 	</div>
 	<div class="podnozje"></div>
 	<p class="pise">Piše: <b>Ema Kamber</b></p>
@@ -177,6 +178,30 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 		<p class="veliki">Cijeli tekst je objavljen na stranici Druge perspektive</p>
 		<p class="sitno"><b>drugaperspektiva.org,</b> u rubrici Mišljenje</p>
 	</div>
+	<!-- Dva reda sjedišta u autobusu, vide se samo vrhovi uz podnožje; u prednjem redu srednje sjedište je prazno -->
+	<svg class="sjedista" viewBox="0 0 1080 330" aria-hidden="true">
+		<circle cx="-5" cy="150" r="34" fill="#6f6690"/>
+		<circle cx="223" cy="150" r="34" fill="#8a82a8"/>
+		<circle cx="451" cy="150" r="34" fill="#6f6690"/>
+		<circle cx="679" cy="150" r="34" fill="#8a82a8"/>
+		<circle cx="907" cy="150" r="34" fill="#6f6690"/>
+		<circle cx="1135" cy="150" r="34" fill="#8a82a8"/>
+		<path d="M-80 330 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V330z" fill="#4a3d6e"/><path d="M-80 206 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V206z" fill="#b9b3cc"/>
+		<path d="M148 330 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V330z" fill="#4a3d6e"/><path d="M148 206 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V206z" fill="#b9b3cc"/>
+		<path d="M376 330 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V330z" fill="#4a3d6e"/><path d="M376 206 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V206z" fill="#b9b3cc"/>
+		<path d="M604 330 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V330z" fill="#4a3d6e"/><path d="M604 206 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V206z" fill="#b9b3cc"/>
+		<path d="M832 330 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V330z" fill="#4a3d6e"/><path d="M832 206 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V206z" fill="#b9b3cc"/>
+		<path d="M1060 330 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V330z" fill="#4a3d6e"/><path d="M1060 206 V184 a34 34 0 0 1 34 -34 h82 a34 34 0 0 1 34 34 V206z" fill="#b9b3cc"/>
+		<circle cx="84" cy="186" r="46" fill="#a8a1bb"/>
+		<circle cx="312" cy="186" r="46" fill="#c9c4d8"/>
+		<circle cx="768" cy="186" r="46" fill="#a8a1bb"/>
+		<circle cx="996" cy="186" r="46" fill="#c9c4d8"/>
+		<path d="M-16 330 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V330z" fill="#5a4c82"/><path d="M-16 262 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V262z" fill="#e9e6f2"/>
+		<path d="M212 330 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V330z" fill="#5a4c82"/><path d="M212 262 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V262z" fill="#e9e6f2"/>
+		<path d="M440 330 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V330z" fill="#5a4c82"/><path d="M440 262 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V262z" fill="#e9e6f2"/>
+		<path d="M668 330 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V330z" fill="#5a4c82"/><path d="M668 262 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V262z" fill="#e9e6f2"/>
+		<path d="M896 330 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V330z" fill="#5a4c82"/><path d="M896 262 V240 a40 40 0 0 1 40 -40 h120 a40 40 0 0 1 40 40 V262z" fill="#e9e6f2"/>
+	</svg>
 	<div class="podnozje"></div>
 	<p class="pise">Piše: <b>Ema Kamber</b></p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
