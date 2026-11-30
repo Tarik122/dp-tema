@@ -4,17 +4,17 @@
  * Slug: druga-perspektiva/o-nama
  * Categories: druga-perspektiva, text
  * Keywords: o nama, redakcija, o novinama, kontakt, pridruži se
- * Description: Cijela stranica "O nama", u istom izgledu kao članak: naslov, podnaslov, rubrike, redakcija (puni se sama), kako nastaje tekst, najnoviji tekstovi i poziv da nam se pridružite.
+ * Description: Cijela stranica "O nama", u stilu stranice Igre: naslov od pločica, podnaslov, rubrike, redakcija (puni se sama), kako nastaje tekst, najnoviji tekstovi i poziv da nam se pridružite.
  * Block Types: core/post-content
  */
 
 $dp_ig = 'https://www.instagram.com/drugaperspektiva.dgs/';
 ?>
-<!-- wp:group {"align":"wide","className":"dp-article-head dp-about-head dp-about-v4","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"constrained","contentSize":"860px"}} -->
-<div class="wp-block-group alignwide dp-article-head dp-about-head dp-about-v4">
-	<!-- wp:heading {"level":1,"className":"dp-article-title","fontSize":"display"} -->
-	<h1 class="wp-block-heading dp-article-title has-display-font-size">Pišemo o školi u kojoj sjedimo i o svemu oko nje</h1>
-	<!-- /wp:heading -->
+<!-- wp:group {"className":"dp-about-head dp-about-v5","layout":{"type":"default"}} -->
+<div class="wp-block-group dp-about-head dp-about-v5">
+	<!-- wp:paragraph {"className":"dp-about-lead"} -->
+	<p class="dp-about-lead">Pišemo o školi u kojoj sjedimo i o svemu oko nje.</p>
+	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph {"className":"dp-about-dek"} -->
 	<p class="dp-about-dek">Druga perspektiva su učeničke novine Druge gimnazije Sarajevo. Pišemo o onome što se dešava u školi i oko nje: o nastavi i takmičenjima, o ljudima iz naših hodnika, o gradu u kojem živimo i o temama o kojima pričamo na odmoru. Sve tekstove pišu i uređuju učenici, a novine su urednički i finansijski nezavisne. Pokrenuo ih je Tarik Bećarević.</p>
@@ -46,25 +46,33 @@ $dp_ig = 'https://www.instagram.com/drugaperspektiva.dgs/';
 </div>
 <!-- /wp:group -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Kako nastaje tekst</h2>
-<!-- /wp:heading -->
+<!-- wp:group {"className":"dp-about-koraci","layout":{"type":"default"}} -->
+<div class="wp-block-group dp-about-koraci">
+	<!-- wp:heading -->
+	<h2 class="wp-block-heading">Kako nastaje tekst</h2>
+	<!-- /wp:heading -->
 
-<!-- wp:paragraph -->
-<p><strong>Ideja.</strong> Priča počinje pitanjem. Neko u školi ili gradu primijeti nešto i zapita se šta se zapravo desilo ili zašto je tako. Ako zanima nas, vjerovatno će zanimati i vas.</p>
-<!-- /wp:paragraph -->
+	<!-- wp:group {"className":"dp-about-notes","layout":{"type":"default"}} -->
+	<div class="wp-block-group dp-about-notes">
+		<!-- wp:paragraph -->
+		<p><strong>Ideja.</strong> Priča počinje pitanjem. Neko u školi ili gradu primijeti nešto i zapita se šta se zapravo desilo ili zašto je tako. Ako zanima nas, vjerovatno će zanimati i vas.</p>
+		<!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><strong>Pisanje.</strong> Autor razgovara s ljudima, provjerava podatke i piše prvu verziju. Ako priči treba fotografija ili ilustracija, i nju napravimo sami.</p>
-<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p><strong>Pisanje.</strong> Autor razgovara s ljudima, provjerava podatke i piše prvu verziju. Ako priči treba fotografija ili ilustracija, i nju napravimo sami.</p>
+		<!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><strong>Uređivanje.</strong> Urednik čita tekst kao neko ko o temi ne zna ništa, pita šta nije jasno i provjerava činjenice. Tek kad su sva pitanja riješena, tekst je spreman.</p>
-<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p><strong>Uređivanje.</strong> Urednik čita tekst kao neko ko o temi ne zna ništa, pita šta nije jasno i provjerava činjenice. Tek kad su sva pitanja riješena, tekst je spreman.</p>
+		<!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><strong>Objava.</strong> Tekst izlazi na sajtu, a isti dan i na Instagramu. Ako negdje pogriješimo, ispravku objavimo ispod teksta.</p>
-<!-- /wp:paragraph -->
+		<!-- wp:paragraph -->
+		<p><strong>Objava.</strong> Tekst izlazi na sajtu, a isti dan i na Instagramu. Ako negdje pogriješimo, ispravku objavimo ispod teksta.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
 
 <!-- wp:query {"queryId":14,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"dp-about-latest dp-min-1","metadata":{"name":"Najnovije od nas"}} -->
 <div class="wp-block-query dp-about-latest dp-min-1">
@@ -80,8 +88,8 @@ $dp_ig = 'https://www.instagram.com/drugaperspektiva.dgs/';
 </div>
 <!-- /wp:query -->
 
-<!-- wp:group {"className":"dp-fact-box dp-about-join","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"0.75rem"}},"backgroundColor":"papir-2","layout":{"type":"default"}} -->
-<div class="wp-block-group dp-fact-box dp-about-join has-papir-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:group {"className":"dp-about-join","layout":{"type":"default"}} -->
+<div class="wp-block-group dp-about-join">
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading">Želiš pisati s nama?</h2>
 	<!-- /wp:heading -->

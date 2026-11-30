@@ -2781,41 +2781,97 @@ nav.dp-nav {
 }
 
 /* =========================================================================
- * Stranica "O nama": isti izgled kao članak (naslov, podnaslov, tekst).
- * Ovdje su samo liste koje članak nema.
+ * Stranica "O nama": sestra stranice Igre. Igre su kockasta sveska,
+ * "O nama" je sveska na linije, sa istom crvenom marginom, naslovom od
+ * pločica, karticama sa selotejpom i žutim papirićima.
  * ====================================================================== */
 
+body:has(.dp-about) {
+	--dp-linija-sveske: #dfe5fb;
+	background-color: #fff;
+	background-image: linear-gradient(transparent 31px, var(--dp-linija-sveske) 31px, var(--dp-linija-sveske) 32px);
+	background-size: 100% 32px;
+}
+
+@media (min-width: 782px) {
+	body:has(.dp-about) .wp-site-blocks {
+		background-image: linear-gradient(90deg, transparent 71px, #f2a19a 71px, #f2a19a 73px, transparent 73px);
+	}
+}
+
+.dp-about {
+	overflow-x: clip;
+}
+
+.dp-about-content > * {
+	margin-block: 0;
+}
+
+/* Naslov od pločica */
+.dp-about-tiles {
+	margin: 0 auto !important;
+	text-align: center;
+}
+
+.dp-about-tiles-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem calc(var(--dp-about-tile, 4rem) * 0.55);
+}
+
+.dp-about-tiles .dp-tiles {
+	--dp-tile: clamp(3.25rem, 2rem + 5vw, 5.75rem);
+}
+
+/* Uvod */
 .dp-about-head {
-	margin-bottom: var(--wp--preset--spacing--50);
+	max-width: 44rem;
+	margin: 2rem auto 0 !important;
+	text-align: center;
+}
+
+.dp-about-lead {
+	margin: 0;
+	font-family: var(--dp-serif);
+	font-size: var(--wp--preset--font-size--naslov-l);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
 }
 
 .dp-about-dek {
-	max-width: 40rem;
 	margin: 1.25rem auto 0 !important;
 	font-size: var(--wp--preset--font-size--dek);
 	font-style: italic;
-	line-height: 1.45;
+	line-height: 1.5;
 }
 
+/* Naslovi odjeljaka */
 .dp-about-rubrike,
 .dp-about-redakcija,
+.dp-about-koraci,
 .dp-about-latest {
-	margin-top: 2.2em;
+	margin-top: clamp(3.5rem, 8vw, 5rem) !important;
 }
 
-.dp-about-rubrike > h2,
-.dp-about-redakcija > h2,
-.dp-about-latest > h2 {
-	margin-top: 0;
-	margin-bottom: 0.8em;
+.dp-about-content h2 {
+	margin: 0 0 1.75rem;
+	font-family: var(--dp-serif);
+	font-size: var(--wp--preset--font-size--naslov-m);
+	font-weight: 400;
+	line-height: 1.15;
+	text-align: center;
 }
 
+/* Oznaka (chip) */
 .dp-about-chip {
 	display: inline-block;
 	background: var(--dp-chip, var(--wp--preset--color--tinta));
 	color: var(--wp--preset--color--papir) !important;
 	font-family: var(--dp-sans);
-	font-size: var(--wp--preset--font-size--small);
+	font-size: 0.75rem;
 	font-weight: 700;
 	line-height: 1.2;
 	padding: 0.3em 0.55em 0.32em;
@@ -2827,115 +2883,236 @@ nav.dp-nav {
 	text-decoration: underline !important;
 }
 
-/* Rubrike: oznaka, ispod nje rečenica; tanke linije između. */
-.dp-article-body .dp-about-rubrike-list {
+/* Rubrike: kartice kao igre, sjenka u boji rubrike. */
+.dp-about-rubrike-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2.25rem 1.75rem;
 	margin: 0;
-	padding: 0;
+	padding: 0 8px 8px 0;
 	list-style: none;
 }
 
-.dp-article-body .dp-about-rubrike-list li {
-	margin: 0;
-	padding: 0.9rem 0;
-	border-bottom: var(--dp-line);
+.dp-about-card {
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	height: 100%;
+	padding: 1.5rem 1.25rem 1.25rem;
+	border: 2px solid var(--dp-ink);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 6px 6px 0 var(--dp-card);
+	color: var(--dp-ink);
+	text-decoration: none;
+	transform: rotate(-1deg);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.dp-about-rubrike-list li:first-child {
-	border-top: var(--dp-line);
+.dp-about-rubrike-list > li:nth-child(even) .dp-about-card {
+	transform: rotate(1deg);
 }
 
-.dp-about-rubrike-list p {
-	margin: 0.4rem 0 0;
+.dp-about-rubrike-list > li:nth-child(3n) .dp-about-card {
+	transform: rotate(-0.4deg);
 }
 
-/* Redakcija: jedan red koji se lista u stranu, da ne zauzima mnogo mjesta. */
+.dp-about-rubrike-list > li {
+	flex: 0 1 17rem;
+}
+
+@media (max-width: 600px) {
+	.dp-about-rubrike-list > li {
+		flex-basis: 100%;
+	}
+}
+
+/* Selotejp */
+.dp-about-card::before,
+.dp-about-team li::before {
+	content: "";
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	width: 76px;
+	height: 22px;
+	background: rgba(238, 128, 49, 0.45);
+	transform: translateX(-50%) rotate(-3deg);
+	pointer-events: none;
+}
+
+.dp-about-rubrike-list > li:nth-child(even) .dp-about-card::before,
+.dp-about-team li:nth-child(even)::before {
+	background: rgba(82, 113, 254, 0.35);
+	transform: translateX(-50%) rotate(4deg);
+}
+
+.dp-about-card:hover,
+.dp-about-card:focus-visible {
+	box-shadow: 9px 9px 0 var(--dp-card);
+	transform: rotate(0deg) translateY(-3px) !important;
+}
+
+.dp-about-card:focus-visible {
+	outline: 3px solid var(--wp--preset--color--plava);
+	outline-offset: 4px;
+}
+
+.dp-about-card-name {
+	font-family: var(--dp-sans);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.dp-about-card-line {
+	font-family: var(--dp-serif);
+	font-size: 1.0625rem;
+	line-height: 1.45;
+}
+
+/* Redakcija: kartice sa imenima u jednom redu koji se lista u stranu. */
 .dp-about-scroll {
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
 	scroll-snap-type: x proximity;
-	padding-bottom: 0.75rem;
+	margin-inline: calc(-1 * var(--dp-gutter));
+	padding: 16px var(--dp-gutter) 18px;
 	scrollbar-width: thin;
-	border-top: var(--dp-line);
-	border-bottom: var(--dp-line);
 }
 
 .dp-about-scroll:focus-visible {
 	outline: 3px solid var(--wp--preset--color--plava-chip);
-	outline-offset: 2px;
+	outline-offset: -3px;
 }
 
-.dp-article-body .dp-about-team {
+.dp-about-team {
 	display: flex;
+	gap: 1.5rem;
 	width: max-content;
-	margin: 0;
+	margin: 0 auto;
 	padding: 0;
 	list-style: none;
 }
 
-.dp-article-body .dp-about-team li {
-	flex: 0 0 11rem;
-	margin: 0;
-	padding: 0.9rem 1.25rem 0.25rem 0;
-	scroll-snap-align: start;
+.dp-about-team li {
+	position: relative;
+	flex: 0 0 12.5rem;
+	padding: 1.25rem 1rem 1rem;
+	border: 2px solid var(--dp-ink);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 5px 5px 0 var(--dp-card);
+	text-align: center;
+	scroll-snap-align: center;
+	transform: rotate(-1.2deg);
 }
 
-.dp-article-body .dp-about-team li + li {
-	padding-left: 1.25rem;
-	border-left: var(--dp-line);
+.dp-about-team li:nth-child(even) {
+	transform: rotate(1.2deg);
 }
 
-.dp-article-body .dp-about-person {
+.dp-about-person {
 	display: block;
-	color: inherit;
-	font-weight: 600;
-	line-height: 1.25;
+	color: var(--dp-ink);
+	font-family: var(--dp-serif);
+	font-size: 1.3125rem;
+	font-weight: 500;
+	line-height: 1.2;
 	text-decoration: none;
 }
 
-.dp-article-body .dp-about-person:hover {
+.dp-about-person:hover {
 	text-decoration: underline;
+	text-underline-offset: 0.15em;
 }
 
 .dp-about-person-chips {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 0.3rem;
-	margin-top: 0.5rem;
+	margin-top: 0.6rem;
 }
 
-.dp-about-person-chips .dp-about-chip {
-	font-size: 0.75rem;
+/* Kako nastaje tekst: žuti papirići. Ovo je stvarno redoslijed. */
+.dp-about-notes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: 1.5rem;
+	counter-reset: dp-korak;
 }
 
-/* Najnovije od nas: lista naslova sa tankim linijama. */
-.dp-article-body .dp-about-latest-list {
-	padding-left: 0;
+.dp-about-notes > p {
+	counter-increment: dp-korak;
+	margin: 0 !important;
+	padding: 1.1rem 1.15rem 1.25rem;
+	background: #fff3b0;
+	box-shadow: 0 6px 14px rgba(20, 20, 20, 0.12);
+	font-size: 1rem;
+	line-height: 1.5;
+	transform: rotate(-1.2deg);
+}
+
+.dp-about-notes > p:nth-child(even) {
+	transform: rotate(1.4deg);
+}
+
+.dp-about-notes > p:nth-child(3) {
+	transform: rotate(-0.5deg);
+}
+
+.dp-about-notes strong {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-family: var(--dp-sans);
+	font-size: 1.125rem;
+}
+
+.dp-about-notes strong::before {
+	content: counter(dp-korak) ". ";
+}
+
+/* Najnovije od nas: list papira sa naslovima. */
+.dp-about-latest-list {
+	max-width: 44rem;
+	margin: 0 auto !important;
+	padding: 0.25rem 1.5rem !important;
+	border: 2px solid var(--dp-ink);
+	border-radius: 6px;
+	background: #fff;
 }
 
 .dp-about-latest-list > li {
 	margin: 0 !important;
-	padding: 1rem 0;
-	border-bottom: var(--dp-line);
+	padding: 1.1rem 0;
 }
 
-.dp-about-latest-list > li:first-child {
+.dp-about-latest-list > li + li {
 	border-top: var(--dp-line);
 }
 
-.dp-article-body .dp-about-latest-title {
-	margin: 0.45rem 0 0;
+.dp-about-latest-list .dp-chip {
+	margin-bottom: 0.45rem;
+}
+
+.dp-about-latest-title {
+	margin: 0;
 	font-size: var(--wp--preset--font-size--naslov-s);
 	font-weight: 500;
 	line-height: 1.2;
 }
 
-.dp-article-body .dp-about-latest-title a,
-.dp-article-body .dp-about-latest-author a {
+.dp-about-latest-title a,
+.dp-about-latest-author a {
 	color: inherit;
 	text-decoration: none;
 }
 
-.dp-article-body .dp-about-latest-title a:hover {
+.dp-about-latest-title a:hover {
 	text-decoration: underline;
 }
 
@@ -2946,10 +3123,38 @@ nav.dp-nav {
 	font-weight: 700;
 }
 
+/* Poziv: veći žuti papirić, kao "Imate ideju za novu igru?" */
 .dp-about-join {
-	margin-top: 2.5em !important;
+	max-width: 36rem;
+	margin: clamp(4rem, 9vw, 5.5rem) auto 0 !important;
+	padding: 1.75rem 1.75rem 2rem;
+	background: #fff3b0;
+	box-shadow: 0 8px 18px rgba(20, 20, 20, 0.14);
+	text-align: center;
+	transform: rotate(-1.5deg);
 }
 
-.dp-about-join h2 {
-	margin: 0;
+.dp-about-join > * {
+	margin-block: 0;
+}
+
+.dp-about-content .dp-about-join h2 {
+	margin-bottom: 0.75rem;
+}
+
+.dp-about-join p {
+	font-size: 1.0625rem;
+	line-height: 1.5;
+}
+
+.dp-about-join a {
+	color: var(--dp-ink);
+	font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dp-about-card:hover,
+	.dp-about-card:focus-visible {
+		transform: none !important;
+	}
 }
