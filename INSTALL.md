@@ -23,7 +23,16 @@ DP logo se sam postavlja kao logo sajta. Datumi se sami pišu kao "11. april 202
 
 ## Stranica "O nama"
 
-Pri aktivaciji teme sama se pravi stranica **O nama** kao **nacrt** (adresa `/o-nama/`, link je u podnožju). Otvorite je u **Stranice**, pročitajte tekst, po želji ga izmijenite (npr. dodajte imena redakcije) i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji". Ako sajt već ima stranicu sa adresom `o-nama`, ništa se ne mijenja. Isti tekst možete ubaciti i bilo gdje drugdje: **Uzorci → Druga perspektiva → O nama**.
+Kad otvorite administraciju (wp-admin) nakon postavljanja teme, sama se napravi stranica **O nama** kao **skica** (adresa `/o-nama/`, link je u podnožju). Radi i kad temu samo zamijenite novom verzijom. Otvorite **Stranice → O nama**, pročitajte, izmijenite šta želite i kliknite **Objavi**. Dok je ne objavite, link u podnožju vodi na "stranica ne postoji".
+
+Šta se puni samo, bez ikakvog rada:
+- **Rubrike**: samo rubrike koje imaju tekstove, plus Igre. Rečenicu uz rubriku mijenjate u **Članci → Kategorije** → rubrika → polje **Opis**. Ako je Opis prazan, ide rečenica teme.
+- **Redakcija**: svako ko je objavio tekst, sa rubrikama za koje najčešće piše. Nalog "admin" se ne prikazuje. Ime se uzima iz **Korisnici → Profil → Prikaži ime javno kao**.
+- **Najnovije od nas**: zadnja tri teksta.
+
+Sve ostalo (naslov, podnaslov, koraci, okvir "Želiš pisati s nama?") je običan tekst koji mijenjate direktno u editoru. Stranica koristi ista slova i isti izgled kao članak. Redakcija je jedan red koji se lista u stranu, pa ne zauzima mnogo mjesta ni kad ima puno autora.
+
+Ako je stranica "O nama" već postojala kao skica sa starim tekstom, tekst se zamijeni novim. Objavljena stranica se nikad ne dira; novi izgled tada ubacite sami: otvorite stranicu, obrišite stari tekst, pa **+** gore lijevo → **Šabloni** → **Druga perspektiva** → **O nama**.
 
 ## 4. Stara tema i njeni dodaci
 
@@ -152,7 +161,7 @@ Tema radi i bez ovog dodatka; tada vrijede zadane postavke.
 
 **Izgled → Editor** (Site Editor). Tu se mijenjaju zaglavlje (meni), podnožje (tekst "O nama", linkovi) i rasporedi. Meni je u **Šabloni → Zaglavlje**.
 
-Korisni blokovi za pisanje su u editoru članka pod **Uzorci → Druga perspektiva**: info okvir, intervju, foto galerija, ispravka, napomena redakcije.
+Korisni blokovi za pisanje su u editoru članka pod **+ → Šabloni → Druga perspektiva**: info okvir, intervju, foto galerija, ispravka, napomena redakcije.
 
 Meni se mijenja u **Zaglavlje**.
 
