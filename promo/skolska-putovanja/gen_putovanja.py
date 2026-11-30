@@ -47,28 +47,19 @@ def bus(vx, sid):
 		<circle cx="1300" cy="406" r="24" fill="#a8a1bb"/>
 	</svg>'''
 
-def redovi_sjedista():
-    FLOOR = 330
-    def seat(x, w, top, body, cover, r=40):
-        return (f'<path d="M{x} {FLOOR} V{top+r} a{r} {r} 0 0 1 {r} -{r} h{w-2*r} a{r} {r} 0 0 1 {r} {r} V{FLOOR}z" fill="{body}"/>'
-                f'<path d="M{x} {top+r+22} V{top+r} a{r} {r} 0 0 1 {r} -{r} h{w-2*r} a{r} {r} 0 0 1 {r} {r} V{top+r+22}z" fill="{cover}"/>')
-    parts = []
-    # zadnji red: manji, tamniji, pomaknut u razmake (dubina)
-    back = [(-80, '#6f6690'), (148, '#8a82a8'), (376, '#6f6690'), (604, '#8a82a8'), (832, '#6f6690'), (1060, '#8a82a8')]
-    for x, hc in back:
-        parts.append(f'<circle cx="{x+75}" cy="150" r="34" fill="{hc}"/>')
-    for x, hc in back:
-        parts.append(seat(x, 150, 150, '#4a3d6e', '#b9b3cc', 34))
-    # prednji red: veći, svijetle navlake; srednje sjedište je prazno
-    front = [(-16, '#a8a1bb'), (212, '#c9c4d8'), (440, None), (668, '#a8a1bb'), (896, '#c9c4d8')]
-    for x, hc in front:
-        if hc:
-            parts.append(f'<circle cx="{x+100}" cy="186" r="46" fill="{hc}"/>')
-    for x, hc in front:
-        parts.append(seat(x, 200, 200, '#5a4c82', '#e9e6f2', 40))
-    inner = '\n\t\t'.join(parts)
-    return ('\t<!-- Dva reda sjedišta u autobusu, vide se samo vrhovi uz podnožje; u prednjem redu srednje sjedište je prazno -->\n'
-            '\t<svg class="sjedista" viewBox="0 0 1080 330" aria-hidden="true">\n\t\t' + inner + '\n\t</svg>')
+def karta():
+    return """	<!-- Karta za putovanje: grad, sajam i cijena iz članka; polje za ime učenika je prazno (onaj ko fali) -->
+	<div class="karta">
+		<div class="k-rupa" style="top: -24px"></div>
+		<div class="k-rupa" style="bottom: -24px"></div>
+		<div class="k-linija"></div>
+		<div class="k-glavni">
+			<div class="k-put">Putovanje u Zagreb</div>
+			<div class="k-sajam">Međunarodni sajam knjiga Interliber</div>
+		</div>
+		<div class="k-ime"><span>Ime učenika</span><i></i></div>
+		<div class="k-cijena"><span>cijena</span><b>475 KM</b></div>
+	</div>"""
 
 FOOT = '''	<div class="podnozje"></div>
 	<p class="pise">Piše: <b>Ema Kamber</b></p>
@@ -85,7 +76,7 @@ html = f'''<!doctype html>
 	1) naslovna: autobus izbliza, u srednjem prozoru prazno sjedište
 	2) autobus se nastavlja s naslovne (jedna panorama preko dva slajda); podebljana rečenica i tekst iz članka
 	3) cijene: stupci 475 KM i 350 KM na podu, tekst iz članka
-	4) poziv na cijeli tekst; uz podnožje vire sjedišta autobusa, srednje je prazno (onaj ko fali)
+	4) poziv na cijeli tekst; karta za putovanje oslonjena na pod; polje za ime je prazno (onaj ko fali)
 	Ovaj fajl pravi skripta gen_putovanja.py. render.mjs pravi skolska-putovanja-1.png … -4.png (2x).
 -->
 <style>
@@ -104,7 +95,19 @@ body {{ background: #777; font-family: "Lato", sans-serif; color: #fff; padding:
 .autobus {{ position: absolute; left: 0; top: 780px; width: 1080px; height: 470px; }}
 .podnozje {{ position: absolute; left: 0; right: 0; top: 1250px; bottom: 0; background: #35275a; }}
 .podnozje::before {{ content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }}
-.sjedista {{ position: absolute; left: 0; bottom: 190px; width: 1080px; height: 330px; }}
+.karta {{ position: absolute; left: 96px; bottom: 190px; width: 888px; height: 400px; background: #fff; border-radius: 30px; color: #141414;
+	transform: rotate(-3deg); transform-origin: 0 100%; box-shadow: 0 30px 70px rgba(16, 8, 36, .45), 0 4px 12px rgba(16, 8, 36, .28); }}
+.k-rupa {{ position: absolute; left: 616px; width: 48px; height: 48px; border-radius: 50%; background: #402f65; }}
+.k-linija {{ position: absolute; left: 638px; top: 28px; bottom: 28px; border-left: 4px dashed rgba(20, 20, 20, .22); }}
+.k-glavni {{ position: absolute; left: 56px; top: 56px; width: 530px; }}
+.k-put {{ font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }}
+.k-sajam {{ margin-top: 16px; font-size: 32px; line-height: 1.25; color: rgba(20, 20, 20, .62); text-wrap: balance; }}
+.k-ime {{ position: absolute; left: 56px; bottom: 56px; width: 500px; }}
+.k-ime span {{ display: block; font-size: 26px; color: rgba(20, 20, 20, .5); }}
+.k-ime i {{ display: block; margin-top: 34px; border-bottom: 3px solid rgba(20, 20, 20, .28); }}
+.k-cijena {{ position: absolute; left: 664px; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }}
+.k-cijena span {{ font-size: 26px; color: rgba(20, 20, 20, .5); }}
+.k-cijena b {{ margin-top: 8px; font-size: 54px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }}
 .pise {{ position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); }}
 .pise b {{ color: #fff; font-weight: 700; }}
 .logo {{ position: absolute; right: 64px; bottom: 72px; width: 100px; }}
@@ -168,7 +171,7 @@ body {{ background: #777; font-family: "Lato", sans-serif; color: #fff; padding:
 		<p class="veliki">Cijeli tekst je objavljen na stranici Druge perspektive</p>
 		<p class="sitno"><b>drugaperspektiva.org,</b> u rubrici Mišljenje</p>
 	</div>
-{redovi_sjedista()}
+{karta()}
 {FOOT}
 </section>
 
