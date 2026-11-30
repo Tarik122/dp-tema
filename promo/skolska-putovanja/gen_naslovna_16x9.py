@@ -40,7 +40,7 @@ html = f'''<!doctype html>
 <!--
 	Naslovna slika 16:9 (bez teksta) za članak Eme Kamber o cijenama školskih putovanja, za sajt.
 	Autobus s Instagram naslovne, dotjeran: velik u kadru, prednji dio lijevo, prazan prozor tačno u sredini
-	(radi u izrezima 3:2 i kvadrat koje pravi tema), ravna ilustracija bez zamućenja. Detalji: dvokrilna vrata,
+	(radi u izrezima 3:2 i kvadrat koje pravi tema), ravna ilustracija bez zamućenja. Detalji: dvokrilna vrata do dna karoserije,
 	ogledalo, tabla s linijom, mali narandžasti žmigavac; putnici različiti (slušalice, kapa); cesta s isprekidanom linijom.
 	Ovaj fajl pravi gen_naslovna_16x9.py; render-16x9.mjs pravi skolska-putovanja-16x9.png (3840×2160).
 -->
@@ -76,11 +76,13 @@ svg {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
 			<!-- tabla s linijom -->
 			<rect x="80" y="52" width="112" height="20" rx="6" fill="#4a3d6e"/>
 			<rect x="92" y="59" width="30" height="6" rx="3" fill="#a8a1bb"/><rect x="130" y="59" width="46" height="6" rx="3" fill="#6f6690"/>
-			<!-- dvokrilna vrata -->
-			<rect x="66" y="80" width="64" height="200" rx="14" fill="#4a3d6e"/>
-			<rect x="136" y="80" width="64" height="200" rx="14" fill="#4a3d6e"/>
-			<rect x="132" y="80" width="2" height="200" fill="#d6d1e4"/>
-			<rect x="120" y="170" width="6" height="34" rx="3" fill="#a8a1bb"/><rect x="140" y="170" width="6" height="34" rx="3" fill="#a8a1bb"/>
+			<!-- dvokrilna vrata: od table do dna karoserije, staklo gore, puna ploča dolje, bez kvaka -->
+			<rect x="76" y="80" width="128" height="318" rx="10" fill="none" stroke="#cfc9e0" stroke-width="3.5"/>
+			<rect x="138.25" y="80" width="3.5" height="318" fill="#cfc9e0"/>
+			<rect x="85" y="92" width="48" height="164" rx="12" fill="#4a3d6e"/>
+			<rect x="147" y="92" width="48" height="164" rx="12" fill="#4a3d6e"/>
+			<rect x="85" y="272" width="48" height="114" rx="10" fill="none" stroke="#d6d1e4" stroke-width="2.5"/>
+			<rect x="147" y="272" width="48" height="114" rx="10" fill="none" stroke="#d6d1e4" stroke-width="2.5"/>
 			<!-- ogledalo i žmigavac -->
 			<rect x="22" y="132" width="20" height="8" rx="4" fill="#141414"/><rect x="12" y="112" width="16" height="64" rx="7" fill="#141414"/>
 			<rect x="42" y="268" width="12" height="26" rx="6" fill="#ee8031"/>
