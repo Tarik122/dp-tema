@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>DP: Općina Centar, stipendije 2026/2027 (slajd 2)</title>
+<!--
+	Slajd 2 za vijest o stipendijama Općine Centar (školska 2026/2027), 1080×1440.
+	Isti raspored kao „Rezultat“ u DP objave (DP moderni): fotografija gore (55 %), traka u boji ispod:
+	narandžasta oznaka + logo, naslov, pa dva reda s linijama (rok i iznos). Slajd 1 se pravi u WordPressu.
+	Činjenice: javni poziv Općine Centar od 20. 11. 2026. Rok za prijave 7. decembar 2026; iznos 120–200 KM mjesečno.
+	render.mjs pravi stipendije-centar-1.png (2x).
+-->
+<style>
+@font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("../../dp-objave/assets/fonts/lato-900.woff2") format("woff2"); }
+
+:root { --ljubicasta: #402f65; --narandza: #ee8031; --linija: rgba(255, 255, 255, .2); --m: 64px; }
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; }
+.slide { position: relative; overflow: hidden; width: 1080px; height: 1440px; background: var(--ljubicasta); }
+
+.foto { position: absolute; left: 0; top: 0; width: 100%; height: 792px; object-fit: cover; object-position: 50% 58%; }
+.sjena { position: absolute; left: 0; right: 0; top: 612px; height: 180px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.35)); }
+
+.traka { position: absolute; left: var(--m); right: var(--m); top: 844px; }
+.oznaka { display: inline-block; padding: 0 0.45em; height: 1.45em; line-height: 1.45em; font-size: 34px; font-weight: 700; color: #fff; background: var(--narandza); white-space: nowrap; }
+.logo { position: absolute; right: var(--m); top: 846px; width: 84px; }
+.naslov { margin-top: 20px; font-size: 88px; font-weight: 700; line-height: 1; letter-spacing: -0.022em; }
+
+.redovi { position: absolute; left: var(--m); right: var(--m); top: 1031px; }
+.red { position: relative; display: flex; align-items: center; justify-content: space-between; height: 156px; border-top: 2px solid var(--linija); }
+.red .ime { padding-left: 30px; font-size: 50px; font-weight: 700; letter-spacing: -0.015em; }
+.red .vrijednost { font-size: 80px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+.red.vazno::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 69px; margin-top: -34px; background: var(--narandza); }
+</style>
+</head>
+<body>
+
+<section class="slide">
+	<img class="foto" src="foto.jpg" alt="">
+	<div class="sjena"></div>
+
+	<div class="traka">
+		<span class="oznaka">Općina Centar</span>
+		<h1 class="naslov">Stipendije 2026/2027</h1>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+
+	<div class="redovi">
+		<div class="red vazno"><span class="ime">Rok za prijave</span><span class="vrijednost">7.12.</span></div>
+		<div class="red"><span class="ime">Mjesečni iznos</span><span class="vrijednost">120 – 200 KM</span></div>
+	</div>
+</section>
+
+</body>
+</html>
