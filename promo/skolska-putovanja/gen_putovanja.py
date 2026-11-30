@@ -47,35 +47,6 @@ def bus(vx, sid):
 		<circle cx="1300" cy="406" r="24" fill="#a8a1bb"/>
 	</svg>'''
 
-# mali autobus koji odlazi (slajd 4)
-def small_bus():
-    wins = [-54, 172, 398]; cols = {-54: '#c9c4d8', 172: '#a8a1bb', 398: '#c9c4d8'}
-    clips = '\n'.join(f'\t\t\t\t<rect x="{x}" y="80" width="210" height="180" rx="18"/>' for x in wins)
-    glass = '\n'.join(f'\t\t\t<rect x="{x}" y="80" width="210" height="180" rx="18"/>' for x in wins)
-    inside = '\n'.join('\t\t\t' + seat(x, 80) + person(x, 80, cols[x]) for x in wins)
-    return f'''	<svg class="odlazi" viewBox="0 0 700 470" aria-hidden="true">
-		<defs>
-			<clipPath id="prozoriM">
-{clips}
-			</clipPath>
-			<clipPath id="karoserijaM"><rect x="-500" y="40" width="1140" height="370" rx="60"/></clipPath>
-		</defs>
-		<g clip-path="url(#karoserijaM)">
-			<rect x="-500" y="40" width="1140" height="370" fill="#ffffff"/>
-			<rect x="-500" y="330" width="1140" height="80" fill="#e2deed"/>
-			<rect x="-500" y="290" width="1140" height="14" fill="#e2deed"/>
-		</g>
-		<g fill="#4a3d6e">
-{glass}
-		</g>
-		<g clip-path="url(#prozoriM)">
-{inside}
-		</g>
-		<circle cx="470" cy="406" r="78" fill="#402f65"/>
-		<circle cx="470" cy="406" r="64" fill="#141414"/>
-		<circle cx="470" cy="406" r="24" fill="#a8a1bb"/>
-	</svg>'''
-
 FOOT = '''	<div class="podnozje"></div>
 	<p class="pise">Piše: <b>Ema Kamber</b></p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">'''
@@ -91,7 +62,7 @@ html = f'''<!doctype html>
 	1) naslovna: autobus izbliza, u srednjem prozoru prazno sjedište
 	2) autobus se nastavlja s naslovne (jedna panorama preko dva slajda); podebljana rečenica i tekst iz članka
 	3) cijene: stupci 475 KM i 350 KM na podu, tekst iz članka
-	4) poziv na cijeli tekst, autobus odlazi iz kadra
+	4) poziv na cijeli tekst
 	Ovaj fajl pravi skripta gen_putovanja.py. render.mjs pravi skolska-putovanja-1.png … -4.png (2x).
 -->
 <style>
@@ -108,7 +79,6 @@ body {{ background: #777; font-family: "Lato", sans-serif; color: #fff; padding:
 .dek {{ margin-top: 26px; font-size: 38px; line-height: 1.3; color: rgba(255, 255, 255, .8); text-wrap: pretty; }}
 
 .autobus {{ position: absolute; left: 0; top: 780px; width: 1080px; height: 470px; }}
-.odlazi {{ position: absolute; left: 0; bottom: 190px; width: 420px; height: 282px; }}
 .podnozje {{ position: absolute; left: 0; right: 0; top: 1250px; bottom: 0; background: #35275a; }}
 .podnozje::before {{ content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255, 255, 255, .34); }}
 .pise {{ position: absolute; left: 96px; bottom: 90px; font-size: 30px; color: rgba(255, 255, 255, .82); }}
@@ -168,13 +138,12 @@ body {{ background: #777; font-family: "Lato", sans-serif; color: #fff; padding:
 {FOOT}
 </section>
 
-<!-- 4: poziv na cijeli tekst; autobus odlazi iz kadra -->
+<!-- 4: poziv na cijeli tekst -->
 <section class="slide">
 	<div class="blok">
 		<p class="veliki">Cijeli tekst je objavljen na stranici Druge perspektive</p>
 		<p class="sitno"><b>drugaperspektiva.org,</b> u rubrici Mišljenje</p>
 	</div>
-{small_bus()}
 {FOOT}
 </section>
 
