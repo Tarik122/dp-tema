@@ -2789,6 +2789,24 @@ nav.dp-nav {
 	margin-bottom: var(--wp--preset--spacing--50);
 }
 
+/* Pečat "Od 2024.", isti kao "beta" na stranici Igre. */
+.dp-about-head > .dp-about-stamp {
+	display: inline-block;
+	margin: 0 auto 1.5rem !important;
+	transform: rotate(-6deg);
+}
+
+/* Odvojen pasus o tome ko piše novine, s velikim početnim slovom. */
+.dp-about-intro::first-letter {
+	float: left;
+	margin: 0.06em 0.1em 0 0;
+	font-family: var(--dp-display);
+	font-size: 3.6em;
+	font-weight: 500;
+	line-height: 0.85;
+	color: var(--wp--preset--color--plava-chip);
+}
+
 .dp-about-dek {
 	max-width: 40rem;
 	margin: 1.25rem auto 0 !important;
@@ -2914,33 +2932,58 @@ nav.dp-nav {
 	font-size: 0.75rem;
 }
 
-/* Kako nastaje tekst: koraci na jednom žutom papiriću, zalijepljenom selotejpom. */
-.dp-about-note {
-	position: relative;
+/* Kako nastaje tekst: četiri žuta papirića, svaki zalijepljen selotejpom. */
+.dp-about-notes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 2rem 1.5rem;
 	margin-top: 1.75rem !important;
-	padding: 1.75rem 1.5rem 1.5rem;
-	background: #fff3b0;
-	box-shadow: 0 6px 14px rgba(20, 20, 20, 0.12);
-	transform: rotate(-0.8deg);
 }
 
-.dp-about-note::before {
+.dp-about-notes > p {
+	position: relative;
+	margin: 0 !important;
+	padding: 1.5rem 1.25rem 1.25rem;
+	background: #fff3b0;
+	box-shadow: 0 6px 14px rgba(20, 20, 20, 0.12);
+	font-size: 1.0625rem;
+	line-height: 1.5;
+	transform: rotate(-1.2deg);
+}
+
+.dp-about-notes > p:nth-child(2) {
+	transform: rotate(1.3deg);
+}
+
+.dp-about-notes > p:nth-child(3) {
+	transform: rotate(0.6deg);
+}
+
+.dp-about-notes > p:nth-child(4) {
+	transform: rotate(-0.7deg);
+}
+
+.dp-about-notes > p::before {
 	content: "";
 	position: absolute;
-	top: -12px;
+	top: -11px;
 	left: 50%;
-	width: 90px;
-	height: 24px;
+	width: 72px;
+	height: 22px;
 	background: rgba(82, 113, 254, 0.35);
 	transform: translateX(-50%) rotate(3deg);
 }
 
-.dp-about-note > p {
-	margin: 0;
+.dp-about-notes > p:nth-child(even)::before {
+	background: rgba(238, 128, 49, 0.45);
+	transform: translateX(-50%) rotate(-4deg);
 }
 
-.dp-about-note > p + p {
-	margin-top: 0.9em;
+.dp-about-notes strong {
+	display: block;
+	margin-bottom: 0.3rem;
+	font-family: var(--dp-sans);
+	font-size: 1.125rem;
 }
 
 /* Najnovije od nas: lista naslova sa tankim linijama. */

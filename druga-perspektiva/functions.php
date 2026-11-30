@@ -485,7 +485,7 @@ add_action( 'after_switch_theme', 'dp_set_default_logo' );
  * ---------------------------------------------------------------------- */
 
 /** Verzija teksta stranice "O nama"; povećajte je kad se uzorak bitno promijeni. */
-const DP_ABOUT_VERSION = 5;
+const DP_ABOUT_VERSION = 6;
 
 /*
  * Rečenica uz svaku rubriku na stranici "O nama", ako kategorija nema svoj
@@ -521,7 +521,7 @@ function dp_create_about_page() {
 
 	$page = get_page_by_path( 'o-nama', OBJECT, 'page' );
 	if ( $page ) {
-		if ( 'draft' === $page->post_status && false === strpos( $page->post_content, 'dp-about-v5' ) ) {
+		if ( 'draft' === $page->post_status && false === strpos( $page->post_content, 'dp-about-v6' ) ) {
 			wp_update_post(
 				array(
 					'ID'           => $page->ID,

@@ -10,17 +10,25 @@
 
 $dp_ig = 'https://www.instagram.com/drugaperspektiva.dgs/';
 ?>
-<!-- wp:group {"align":"wide","className":"dp-article-head dp-about-head dp-about-v5","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"constrained","contentSize":"860px"}} -->
-<div class="wp-block-group alignwide dp-article-head dp-about-head dp-about-v5">
+<!-- wp:group {"align":"wide","className":"dp-article-head dp-about-head dp-about-v6","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div class="wp-block-group alignwide dp-article-head dp-about-head dp-about-v6">
+	<!-- wp:paragraph {"className":"dp-stamp dp-about-stamp"} -->
+	<p class="dp-stamp dp-about-stamp">Od 2024.</p>
+	<!-- /wp:paragraph -->
+
 	<!-- wp:heading {"level":1,"className":"dp-article-title","fontSize":"display"} -->
 	<h1 class="wp-block-heading dp-article-title has-display-font-size">Pišemo o školi u kojoj sjedimo i o svemu oko nje</h1>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"dp-about-dek"} -->
-	<p class="dp-about-dek">Druga perspektiva su učeničke novine Druge gimnazije Sarajevo. Pišemo o onome što se dešava u školi i oko nje: o nastavi i takmičenjima, o ljudima iz naših hodnika, o gradu u kojem živimo i o temama o kojima pričamo na odmoru. Sve tekstove pišu i uređuju učenici, a novine su urednički i finansijski nezavisne. Pokrenuo ih je Tarik Bećarević.</p>
+	<p class="dp-about-dek">Druga perspektiva su učeničke novine Druge gimnazije Sarajevo. Pišemo o onome što se dešava u školi i oko nje: o nastavi i takmičenjima, o ljudima iz naših hodnika, o gradu u kojem živimo i o temama o kojima pričamo na odmoru.</p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"dp-about-intro"} -->
+<p class="dp-about-intro">Sve što pročitate na ovom sajtu napisali su i uredili učenici. Novine su urednički i finansijski nezavisne: o tome šta ćemo objaviti odlučuje samo redakcija, a ne škola, sponzori ili bilo ko drugi. Druga perspektiva postoji od 2024. godine, a pokrenuo ju je Tarik Bećarević.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"dp-about-rubrike","layout":{"type":"default"}} -->
 <div class="wp-block-group dp-about-rubrike">
@@ -50,8 +58,8 @@ $dp_ig = 'https://www.instagram.com/drugaperspektiva.dgs/';
 <h2 class="wp-block-heading">Kako nastaje tekst</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"className":"dp-about-note","layout":{"type":"default"}} -->
-<div class="wp-block-group dp-about-note">
+<!-- wp:group {"className":"dp-about-notes","layout":{"type":"default"}} -->
+<div class="wp-block-group dp-about-notes">
 	<!-- wp:paragraph -->
 	<p><strong>Ideja.</strong> Priča počinje pitanjem. Neko u školi ili gradu primijeti nešto i zapita se šta se zapravo desilo ili zašto je tako. Ako zanima nas, vjerovatno će zanimati i vas.</p>
 	<!-- /wp:paragraph -->
