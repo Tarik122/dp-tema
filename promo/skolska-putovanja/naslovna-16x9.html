@@ -5,72 +5,92 @@
 <title>DP: Moraju li školska putovanja biti tako skupa? (naslovna 16:9)</title>
 <!--
 	Naslovna slika 16:9 (bez teksta) za članak Eme Kamber o cijenama školskih putovanja, za sajt.
-	Na sajtu se ista slika prikazuje na tri načina: cijela (stranica članka), 3:2 (naslovna, kartice) i kao centralni kvadrat (sličice).
-	Zato je autobus izbliza i širi od kadra, prazno sjedište je tačno u sredini, a točkovi su simetrično
-	±630 px od sredine: u kvadratu se ne vide, u 3:2 i 16:9 se vide oba. Nema ničeg bitnog uz ivice.
-	render-16x9.mjs pravi skolska-putovanja-16x9.png (3840×2160).
+	Kao i web naslovna članka o e-mailovima, ovo nije Instagram naslovna u širem kadru: ilustracija je cijeli kadar.
+	Pogled iznutra: redovi sjedišta s leđa, tri sloja dubine (zamućen daleki red s ručkama, oštar srednji red,
+	jako zamućena sjedišta uz ivice). Jedino oštro prazno sjedište je tačno u sredini, pa radi i u izrezima
+	3:2 i kvadrat koje pravi tema. Nema poda ni podnožja.
+	Ovaj fajl pravi gen_naslovna_16x9.py; render-16x9.mjs pravi skolska-putovanja-16x9.png (3840×2160).
 -->
 <style>
 * { box-sizing: border-box; margin: 0; }
 body { background: #777; }
 .slide { position: relative; overflow: hidden; width: 1920px; height: 1080px; background: #402f65; }
-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.slide svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.daleko { filter: blur(4px); }
+.sredina { filter: drop-shadow(0 -10px 34px rgba(16, 8, 36, .55)); }
+.blizu { filter: blur(11px); }
 </style>
 </head>
 <body>
 <section class="slide">
-	<svg viewBox="0 0 1920 1080" aria-hidden="true">
-		<defs>
-			<clipPath id="okno"><rect x="0" y="0" width="210" height="180" rx="18"/></clipPath>
-		</defs>
-		<!-- tlo ispod poda -->
-		<rect x="0" y="909" width="1920" height="171" fill="#35275a"/>
-		<rect x="0" y="908" width="1920" height="2" fill="rgba(255,255,255,.34)"/>
-		<!-- karoserija preko cijele širine -->
-		<rect x="-50" y="110" width="2020" height="666" fill="#ffffff"/>
-		<rect x="-50" y="560" width="2020" height="25" fill="#e2deed"/>
-		<rect x="-50" y="632" width="2020" height="144" fill="#e2deed"/>
-		<!-- prozori s putnicima; srednji je prazan -->
-		<g transform="translate(-69 182) scale(1.8)">
-			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
-			<g clip-path="url(#okno)">
-				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
-				<g transform="translate(4 6)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="92" cy="86" r="31" fill="#c9c4d8"/></g>
-			</g>
-		</g>
-		<g transform="translate(351 182) scale(1.8)">
-			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
-			<g clip-path="url(#okno)">
-				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
-				<g transform="translate(-6 0)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="92" cy="86" r="31" fill="#a8a1bb"/></g>
-			</g>
-		</g>
-		<g transform="translate(771 182) scale(1.8)">
-			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
-			<g clip-path="url(#okno)">
-				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
-				
-			</g>
-		</g>
-		<g transform="translate(1191 182) scale(1.8)">
-			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
-			<g clip-path="url(#okno)">
-				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
-				<g transform="translate(8 -4)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#c9c4d8"/><circle cx="92" cy="86" r="31" fill="#c9c4d8"/></g>
-			</g>
-		</g>
-		<g transform="translate(1611 182) scale(1.8)">
-			<rect x="0" y="0" width="210" height="180" rx="18" fill="#4a3d6e"/>
-			<g clip-path="url(#okno)">
-				<rect x="118" y="46" width="66" height="170" rx="18" fill="#5a4c82"/><path d="M118 90 v-26 a18 18 0 0 1 18 -18 h30 a18 18 0 0 1 18 18 v26z" fill="#e9e6f2"/>
-				<g transform="translate(-4 8)"><rect x="44" y="120" width="106" height="130" rx="48" fill="#a8a1bb"/><circle cx="92" cy="86" r="31" fill="#a8a1bb"/></g>
-			</g>
-		</g>
-		<!-- točkovi, simetrično od sredine -->
-		<g>
-			<circle cx="330" cy="769" r="140" fill="#402f65"/><circle cx="330" cy="769" r="115" fill="#141414"/><circle cx="330" cy="769" r="43" fill="#a8a1bb"/>
-			<circle cx="1590" cy="769" r="140" fill="#402f65"/><circle cx="1590" cy="769" r="115" fill="#141414"/><circle cx="1590" cy="769" r="43" fill="#a8a1bb"/>
-		</g>
+	<svg class="daleko" viewBox="0 0 1920 1080" aria-hidden="true">
+		<rect x="-20" y="96" width="1960" height="14" rx="7" fill="#d9d3ea" opacity=".75"/>
+		<g transform="rotate(-6 90 110)"><line x1="90" y1="110" x2="90" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="63" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(4 305 110)"><line x1="305" y1="110" x2="305" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="278" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(-2 520 110)"><line x1="520" y1="110" x2="520" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="493" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(7 735 110)"><line x1="735" y1="110" x2="735" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="708" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(-5 950 110)"><line x1="950" y1="110" x2="950" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="923" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(3 1165 110)"><line x1="1165" y1="110" x2="1165" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="1138" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(-7 1380 110)"><line x1="1380" y1="110" x2="1380" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="1353" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(5 1595 110)"><line x1="1595" y1="110" x2="1595" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="1568" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<g transform="rotate(-3 1810 110)"><line x1="1810" y1="110" x2="1810" y2="150" stroke="#d9d3ea" stroke-width="8" opacity=".75"/><rect x="1783" y="146" width="54" height="96" rx="27" fill="none" stroke="#e9e6f2" stroke-width="10" opacity=".8"/></g>
+		<ellipse cx="60" cy="316" rx="40" ry="42.4" fill="#7a7194"/>
+		<ellipse cx="244" cy="316" rx="40" ry="42.4" fill="#675e88"/>
+		<ellipse cx="416" cy="316" rx="40" ry="42.4" fill="#6f6690"/>
+		<ellipse cx="600" cy="316" rx="40" ry="42.4" fill="#7a7194"/>
+		<ellipse cx="784" cy="316" rx="40" ry="42.4" fill="#675e88"/>
+		<ellipse cx="956" cy="316" rx="40" ry="42.4" fill="#6f6690"/>
+		<ellipse cx="1140" cy="316" rx="40" ry="42.4" fill="#7a7194"/>
+		<ellipse cx="1324" cy="316" rx="40" ry="42.4" fill="#675e88"/>
+		<ellipse cx="1496" cy="316" rx="40" ry="42.4" fill="#6f6690"/>
+		<ellipse cx="1680" cy="316" rx="40" ry="42.4" fill="#7a7194"/>
+		<ellipse cx="1864" cy="316" rx="40" ry="42.4" fill="#675e88"/>
+		<path d="M-15.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M-15.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M165.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M165.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M345.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M345.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M525.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M525.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M705.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M705.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M885.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M885.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M1065.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M1065.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M1245.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M1245.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M1425.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M1425.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M1605.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M1605.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<path d="M1785.0 1200 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V1200z" fill="#45386a"/><path d="M1785.0 386 V360 a30 30 0 0 1 30 -30 h90 a30 30 0 0 1 30 30 V386z" fill="#a69fbd"/>
+		<ellipse cx="37" cy="400" rx="52" ry="55.1" fill="#7a7194"/>
+		<ellipse cx="273" cy="400" rx="52" ry="55.1" fill="#867da0"/>
+		<ellipse cx="497" cy="400" rx="52" ry="55.1" fill="#70678c"/>
+		<ellipse cx="733" cy="400" rx="52" ry="55.1" fill="#8a82a6"/>
+		<ellipse cx="957" cy="400" rx="52" ry="55.1" fill="#7a7194"/>
+		<ellipse cx="1193" cy="400" rx="52" ry="55.1" fill="#867da0"/>
+		<ellipse cx="1417" cy="400" rx="52" ry="55.1" fill="#70678c"/>
+		<ellipse cx="1653" cy="400" rx="52" ry="55.1" fill="#8a82a6"/>
+		<ellipse cx="1877" cy="400" rx="52" ry="55.1" fill="#7a7194"/>
+		<path d="M-60.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M-60.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M170.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M170.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M400.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M400.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M630.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M630.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M860.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M860.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M1090.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M1090.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M1320.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M1320.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M1550.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M1550.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+		<path d="M1780.0 1200 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V1200z" fill="#4a3d6e"/><path d="M1780.0 492 V458 a38 38 0 0 1 38 -38 h124 a38 38 0 0 1 38 38 V492z" fill="#b9b3cc"/>
+	</svg>
+	<svg class="sredina" viewBox="0 0 1920 1080" aria-hidden="true">
+		<ellipse cx="212" cy="596" rx="80" ry="84.8" fill="#a8a1bb"/>
+		<ellipse cx="600" cy="582" rx="84" ry="89.0" fill="#c9c4d8"/>
+		<ellipse cx="1324" cy="600" rx="78" ry="82.7" fill="#b7b1c9"/>
+		<ellipse cx="1712" cy="586" rx="82" ry="86.9" fill="#a8a1bb"/>
+		<path d="M55.0 1200 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V1200z" fill="#5a4c82"/><path d="M55.0 708 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V708z" fill="#e9e6f2"/><rect x="55" y="708" width="330" height="6" fill="#4d4073"/><rect x="99" y="900" width="242" height="150" rx="28" fill="#50437a"/><rect x="99" y="900" width="242" height="10" rx="5" fill="#6a5c92"/>
+		<path d="M425.0 1200 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V1200z" fill="#5a4c82"/><path d="M425.0 708 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V708z" fill="#e9e6f2"/><rect x="425" y="708" width="330" height="6" fill="#4d4073"/><rect x="469" y="900" width="242" height="150" rx="28" fill="#50437a"/><rect x="469" y="900" width="242" height="10" rx="5" fill="#6a5c92"/>
+		<path d="M795.0 1200 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V1200z" fill="#5a4c82"/><path d="M795.0 708 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V708z" fill="#ffffff"/><rect x="795" y="708" width="330" height="6" fill="#4d4073"/><rect x="839" y="900" width="242" height="150" rx="28" fill="#50437a"/><rect x="839" y="900" width="242" height="10" rx="5" fill="#6a5c92"/>
+		<path d="M1165.0 1200 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V1200z" fill="#5a4c82"/><path d="M1165.0 708 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V708z" fill="#e9e6f2"/><rect x="1165" y="708" width="330" height="6" fill="#4d4073"/><rect x="1209" y="900" width="242" height="150" rx="28" fill="#50437a"/><rect x="1209" y="900" width="242" height="10" rx="5" fill="#6a5c92"/>
+		<path d="M1535.0 1200 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V1200z" fill="#5a4c82"/><path d="M1535.0 708 V676 a66 66 0 0 1 66 -66 h198 a66 66 0 0 1 66 66 V708z" fill="#e9e6f2"/><rect x="1535" y="708" width="330" height="6" fill="#4d4073"/><rect x="1579" y="900" width="242" height="150" rx="28" fill="#50437a"/><rect x="1579" y="900" width="242" height="10" rx="5" fill="#6a5c92"/>
+	</svg>
+	<svg class="blizu" viewBox="0 0 1920 1080" aria-hidden="true">
+		<ellipse cx="40" cy="800" rx="130" ry="137.8" fill="#a8a1bb"/>
+		<ellipse cx="1890" cy="800" rx="130" ry="137.8" fill="#c9c4d8"/>
+		<path d="M-260.0 1200 V930 a90 90 0 0 1 90 -90 h420 a90 90 0 0 1 90 90 V1200z" fill="#5a4c82"/><path d="M-260.0 970 V930 a90 90 0 0 1 90 -90 h420 a90 90 0 0 1 90 90 V970z" fill="#e9e6f2"/>
+		<path d="M1590.0 1200 V930 a90 90 0 0 1 90 -90 h420 a90 90 0 0 1 90 90 V1200z" fill="#5a4c82"/><path d="M1590.0 970 V930 a90 90 0 0 1 90 -90 h420 a90 90 0 0 1 90 90 V970z" fill="#e9e6f2"/>
 	</svg>
 </section>
 </body>
