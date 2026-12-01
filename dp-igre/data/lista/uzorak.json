@@ -1,5 +1,5 @@
 {
-  "igra": "dp-igre: lista (po uzoru na Krillion)",
+  "igra": "dp-igre: Dubina (radni naziv), po uzoru na Krillion",
   "uzorak": true,
   "datum": null,
   "jezik": "bs (ijekavica)",
@@ -22,242 +22,2777 @@
     }
   ],
   "pravila_unosa": {
-    "poredjenje": "Unos se pretvara u mala slova, uklanjaju se razmaci na početku i kraju, a višestruki razmaci se spajaju u jedan. Zatim se traži tačno poklapanje s listom 'oblici'.",
-    "oblici": "Svaki oblik postoji sa i bez č/ć/š/ž/đ (đ kao 'dj' i kao 'd').",
-    "isti_oblik_vise_pitanja": "Ista riječ može biti odgovor na dva pitanja (npr. 'Uran' je planeta i hemijski element); svako pitanje se boduje posebno."
+    "normalizacija": "Prije poređenja: mala slova; apostrofi (' ’ `) se brišu; ostala interpunkcija (. , ? ! : ; \" „ “ ( ) -) se mijenja razmakom; višestruki razmaci se spajaju u jedan; razmaci na početku i kraju se brišu. Zatim se traži tačno poklapanje s listom 'oblici'.",
+    "oblici": "Svaki oblik je naveden sa i bez č/ć/š/ž/đ (đ kao 'dj' i kao 'd'), a višeriječni i bez razmaka.",
+    "lista_odgovora": "Lista je zatvorena: prihvata se samo ono što je u 'oblici'. Igra bi trebala bilježiti odbijene unose da urednik može dopuniti listu."
   },
   "pitanja": [
     {
       "id": 1,
-      "tekst": "Navedi planetu Sunčevog sistema.",
-      "pojasnjenje": "Samo osam planeta. Patuljaste planete se ne računaju.",
-      "tema": "astronomija",
-      "ukupno_odgovora": 8,
-      "max_bodova": 4,
+      "tekst": "Navedi rijeku koja teče kroz Bosnu i Hercegovinu.",
+      "pojasnjenje": "Računaju se i rječice i ponornice, ako imaju ime rijeke.",
+      "tema": "Bosna i Hercegovina",
+      "izvor": "bs.wikipedia.org/wiki/Spisak_rijeka_u_Bosni_i_Hercegovini (dio liste), uz ručnu provjeru",
+      "ukupno_odgovora": 177,
+      "po_rijetkosti": {
+        "čest": 7,
+        "manje čest": 14,
+        "rijedak": 37,
+        "jako rijedak": 119
+      },
       "odgovori": [
         {
-          "naziv": "Zemlja",
+          "naziv": "Neretva",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "zemlja"
+            "neretva"
           ]
         },
         {
-          "naziv": "Mars",
+          "naziv": "Drina",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "mars"
+            "drina"
           ]
         },
         {
-          "naziv": "Jupiter",
+          "naziv": "Una",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "jupiter"
+            "una"
           ]
         },
         {
-          "naziv": "Saturn",
+          "naziv": "Sava",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "sava"
+          ]
+        },
+        {
+          "naziv": "Bosna",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "bosna"
+          ]
+        },
+        {
+          "naziv": "Miljacka",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "miljacka"
+          ]
+        },
+        {
+          "naziv": "Vrbas",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "vrbas"
+          ]
+        },
+        {
+          "naziv": "Sana",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "saturn"
+            "sana"
           ]
         },
         {
-          "naziv": "Venera",
+          "naziv": "Buna",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "venera",
-            "venus"
+            "buna"
           ]
         },
         {
-          "naziv": "Merkur",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
+          "naziv": "Željeznica",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
           "oblici": [
-            "merkur"
+            "zeljeznica",
+            "željeznica"
           ]
         },
         {
-          "naziv": "Neptun",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
+          "naziv": "Lašva",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
           "oblici": [
-            "neptun"
+            "lasva",
+            "lašva"
           ]
         },
         {
-          "naziv": "Uran",
+          "naziv": "Spreča",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "spreca",
+            "spreča"
+          ]
+        },
+        {
+          "naziv": "Pliva",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "pliva"
+          ]
+        },
+        {
+          "naziv": "Trebišnjica",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "trebisnjica",
+            "trebišnjica"
+          ]
+        },
+        {
+          "naziv": "Rama",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "rama"
+          ]
+        },
+        {
+          "naziv": "Sutjeska",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "sutjeska"
+          ]
+        },
+        {
+          "naziv": "Krivaja",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "krivaja"
+          ]
+        },
+        {
+          "naziv": "Usora",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "usora"
+          ]
+        },
+        {
+          "naziv": "Ukrina",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "ukrina"
+          ]
+        },
+        {
+          "naziv": "Vrbanja",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "vrbanja"
+          ]
+        },
+        {
+          "naziv": "Jala",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "jala"
+          ]
+        },
+        {
+          "naziv": "Unac",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "uran",
-            "uranus"
+            "unac"
+          ]
+        },
+        {
+          "naziv": "Trebižat",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "trebizat",
+            "trebižat"
+          ]
+        },
+        {
+          "naziv": "Rakitnica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "rakitnica"
+          ]
+        },
+        {
+          "naziv": "Prača",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "praca",
+            "prača"
+          ]
+        },
+        {
+          "naziv": "Lim",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "lim"
+          ]
+        },
+        {
+          "naziv": "Ćehotina",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "cehotina",
+            "ćehotina"
+          ]
+        },
+        {
+          "naziv": "Žepa",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zepa",
+            "žepa"
+          ]
+        },
+        {
+          "naziv": "Rzav",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "rzav"
+          ]
+        },
+        {
+          "naziv": "Bregava",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bregava"
+          ]
+        },
+        {
+          "naziv": "Sanica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sanica"
+          ]
+        },
+        {
+          "naziv": "Drinjača",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "drinjaca",
+            "drinjača"
+          ]
+        },
+        {
+          "naziv": "Radobolja",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "radobolja"
+          ]
+        },
+        {
+          "naziv": "Bunica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bunica"
+          ]
+        },
+        {
+          "naziv": "Fojnička rijeka",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "fojnica",
+            "fojnicka rijeka",
+            "fojnickarijeka",
+            "fojnička rijeka",
+            "fojničkarijeka"
+          ]
+        },
+        {
+          "naziv": "Zujevina",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zujevina"
+          ]
+        },
+        {
+          "naziv": "Vogošća",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "vogosca",
+            "vogošća"
+          ]
+        },
+        {
+          "naziv": "Misoča",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "misoca",
+            "misoča"
+          ]
+        },
+        {
+          "naziv": "Stavnja",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "stavnja"
+          ]
+        },
+        {
+          "naziv": "Neretvica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "neretvica"
+          ]
+        },
+        {
+          "naziv": "Doljanka",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "doljanka"
+          ]
+        },
+        {
+          "naziv": "Klokot",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "klokot"
+          ]
+        },
+        {
+          "naziv": "Krušnica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "krusnica",
+            "krušnica"
+          ]
+        },
+        {
+          "naziv": "Tinja",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tinja"
+          ]
+        },
+        {
+          "naziv": "Tolisa",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tolisa"
+          ]
+        },
+        {
+          "naziv": "Ugar",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ugar"
+          ]
+        },
+        {
+          "naziv": "Lepenica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "lepenica"
+          ]
+        },
+        {
+          "naziv": "Janja",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "janja"
+          ]
+        },
+        {
+          "naziv": "Gomjenica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "gomjenica"
+          ]
+        },
+        {
+          "naziv": "Japra",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "japra"
+          ]
+        },
+        {
+          "naziv": "Kozica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "kozica"
+          ]
+        },
+        {
+          "naziv": "Ljubina",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ljubina"
+          ]
+        },
+        {
+          "naziv": "Mostarska Bijela",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "mostarska bijela",
+            "mostarskabijela"
+          ]
+        },
+        {
+          "naziv": "Kladušnica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "kladusnica",
+            "kladušnica"
+          ]
+        },
+        {
+          "naziv": "Šuica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "suica",
+            "šuica"
+          ]
+        },
+        {
+          "naziv": "Lištica",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "listica",
+            "lištica"
+          ]
+        },
+        {
+          "naziv": "Tihaljina",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tihaljina"
+          ]
+        },
+        {
+          "naziv": "Švrakava",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "svrakava",
+            "švrakava"
+          ]
+        },
+        {
+          "naziv": "Agića rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "agica rijeka",
+            "agicarijeka",
+            "agića rijeka",
+            "agićarijeka"
+          ]
+        },
+        {
+          "naziv": "Babina rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "babina rijeka",
+            "babinarijeka"
+          ]
+        },
+        {
+          "naziv": "Balatin",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "balatin"
+          ]
+        },
+        {
+          "naziv": "Bijeli Rzav",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bijeli rzav",
+            "bijelirzav"
+          ]
+        },
+        {
+          "naziv": "Crni Rzav",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "crni rzav",
+            "crnirzav"
+          ]
+        },
+        {
+          "naziv": "Bila",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bila"
+          ]
+        },
+        {
+          "naziv": "Bioštica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "biostica",
+            "bioštica"
+          ]
+        },
+        {
+          "naziv": "Stupčanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "stupcanica",
+            "stupčanica"
+          ]
+        },
+        {
+          "naziv": "Bistrica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bistrica"
+          ]
+        },
+        {
+          "naziv": "Bistrička rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bistricka rijeka",
+            "bistrickarijeka",
+            "bistrička rijeka",
+            "bistričkarijeka"
+          ]
+        },
+        {
+          "naziv": "Blaža",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "blaza",
+            "blaža"
+          ]
+        },
+        {
+          "naziv": "Bliha",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bliha"
+          ]
+        },
+        {
+          "naziv": "Blučica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "blucica",
+            "blučica"
+          ]
+        },
+        {
+          "naziv": "Bobovica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bobovica"
+          ]
+        },
+        {
+          "naziv": "Bojna",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bojna"
+          ]
+        },
+        {
+          "naziv": "Bosanka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bosanka"
+          ]
+        },
+        {
+          "naziv": "Brka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "brka"
+          ]
+        },
+        {
+          "naziv": "Brova",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "brova"
+          ]
+        },
+        {
+          "naziv": "Bukovica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bukovica"
+          ]
+        },
+        {
+          "naziv": "Bunta",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bunta"
+          ]
+        },
+        {
+          "naziv": "Butetinac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "butetinac"
+          ]
+        },
+        {
+          "naziv": "Bužimica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "buzimica",
+            "bužimica"
+          ]
+        },
+        {
+          "naziv": "Crkvena",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "crkvena"
+          ]
+        },
+        {
+          "naziv": "Crkvenica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "crkvenica"
+          ]
+        },
+        {
+          "naziv": "Crna rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "crna rijeka",
+            "crnarijeka"
+          ]
+        },
+        {
+          "naziv": "Cvrcka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "cvrcka"
+          ]
+        },
+        {
+          "naziv": "Čava",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "cava",
+            "čava"
+          ]
+        },
+        {
+          "naziv": "Čudnić",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "cudnic",
+            "čudnić"
+          ]
+        },
+        {
+          "naziv": "Ćorkovac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "corkovac",
+            "ćorkovac"
+          ]
+        },
+        {
+          "naziv": "Dabar",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dabar"
+          ]
+        },
+        {
+          "naziv": "Dašnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dasnica",
+            "dašnica"
+          ]
+        },
+        {
+          "naziv": "Demićka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "demicka",
+            "demićka"
+          ]
+        },
+        {
+          "naziv": "Desna",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "desna"
+          ]
+        },
+        {
+          "naziv": "Dragača",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dragaca",
+            "dragača"
+          ]
+        },
+        {
+          "naziv": "Dragočaj",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dragocaj",
+            "dragočaj"
+          ]
+        },
+        {
+          "naziv": "Drežanka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "drezanka",
+            "drežanka"
+          ]
+        },
+        {
+          "naziv": "Duboka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "duboka"
+          ]
+        },
+        {
+          "naziv": "Duboštica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dubostica",
+            "duboštica"
+          ]
+        },
+        {
+          "naziv": "Fatnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "fatnica"
+          ]
+        },
+        {
+          "naziv": "Goruša",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "gorusa",
+            "goruša"
+          ]
+        },
+        {
+          "naziv": "Gostelja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "gostelja"
+          ]
+        },
+        {
+          "naziv": "Gostović",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "gostovic",
+            "gostović"
+          ]
+        },
+        {
+          "naziv": "Govza",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "govza"
+          ]
+        },
+        {
+          "naziv": "Grabovička rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "grabovicka rijeka",
+            "grabovickarijeka",
+            "grabovička rijeka",
+            "grabovičkarijeka"
+          ]
+        },
+        {
+          "naziv": "Grlovnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "grlovnica"
+          ]
+        },
+        {
+          "naziv": "Hrčavka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "hrcavka",
+            "hrčavka"
+          ]
+        },
+        {
+          "naziv": "Ilomska",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ilomska"
+          ]
+        },
+        {
+          "naziv": "Ilova",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ilova"
+          ]
+        },
+        {
+          "naziv": "Jablanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jablanica"
+          ]
+        },
+        {
+          "naziv": "Jadar",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jadar"
+          ]
+        },
+        {
+          "naziv": "Jakotina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jakotina"
+          ]
+        },
+        {
+          "naziv": "Janj",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "janj"
+          ]
+        },
+        {
+          "naziv": "Janjina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "janjina"
+          ]
+        },
+        {
+          "naziv": "Japrica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "japrica"
+          ]
+        },
+        {
+          "naziv": "Jaruga",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jaruga"
+          ]
+        },
+        {
+          "naziv": "Jezerka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jezerka"
+          ]
+        },
+        {
+          "naziv": "Jezernica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jezernica"
+          ]
+        },
+        {
+          "naziv": "Jošanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "josanica",
+            "jošanica"
+          ]
+        },
+        {
+          "naziv": "Jošavka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "josavka",
+            "jošavka"
+          ]
+        },
+        {
+          "naziv": "Jovica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jovica"
+          ]
+        },
+        {
+          "naziv": "Jurkovica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "jurkovica"
+          ]
+        },
+        {
+          "naziv": "Kaljina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kaljina"
+          ]
+        },
+        {
+          "naziv": "Kasindolska",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kasindolska"
+          ]
+        },
+        {
+          "naziv": "Kijevska rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kijevska rijeka",
+            "kijevskarijeka"
+          ]
+        },
+        {
+          "naziv": "Knežica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "knezica",
+            "knežica"
+          ]
+        },
+        {
+          "naziv": "Kobilja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kobilja"
+          ]
+        },
+        {
+          "naziv": "Kolina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kolina"
+          ]
+        },
+        {
+          "naziv": "Komašnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "komasnica",
+            "komašnica"
+          ]
+        },
+        {
+          "naziv": "Konjička Bijela",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "konjicka bijela",
+            "konjickabijela",
+            "konjička bijela",
+            "konjičkabijela"
+          ]
+        },
+        {
+          "naziv": "Konjička Ljuta",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "konjicka ljuta",
+            "konjickaljuta",
+            "konjička ljuta",
+            "konjičkaljuta"
+          ]
+        },
+        {
+          "naziv": "Kraljuščica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kraljuscica",
+            "kraljuščica"
+          ]
+        },
+        {
+          "naziv": "Kravica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kravica"
+          ]
+        },
+        {
+          "naziv": "Kruševica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "krusevica",
+            "kruševica"
+          ]
+        },
+        {
+          "naziv": "Kreševka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kresevka",
+            "kreševka"
+          ]
+        },
+        {
+          "naziv": "Kriva rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kriva rijeka",
+            "krivarijeka"
+          ]
+        },
+        {
+          "naziv": "Krupa",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "krupa"
+          ]
+        },
+        {
+          "naziv": "Kruščica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kruscica",
+            "kruščica"
+          ]
+        },
+        {
+          "naziv": "Kupreška rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kupreska rijeka",
+            "kupreskarijeka",
+            "kupreška rijeka",
+            "kupreškarijeka"
+          ]
+        },
+        {
+          "naziv": "Londža",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "londza",
+            "londža"
+          ]
+        },
+        {
+          "naziv": "Lopača",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "lopaca",
+            "lopača"
+          ]
+        },
+        {
+          "naziv": "Lukavac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "lukavac"
+          ]
+        },
+        {
+          "naziv": "Ljubija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ljubija"
+          ]
+        },
+        {
+          "naziv": "Mala Ilomska",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mala ilomska",
+            "malailomska"
+          ]
+        },
+        {
+          "naziv": "Mala Ukrina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mala ukrina",
+            "malaukrina"
+          ]
+        },
+        {
+          "naziv": "Mala Usora",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mala usora",
+            "malausora"
+          ]
+        },
+        {
+          "naziv": "Manatovac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "manatovac"
+          ]
+        },
+        {
+          "naziv": "Mande",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mande"
+          ]
+        },
+        {
+          "naziv": "Mekinja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mekinja"
+          ]
+        },
+        {
+          "naziv": "Milač",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "milac",
+            "milač"
+          ]
+        },
+        {
+          "naziv": "Mlade",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mlade"
+          ]
+        },
+        {
+          "naziv": "Mlječanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mljecanica",
+            "mlječanica"
+          ]
+        },
+        {
+          "naziv": "Mrtvica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mrtvica"
+          ]
+        },
+        {
+          "naziv": "Mušnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "musnica",
+            "mušnica"
+          ]
+        },
+        {
+          "naziv": "Mutnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mutnica"
+          ]
+        },
+        {
+          "naziv": "Paljanska Miljacka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "paljanska miljacka",
+            "paljanskamiljacka"
+          ]
+        },
+        {
+          "naziv": "Mokranjska Miljacka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mokranjska miljacka",
+            "mokranjskamiljacka"
+          ]
+        },
+        {
+          "naziv": "Oboračja rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "oboracja rijeka",
+            "oboracjarijeka",
+            "oboračja rijeka",
+            "oboračjarijeka"
+          ]
+        },
+        {
+          "naziv": "Opačica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "opacica",
+            "opačica"
+          ]
+        },
+        {
+          "naziv": "Orlja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "orlja"
+          ]
+        },
+        {
+          "naziv": "Oskova",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "oskova"
+          ]
+        },
+        {
+          "naziv": "Pašinac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pasinac",
+            "pašinac"
+          ]
+        },
+        {
+          "naziv": "Pepelarska rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pepelarska rijeka",
+            "pepelarskarijeka"
+          ]
+        },
+        {
+          "naziv": "Peručica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "perucica",
+            "peručica"
+          ]
+        },
+        {
+          "naziv": "Plovuča",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "plovuca",
+            "plovuča"
+          ]
+        },
+        {
+          "naziv": "Pljačkovac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pljackovac",
+            "pljačkovac"
+          ]
+        },
+        {
+          "naziv": "Ponor",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ponor"
+          ]
+        },
+        {
+          "naziv": "Povelić",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "povelic",
+            "povelić"
+          ]
+        },
+        {
+          "naziv": "Prušačka rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "prusacka rijeka",
+            "prusackarijeka",
+            "prušačka rijeka",
+            "prušačkarijeka"
+          ]
+        },
+        {
+          "naziv": "Puharska rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "puharska rijeka",
+            "puharskarijeka"
+          ]
+        },
+        {
+          "naziv": "Rača",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "raca",
+            "rača"
+          ]
+        },
+        {
+          "naziv": "Radimlja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "radimlja"
+          ]
+        },
+        {
+          "naziv": "Radonja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "radonja"
+          ]
+        },
+        {
+          "naziv": "Rakovica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "rakovica"
+          ]
+        },
+        {
+          "naziv": "Ribnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ribnica"
+          ]
+        },
+        {
+          "naziv": "Strigova",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "strigova"
+          ]
+        },
+        {
+          "naziv": "Velika Ukrina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "velika ukrina",
+            "velikaukrina"
+          ]
+        },
+        {
+          "naziv": "Velika Usora",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "velika usora",
+            "velikausora"
+          ]
+        },
+        {
+          "naziv": "Zalomka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zalomka"
+          ]
+        },
+        {
+          "naziv": "Žabljak",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zabljak",
+            "žabljak"
           ]
         }
       ],
       "ne_prihvata_se": [
         {
-          "unos": "Pluton",
-          "razlog": "Od 2006. je patuljasta planeta."
+          "unos": "Tara",
+          "razlog": "Teče kroz Crnu Goru; s Pivom tek na granici stvara Drinu."
         },
         {
-          "unos": "Sunce",
-          "razlog": "Zvijezda, ne planeta."
+          "unos": "Piva",
+          "razlog": "Teče kroz Crnu Goru; s Tarom tek na granici stvara Drinu."
         },
         {
-          "unos": "Mjesec",
-          "razlog": "Prirodni satelit Zemlje."
+          "unos": "Cetina",
+          "razlog": "Teče kroz Hrvatsku."
+        },
+        {
+          "unos": "Morava",
+          "razlog": "Teče kroz Srbiju."
+        },
+        {
+          "unos": "Dunav",
+          "razlog": "Ne teče kroz BiH."
+        },
+        {
+          "unos": "Korana",
+          "razlog": "Uglavnom u Hrvatskoj; izostavljeno jer je sporno."
+        },
+        {
+          "unos": "Glina",
+          "razlog": "Uglavnom u Hrvatskoj; izostavljeno jer je sporno."
         }
       ]
     },
     {
       "id": 2,
-      "tekst": "Navedi državu u Južnoj Americi.",
-      "pojasnjenje": "Samo nezavisne države.",
-      "tema": "geografija",
-      "ukupno_odgovora": 12,
-      "max_bodova": 8,
+      "tekst": "Navedi pjesmu Dine Merlina.",
+      "pojasnjenje": "Pjesme grupe Merlin i Dinine solo pjesme, singlovi i dueti.",
+      "tema": "pop kultura",
+      "izvor": "bs.wikipedia.org (Dino Merlin i stranice albuma), hr.wikipedia.org",
+      "ukupno_odgovora": 115,
+      "po_rijetkosti": {
+        "čest": 7,
+        "manje čest": 17,
+        "rijedak": 52,
+        "jako rijedak": 39
+      },
       "odgovori": [
         {
-          "naziv": "Brazil",
+          "naziv": "Sve je laž",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "brazil"
+            "sve je laz",
+            "sve je laž",
+            "svejelaz",
+            "svejelaž"
           ]
         },
         {
-          "naziv": "Argentina",
+          "naziv": "Kad si rekla da me voliš",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "argentina"
+            "kad si rekla da me volis",
+            "kad si rekla da me voliš",
+            "kadsirekladamevolis",
+            "kadsirekladamevoliš"
           ]
         },
         {
-          "naziv": "Čile",
+          "naziv": "Godinama",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "godinama"
+          ]
+        },
+        {
+          "naziv": "Dabogda",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "dabogda"
+          ]
+        },
+        {
+          "naziv": "Školjka",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "skoljka",
+            "školjka"
+          ]
+        },
+        {
+          "naziv": "Mjesečina",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "mjesecina",
+            "mjesečina"
+          ]
+        },
+        {
+          "naziv": "Ispočetka",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "ispocetka",
+            "ispočetka"
+          ]
+        },
+        {
+          "naziv": "Ruža (Svako ima nekoga da mu ruke pruža)",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "chile",
-            "cile",
-            "čile"
+            "ruza",
+            "ruza svako ima nekoga da mu ruke pruza",
+            "ruzasvakoimanekogadamurukepruza",
+            "ruža",
+            "ruža svako ima nekoga da mu ruke pruža",
+            "ružasvakoimanekogadamurukepruža",
+            "svako ima nekoga da mu ruke pruza",
+            "svako ima nekoga da mu ruke pruža",
+            "svakoimanekogadamurukepruza",
+            "svakoimanekogadamurukepruža"
           ]
         },
         {
-          "naziv": "Kolumbija",
+          "naziv": "Supermen",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "kolumbija"
+            "supermen"
           ]
         },
         {
-          "naziv": "Urugvaj",
+          "naziv": "Med",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "urugvaj"
+            "med"
           ]
         },
         {
-          "naziv": "Peru",
+          "naziv": "Burek",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "peru"
+            "burek"
           ]
         },
         {
-          "naziv": "Venecuela",
+          "naziv": "Love in Rewind",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "love in rewind",
+            "loveinrewind"
+          ]
+        },
+        {
+          "naziv": "Dođi",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "dodi",
+            "dodji",
+            "dođi"
+          ]
+        },
+        {
+          "naziv": "Ti si mene",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "ti si mene",
+            "tisimene"
+          ]
+        },
+        {
+          "naziv": "Sunce",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "sunce"
+          ]
+        },
+        {
+          "naziv": "Sve dok te bude imalo",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "sve dok te bude imalo",
+            "svedoktebudeimalo"
+          ]
+        },
+        {
+          "naziv": "Nedostaješ",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "nedostajes",
+            "nedostaješ"
+          ]
+        },
+        {
+          "naziv": "Deset mlađa",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "deset mlada",
+            "deset mladja",
+            "deset mlađa",
+            "desetmlada",
+            "desetmladja",
+            "desetmlađa"
+          ]
+        },
+        {
+          "naziv": "Hotel Nacional",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "hotel nacional",
+            "hotelnacional"
+          ]
+        },
+        {
+          "naziv": "Moj je život Švicarska",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "moj je zivot svicarska",
+            "moj je život švicarska",
+            "mojjezivotsvicarska",
+            "mojježivotšvicarska"
+          ]
+        },
+        {
+          "naziv": "Umri prije smrti",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "umri prije smrti",
+            "umriprijesmrti"
+          ]
+        },
+        {
+          "naziv": "Putnici",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "putnici"
+          ]
+        },
+        {
+          "naziv": "Otkrit ću ti tajnu",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "otkrit cu ti tajnu",
+            "otkrit ću ti tajnu",
+            "otkritcutitajnu",
+            "otkritćutitajnu"
+          ]
+        },
+        {
+          "naziv": "Individualizam",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "individualizam"
+          ]
+        },
+        {
+          "naziv": "Sredinom",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "venecuela",
-            "venezuela"
+            "sredinom"
           ]
         },
         {
-          "naziv": "Ekvador",
+          "naziv": "Halima",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "ekvador"
+            "halima"
           ]
         },
         {
-          "naziv": "Paragvaj",
+          "naziv": "Kremen",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "paragvaj"
+            "kremen"
           ]
         },
         {
-          "naziv": "Bolivija",
+          "naziv": "Esma",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "bolivija"
+            "esma"
           ]
         },
         {
-          "naziv": "Gvajana",
+          "naziv": "Baška ti",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "baska ti",
+            "baskati",
+            "baška ti",
+            "baškati"
+          ]
+        },
+        {
+          "naziv": "Hitna",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "hitna"
+          ]
+        },
+        {
+          "naziv": "Da je tuga snijeg",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "da je tuga snijeg",
+            "dajetugasnijeg"
+          ]
+        },
+        {
+          "naziv": "Sam",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sam"
+          ]
+        },
+        {
+          "naziv": "Zid",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zid"
+          ]
+        },
+        {
+          "naziv": "Želja",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zelja",
+            "želja"
+          ]
+        },
+        {
+          "naziv": "Majka ruži kćer",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "majka ruzi kcer",
+            "majka ruži kćer",
+            "majkaruzikcer",
+            "majkaružikćer"
+          ]
+        },
+        {
+          "naziv": "Subota",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "subota"
+          ]
+        },
+        {
+          "naziv": "Sarajevo",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sarajevo"
+          ]
+        },
+        {
+          "naziv": "Kad čovjek voli ženu",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "kad covjek voli zenu",
+            "kad čovjek voli ženu",
+            "kadcovjekvolizenu",
+            "kadčovjekvoliženu"
+          ]
+        },
+        {
+          "naziv": "Bijelo",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bijelo"
+          ]
+        },
+        {
+          "naziv": "Mišići",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "misici",
+            "mišići"
+          ]
+        },
+        {
+          "naziv": "Svila",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "svila"
+          ]
+        },
+        {
+          "naziv": "Ako nastaviš ovako",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ako nastavis ovako",
+            "ako nastaviš ovako",
+            "akonastavisovako",
+            "akonastavišovako"
+          ]
+        },
+        {
+          "naziv": "Na Vi",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "na vi",
+            "navi"
+          ]
+        },
+        {
+          "naziv": "Da šutiš",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "da sutis",
+            "da šutiš",
+            "dasutis",
+            "dašutiš"
+          ]
+        },
+        {
+          "naziv": "Klupko",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "klupko"
+          ]
+        },
+        {
+          "naziv": "Ptica bijela",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ptica bijela",
+            "pticabijela"
+          ]
+        },
+        {
+          "naziv": "Drama",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "drama"
+          ]
+        },
+        {
+          "naziv": "Grudobolja",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "grudobolja"
+          ]
+        },
+        {
+          "naziv": "Sve do medalje",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sve do medalje",
+            "svedomedalje"
+          ]
+        },
+        {
+          "naziv": "Uzmi ovaj dar",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "uzmi ovaj dar",
+            "uzmiovajdar"
+          ]
+        },
+        {
+          "naziv": "Ako izgovorim ljubav",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ako izgovorim ljubav",
+            "akoizgovorimljubav"
+          ]
+        },
+        {
+          "naziv": "Undo",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "undo"
+          ]
+        },
+        {
+          "naziv": "Mi",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "mi"
+          ]
+        },
+        {
+          "naziv": "Jedan dan, jedna noć",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "jedan dan jedna noc",
+            "jedan dan jedna noć",
+            "jedandanjednanoc",
+            "jedandanjednanoć"
+          ]
+        },
+        {
+          "naziv": "Kako da ti kažem",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "kako da ti kazem",
+            "kako da ti kažem",
+            "kakodatikazem",
+            "kakodatikažem"
+          ]
+        },
+        {
+          "naziv": "Krive karte",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "krive karte",
+            "krivekarte"
+          ]
+        },
+        {
+          "naziv": "Skoro će zima",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "skoro ce zima",
+            "skoro će zima",
+            "skorocezima",
+            "skoroćezima"
+          ]
+        },
+        {
+          "naziv": "Briga",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "briga"
+          ]
+        },
+        {
+          "naziv": "Zbog tebe",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zbog tebe",
+            "zbogtebe"
+          ]
+        },
+        {
+          "naziv": "Ne radujemo se",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ne radujemo se",
+            "neradujemose"
+          ]
+        },
+        {
+          "naziv": "Rane",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "rane"
+          ]
+        },
+        {
+          "naziv": "Tako prazan",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tako prazan",
+            "takoprazan"
+          ]
+        },
+        {
+          "naziv": "Pustite me",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "pustite me",
+            "pustiteme"
+          ]
+        },
+        {
+          "naziv": "Verletzt",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "verletzt"
+          ]
+        },
+        {
+          "naziv": "Zaboravi",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zaboravi"
+          ]
+        },
+        {
+          "naziv": "Moja bogda sna",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "moja bogda sna",
+            "mojabogdasna"
+          ]
+        },
+        {
+          "naziv": "Ti i ja (Sarajevski Veliki Park)",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sarajevski veliki park",
+            "sarajevskivelikipark",
+            "ti i ja",
+            "ti i ja sarajevski veliki park",
+            "tiija",
+            "tiijasarajevskivelikipark"
+          ]
+        },
+        {
+          "naziv": "Ako me ikada sretneš",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ako me ikada sretnes",
+            "ako me ikada sretneš",
+            "akomeikadasretnes",
+            "akomeikadasretneš"
+          ]
+        },
+        {
+          "naziv": "Šta će mi sad ljubav",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sta ce mi sad ljubav",
+            "stacemisadljubav",
+            "šta će mi sad ljubav",
+            "štaćemisadljubav"
+          ]
+        },
+        {
+          "naziv": "Poljubih te sinoć",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "poljubih te sinoc",
+            "poljubih te sinoć",
+            "poljubihtesinoc",
+            "poljubihtesinoć"
+          ]
+        },
+        {
+          "naziv": "Da se kući vratim",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "da se kuci vratim",
+            "da se kući vratim",
+            "dasekucivratim",
+            "dasekućivratim"
+          ]
+        },
+        {
+          "naziv": "Ostat' će istine dvije",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "istine dvije",
+            "istinedvije",
+            "ostace istine dvije",
+            "ostaceistinedvije",
+            "ostat ce istine dvije",
+            "ostat će istine dvije",
+            "ostatceistinedvije",
+            "ostatćeistinedvije",
+            "ostaće istine dvije",
+            "ostaćeistinedvije"
+          ]
+        },
+        {
+          "naziv": "Sretna nova",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "sretna nova",
+            "sretnanova"
+          ]
+        },
+        {
+          "naziv": "Kad zamirišu jorgovani",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "kad zamirisu jorgovani",
+            "kad zamirišu jorgovani",
+            "kadzamirisujorgovani",
+            "kadzamirišujorgovani"
+          ]
+        },
+        {
+          "naziv": "Nešto lijepo treba da se desi",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "nesto lijepo treba da se desi",
+            "nestolijepotrebadasedesi",
+            "nešto lijepo treba da se desi",
+            "neštolijepotrebadasedesi"
+          ]
+        },
+        {
+          "naziv": "Kokuzna vremena",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "kokuzna vremena",
+            "kokuznavremena"
+          ]
+        },
+        {
+          "naziv": "Ljubav nije paradajz",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "guyana",
-            "gvajana"
+            "ljubav nije paradajz",
+            "ljubavnijeparadajz"
           ]
         },
         {
-          "naziv": "Surinam",
+          "naziv": "Jutro u Splitu",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "surinam",
-            "suriname"
+            "jutro u splitu",
+            "jutrousplitu"
+          ]
+        },
+        {
+          "naziv": "U kandžama jastreba",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "u kandzama jastreba",
+            "u kandžama jastreba",
+            "ukandzamajastreba",
+            "ukandžamajastreba"
+          ]
+        },
+        {
+          "naziv": "Svjetla Zagreba",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "svjetla zagreba",
+            "svjetlazagreba"
+          ]
+        },
+        {
+          "naziv": "Pričalica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pricalica",
+            "pričalica"
+          ]
+        },
+        {
+          "naziv": "Ružan san",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ruzan san",
+            "ruzansan",
+            "ružan san",
+            "ružansan"
+          ]
+        },
+        {
+          "naziv": "Duhovi konjaka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "duhovi konjaka",
+            "duhovikonjaka"
+          ]
+        },
+        {
+          "naziv": "Daj, nazovi me",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "daj nazovi me",
+            "dajnazovime"
+          ]
+        },
+        {
+          "naziv": "Dođi il' me se prođi",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dodi il me se prodi",
+            "dodi ili me se prodi",
+            "dodiilimeseprodi",
+            "dodiilmeseprodi",
+            "dodji il me se prodji",
+            "dodji ili me se prodji",
+            "dodjiilimeseprodji",
+            "dodjiilmeseprodji",
+            "dođi il me se prođi",
+            "dođi ili me se prođi",
+            "dođiilimeseprođi",
+            "dođiilmeseprođi"
+          ]
+        },
+        {
+          "naziv": "Teško meni sa tobom (a još teže bez tebe)",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "tesko meni s tobom",
+            "tesko meni sa tobom",
+            "tesko meni sa tobom a jos teze bez tebe",
+            "teskomenisatobom",
+            "teskomenisatobomajostezebeztebe",
+            "teskomenistobom",
+            "teško meni s tobom",
+            "teško meni sa tobom",
+            "teško meni sa tobom a još teže bez tebe",
+            "teškomenisatobom",
+            "teškomenisatobomajoštežebeztebe",
+            "teškomenistobom"
+          ]
+        },
+        {
+          "naziv": "Ne budi me Seno",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ne budi me seno",
+            "nebudimeseno"
+          ]
+        },
+        {
+          "naziv": "Sibirska",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "sibirska"
+          ]
+        },
+        {
+          "naziv": "Nek' padaju ćuskije",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "nek padaju cuskije",
+            "nek padaju ćuskije",
+            "neka padaju cuskije",
+            "neka padaju ćuskije",
+            "nekapadajucuskije",
+            "nekapadajućuskije",
+            "nekpadajucuskije",
+            "nekpadajućuskije"
+          ]
+        },
+        {
+          "naziv": "Mama, neću da sam živ",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mama necu da sam ziv",
+            "mama neću da sam živ",
+            "mamanecudasamziv",
+            "mamanećudasamživ"
+          ]
+        },
+        {
+          "naziv": "Uspavanka za Gorana B.",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "uspavanka za gorana",
+            "uspavanka za gorana b",
+            "uspavankazagorana",
+            "uspavankazagoranab"
+          ]
+        },
+        {
+          "naziv": "E, otkad mi se nisi javila",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "e otkad mi se nisi javila",
+            "eotkadmisenisijavila",
+            "otkad mi se nisi javila",
+            "otkadmisenisijavila"
+          ]
+        },
+        {
+          "naziv": "Lažu me",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "lazu me",
+            "lazume",
+            "lažu me",
+            "lažume"
+          ]
+        },
+        {
+          "naziv": "Tebi je lako",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "tebi je lako",
+            "tebijelako"
+          ]
+        },
+        {
+          "naziv": "Na te mislim dušo",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "na te mislim",
+            "na te mislim duso",
+            "na te mislim dušo",
+            "natemislim",
+            "natemislimduso",
+            "natemislimdušo"
+          ]
+        },
+        {
+          "naziv": "Niko kao ja (tvoj veseli Bosanac)",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "niko kao ja",
+            "niko kao ja tvoj veseli bosanac",
+            "nikokaoja",
+            "nikokaojatvojveselibosanac",
+            "tvoj veseli bosanac",
+            "tvojveselibosanac"
+          ]
+        },
+        {
+          "naziv": "Kad ti dođem, nesrećo",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kad ti dodem nesreco",
+            "kad ti dodjem nesreco",
+            "kad ti dođem nesreco",
+            "kad ti dođem nesrećo",
+            "kadtidodemnesreco",
+            "kadtidodjemnesreco",
+            "kadtidođemnesreco",
+            "kadtidođemnesrećo"
+          ]
+        },
+        {
+          "naziv": "Samo sam ti ja isti ost'o",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "samo sam ti ja isti ostao",
+            "samo sam ti ja isti osto",
+            "samosamtijaistiostao",
+            "samosamtijaistiosto"
+          ]
+        },
+        {
+          "naziv": "Bez obzira na sve",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bez obzira na sve",
+            "bezobziranasve"
+          ]
+        },
+        {
+          "naziv": "Lelo",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "lelo"
+          ]
+        },
+        {
+          "naziv": "Dobro veče, tugo",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dobro vece tugo",
+            "dobro veče tugo",
+            "dobrovecetugo",
+            "dobrovečetugo"
+          ]
+        },
+        {
+          "naziv": "Zar je to sve što imam od tebe",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zar je to sve sto imam od tebe",
+            "zar je to sve što imam od tebe",
+            "zarjetosvestoimamodtebe",
+            "zarjetosveštoimamodtebe"
+          ]
+        },
+        {
+          "naziv": "Ne plači mati",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ne placi mati",
+            "ne plači mati",
+            "neplacimati",
+            "neplačimati"
+          ]
+        },
+        {
+          "naziv": "Danas sam OK",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "danas sam ok",
+            "danassamok"
+          ]
+        },
+        {
+          "naziv": "Je l' Sarajevo gdje je nekad bilo",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "je l sarajevo gdje je nekad bilo",
+            "jel sarajevo gdje je nekad bilo",
+            "jelsarajevogdjejenekadbilo"
+          ]
+        },
+        {
+          "naziv": "Harmonika",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "harmonika"
+          ]
+        },
+        {
+          "naziv": "Šta ti značim ja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "sta ti znacim ja",
+            "statiznacimja",
+            "šta ti značim ja",
+            "štatiznačimja"
+          ]
+        },
+        {
+          "naziv": "Palidrvce",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "palidrvce"
+          ]
+        },
+        {
+          "naziv": "I ovo prođe",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "i ovo prode",
+            "i ovo prodje",
+            "i ovo prođe",
+            "iovoprode",
+            "iovoprodje",
+            "iovoprođe"
+          ]
+        },
+        {
+          "naziv": "Pala magla",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pala magla",
+            "palamagla"
+          ]
+        },
+        {
+          "naziv": "Učini mi pravu stvar",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ucini mi pravu stvar",
+            "ucinimipravustvar",
+            "učini mi pravu stvar",
+            "učinimipravustvar"
+          ]
+        },
+        {
+          "naziv": "Sa mojih usana",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "sa mojih usana",
+            "samojihusana"
+          ]
+        },
+        {
+          "naziv": "Ja sam na te navik'o",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ja sam na te navikao",
+            "ja sam na te naviko",
+            "jasamnatenavikao",
+            "jasamnatenaviko"
+          ]
+        },
+        {
+          "naziv": "Pogledaj sa prozora",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pogledaj sa prozora",
+            "pogledajsaprozora"
+          ]
+        },
+        {
+          "naziv": "Ja joj trijezan prijeći ne smijem",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ja joj trijezan prijeci ne smijem",
+            "ja joj trijezan prijeći ne smijem",
+            "jajojtrijezanprijecinesmijem",
+            "jajojtrijezanprijećinesmijem"
           ]
         }
       ],
       "ne_prihvata_se": [
         {
-          "unos": "Francuska Gvajana",
-          "razlog": "Dio Francuske, nije nezavisna država."
+          "unos": "Sva bol svijeta",
+          "razlog": "Dino ju je napisao, ali ju je na Eurosongu 1993. pjevala druga grupa."
         },
         {
-          "unos": "Panama",
-          "razlog": "Srednja Amerika."
+          "unos": "Bosnom behar probeharao",
+          "razlog": "Tradicionalna sevdalinka koju je Merlin samo obradio."
         },
         {
-          "unos": "Meksiko",
-          "razlog": "Sjeverna Amerika."
-        },
-        {
-          "unos": "Trinidad i Tobago",
-          "razlog": "Obično se svrstava u Karibe; izostavljeno jer je sporno."
-        },
-        {
-          "unos": "Brazilija",
-          "razlog": "Glavni grad Brazila, ne država."
+          "unos": "Fotografija",
+          "razlog": "Naziv albuma; nismo mogli provjeriti da postoji i pjesma s tim imenom."
         }
       ]
     },
     {
       "id": 3,
-      "tekst": "Navedi državu kroz koju teče Dunav.",
-      "pojasnjenje": "Računa se i kad Dunav teče granicom države.",
+      "tekst": "Navedi državu čiji naziv na bosanskom završava na „-ija“.",
+      "pojasnjenje": "Samo nezavisne države. Naziv koji upišeš mora završavati na -ija (Španija da, Španjolska ne).",
       "tema": "geografija",
-      "ukupno_odgovora": 10,
-      "max_bodova": 8,
+      "izvor": "popis članica UN-a; bosanski nazivi država",
+      "ukupno_odgovora": 41,
+      "po_rijetkosti": {
+        "čest": 8,
+        "manje čest": 21,
+        "rijedak": 10,
+        "jako rijedak": 2
+      },
       "odgovori": [
+        {
+          "naziv": "Italija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "italija"
+          ]
+        },
+        {
+          "naziv": "Španija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "spanija",
+            "španija"
+          ]
+        },
+        {
+          "naziv": "Rusija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "rusija"
+          ]
+        },
         {
           "naziv": "Srbija",
           "rijetkost": "čest",
@@ -275,483 +2810,1054 @@
           ]
         },
         {
-          "naziv": "Mađarska",
+          "naziv": "Indija",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "madarska",
-            "madjarska",
-            "mađarska"
+            "indija"
           ]
         },
         {
-          "naziv": "Hrvatska",
+          "naziv": "Australija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "australija"
+          ]
+        },
+        {
+          "naziv": "Belgija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "belgija"
+          ]
+        },
+        {
+          "naziv": "Albanija",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "hrvatska"
+            "albanija"
           ]
         },
         {
-          "naziv": "Njemačka",
+          "naziv": "Holandija",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "nemacka",
-            "nemačka",
-            "njemacka",
-            "njemačka"
-          ]
-        },
-        {
-          "naziv": "Slovačka",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
-          "oblici": [
-            "slovacka",
-            "slovačka"
+            "holandija"
           ]
         },
         {
           "naziv": "Rumunija",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
+          "rijetkost": "manje čest",
+          "bodovi": 2,
           "oblici": [
-            "rumunija",
-            "rumunjska"
+            "rumunija"
           ]
         },
         {
-          "naziv": "Bugarska",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
+          "naziv": "Slovenija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
           "oblici": [
-            "bugarska"
+            "slovenija"
           ]
         },
         {
-          "naziv": "Ukrajina",
-          "rijetkost": "jako rijedak",
-          "bodovi": 8,
+          "naziv": "Kolumbija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
           "oblici": [
-            "ukrajina"
+            "kolumbija"
+          ]
+        },
+        {
+          "naziv": "Bolivija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "bolivija"
+          ]
+        },
+        {
+          "naziv": "Nigerija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "nigerija"
+          ]
+        },
+        {
+          "naziv": "Kenija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "kenija"
+          ]
+        },
+        {
+          "naziv": "Malezija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "malezija"
+          ]
+        },
+        {
+          "naziv": "Indonezija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "indonezija"
+          ]
+        },
+        {
+          "naziv": "Sirija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "sirija"
+          ]
+        },
+        {
+          "naziv": "Libija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "libija"
+          ]
+        },
+        {
+          "naziv": "Velika Britanija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "britanija",
+            "velika britanija",
+            "velikabritanija"
+          ]
+        },
+        {
+          "naziv": "Saudijska Arabija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "saudijska arabija",
+            "saudijskaarabija"
+          ]
+        },
+        {
+          "naziv": "Gruzija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "gruzija"
+          ]
+        },
+        {
+          "naziv": "Armenija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "armenija"
+          ]
+        },
+        {
+          "naziv": "Bjelorusija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "bjelorusija"
+          ]
+        },
+        {
+          "naziv": "Mongolija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "mongolija"
+          ]
+        },
+        {
+          "naziv": "Etiopija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "etiopija"
+          ]
+        },
+        {
+          "naziv": "Sjeverna Makedonija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "makedonija",
+            "sjeverna makedonija",
+            "sjevernamakedonija"
           ]
         },
         {
           "naziv": "Moldavija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "moldavija"
+          ]
+        },
+        {
+          "naziv": "Estonija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "estonija"
+          ]
+        },
+        {
+          "naziv": "Latvija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "latvija",
+            "letonija"
+          ]
+        },
+        {
+          "naziv": "Litvanija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "litvanija"
+          ]
+        },
+        {
+          "naziv": "Somalija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "somalija"
+          ]
+        },
+        {
+          "naziv": "Tanzanija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tanzanija"
+          ]
+        },
+        {
+          "naziv": "Zambija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "zambija"
+          ]
+        },
+        {
+          "naziv": "Namibija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "namibija"
+          ]
+        },
+        {
+          "naziv": "Gambija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "gambija"
+          ]
+        },
+        {
+          "naziv": "Liberija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "liberija"
+          ]
+        },
+        {
+          "naziv": "Mauritanija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "mauritanija"
+          ]
+        },
+        {
+          "naziv": "Sveta Lucija",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "moldavija",
-            "moldova"
+            "sveta lucija",
+            "svetalucija"
+          ]
+        },
+        {
+          "naziv": "Mikronezija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mikronezija"
           ]
         }
       ],
       "ne_prihvata_se": [
         {
-          "unos": "Bosna i Hercegovina",
-          "razlog": "Sava i Drina pripadaju slivu Dunava, ali Dunav ne teče kroz BiH."
+          "unos": "Kalifornija",
+          "razlog": "Savezna država SAD-a, nije nezavisna država."
         },
         {
-          "unos": "Češka",
-          "razlog": "U slivu Dunava, ali Dunav kroz nju ne teče."
+          "unos": "Sibir",
+          "razlog": "Regija u Rusiji."
         },
         {
-          "unos": "Slovenija",
-          "razlog": "U slivu Dunava, ali Dunav kroz nju ne teče."
+          "unos": "Polinezija",
+          "razlog": "Regija u Tihom okeanu, nije država."
         },
         {
-          "unos": "Švicarska",
-          "razlog": "U slivu Dunava, ali Dunav kroz nju ne teče."
+          "unos": "Škotska",
+          "razlog": "Ne završava na -ija i dio je Velike Britanije."
+        },
+        {
+          "unos": "Kirgizija",
+          "razlog": "Službeni naziv je Kirgistan."
+        },
+        {
+          "unos": "Turkmenija",
+          "razlog": "Službeni naziv je Turkmenistan."
+        },
+        {
+          "unos": "Turska",
+          "razlog": "Ne završava na -ija (Turkija se ne koristi u bosanskom)."
         }
       ]
     },
     {
       "id": 4,
-      "tekst": "Navedi hemijski element čiji se simbol sastoji od samo jednog slova.",
-      "pojasnjenje": "Upiši naziv elementa, ne simbol.",
-      "tema": "hemija",
-      "ukupno_odgovora": 14,
-      "max_bodova": 8,
+      "tekst": "Navedi riječ koja se čita isto i od naprijed i od nazad.",
+      "pojasnjenje": "Riječ u osnovnom (rječničkom) obliku, najmanje tri slova. Lična imena se ne računaju.",
+      "tema": "jezik",
+      "izvor": "rječnik igre (dp-igre/data/valid.txt i kontekst/words.txt), ručno očišćeno",
+      "ukupno_odgovora": 39,
+      "po_rijetkosti": {
+        "čest": 5,
+        "manje čest": 8,
+        "rijedak": 19,
+        "jako rijedak": 7
+      },
       "odgovori": [
         {
-          "naziv": "Kisik",
+          "naziv": "oko",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "kiseonik",
+            "oko"
+          ]
+        },
+        {
+          "naziv": "ono",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "ono"
+          ]
+        },
+        {
+          "naziv": "ovo",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "ovo"
+          ]
+        },
+        {
+          "naziv": "radar",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "radar"
+          ]
+        },
+        {
+          "naziv": "kajak",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "kajak"
+          ]
+        },
+        {
+          "naziv": "ili",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "ili"
+          ]
+        },
+        {
+          "naziv": "potop",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "potop"
+          ]
+        },
+        {
+          "naziv": "rotor",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "rotor"
+          ]
+        },
+        {
+          "naziv": "kapak",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "kapak"
+          ]
+        },
+        {
+          "naziv": "pop",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "pop"
+          ]
+        },
+        {
+          "naziv": "neven",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "neven"
+          ]
+        },
+        {
+          "naziv": "ratar",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "ratar"
+          ]
+        },
+        {
+          "naziv": "kuk",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "kuk"
+          ]
+        },
+        {
+          "naziv": "teret",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "teret"
+          ]
+        },
+        {
+          "naziv": "melem",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "melem"
+          ]
+        },
+        {
+          "naziv": "topot",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "topot"
+          ]
+        },
+        {
+          "naziv": "ada",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ada"
+          ]
+        },
+        {
+          "naziv": "ala",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ala"
+          ]
+        },
+        {
+          "naziv": "ara",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ara"
+          ]
+        },
+        {
+          "naziv": "aga",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "aga"
+          ]
+        },
+        {
+          "naziv": "tat",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tat"
+          ]
+        },
+        {
+          "naziv": "ići",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ici",
+            "ići"
+          ]
+        },
+        {
+          "naziv": "reper",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "reper"
+          ]
+        },
+        {
+          "naziv": "rever",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "rever"
+          ]
+        },
+        {
+          "naziv": "madam",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "madam"
+          ]
+        },
+        {
+          "naziv": "aha",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "aha"
+          ]
+        },
+        {
+          "naziv": "oho",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "oho"
+          ]
+        },
+        {
+          "naziv": "joj",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "joj"
+          ]
+        },
+        {
+          "naziv": "dud",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "dud"
+          ]
+        },
+        {
+          "naziv": "bob",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bob"
+          ]
+        },
+        {
+          "naziv": "kisik",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
             "kisik"
           ]
         },
         {
-          "naziv": "Vodik",
-          "rijetkost": "čest",
-          "bodovi": 1,
-          "oblici": [
-            "vodik",
-            "vodonik"
-          ]
-        },
-        {
-          "naziv": "Ugljik",
-          "rijetkost": "čest",
-          "bodovi": 1,
-          "oblici": [
-            "ugljenik",
-            "ugljik"
-          ]
-        },
-        {
-          "naziv": "Dušik",
-          "rijetkost": "manje čest",
-          "bodovi": 2,
-          "oblici": [
-            "azot",
-            "dusik",
-            "dušik"
-          ]
-        },
-        {
-          "naziv": "Sumpor",
-          "rijetkost": "manje čest",
-          "bodovi": 2,
-          "oblici": [
-            "sumpor"
-          ]
-        },
-        {
-          "naziv": "Kalij",
-          "rijetkost": "manje čest",
-          "bodovi": 2,
-          "oblici": [
-            "kalij",
-            "kalijum"
-          ]
-        },
-        {
-          "naziv": "Fosfor",
-          "rijetkost": "manje čest",
-          "bodovi": 2,
-          "oblici": [
-            "fosfor"
-          ]
-        },
-        {
-          "naziv": "Fluor",
-          "rijetkost": "manje čest",
-          "bodovi": 2,
-          "oblici": [
-            "fluor"
-          ]
-        },
-        {
-          "naziv": "Jod",
+          "naziv": "oro",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "jod"
+            "oro"
           ]
         },
         {
-          "naziv": "Uran",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
-          "oblici": [
-            "uran",
-            "uranij",
-            "uranijum"
-          ]
-        },
-        {
-          "naziv": "Bor",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
-          "oblici": [
-            "bor"
-          ]
-        },
-        {
-          "naziv": "Volfram",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
-          "oblici": [
-            "volfram",
-            "wolfram"
-          ]
-        },
-        {
-          "naziv": "Vanadij",
+          "naziv": "teget",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "vanadij",
-            "vanadijum"
+            "teget"
           ]
         },
         {
-          "naziv": "Itrij",
+          "naziv": "kuluk",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "itrij",
-            "itrijum"
+            "kuluk"
+          ]
+        },
+        {
+          "naziv": "aba",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "aba"
+          ]
+        },
+        {
+          "naziv": "geg",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "geg"
+          ]
+        },
+        {
+          "naziv": "zalaz",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zalaz"
+          ]
+        },
+        {
+          "naziv": "dovod",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "dovod"
+          ]
+        },
+        {
+          "naziv": "pokop",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "pokop"
           ]
         }
       ],
       "ne_prihvata_se": [
         {
-          "unos": "Natrij",
-          "razlog": "Simbol je Na (dva slova)."
+          "unos": "Ana",
+          "razlog": "Lično ime."
         },
         {
-          "unos": "Željezo",
-          "razlog": "Simbol je Fe (dva slova)."
+          "unos": "Otto",
+          "razlog": "Lično ime."
         },
         {
-          "unos": "Helij",
-          "razlog": "Simbol je He (dva slova)."
+          "unos": "širiš",
+          "razlog": "Glagolski oblik; računa se samo osnovni oblik riječi."
         },
         {
-          "unos": "Kalcij",
-          "razlog": "Simbol je Ca (dva slova)."
+          "unos": "level",
+          "razlog": "Engleska riječ."
+        },
+        {
+          "unos": "Ana voli Milovana",
+          "razlog": "Rečenica, a ne jedna riječ."
         }
       ]
     },
     {
       "id": 5,
-      "tekst": "Navedi grad koji je bio domaćin Ljetnih olimpijskih igara.",
-      "pojasnjenje": "Igre od 1896. do 2024. Zimske igre se ne računaju.",
-      "tema": "sport",
-      "ukupno_odgovora": 23,
-      "max_bodova": 8,
+      "tekst": "Navedi film koji je osvojio Oscara za najbolji film od 2000. godine naovamo.",
+      "pojasnjenje": "Dodjele od 2000. do 2026. Prihvata se originalni naziv i naziv iz našeg prevoda.",
+      "tema": "film",
+      "izvor": "en/hr/sr.wikipedia.org (Academy Award for Best Picture, 98th Academy Awards)",
+      "ukupno_odgovora": 27,
+      "po_rijetkosti": {
+        "čest": 4,
+        "manje čest": 12,
+        "rijedak": 8,
+        "jako rijedak": 3
+      },
       "odgovori": [
         {
-          "naziv": "Pariz",
+          "naziv": "Oppenheimer",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "paris",
-            "pariz"
+            "openhajmer",
+            "oppenheimer"
           ]
         },
         {
-          "naziv": "London",
+          "naziv": "Parasite",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "london"
+            "parasite",
+            "parazit"
           ]
         },
         {
-          "naziv": "Tokio",
+          "naziv": "Gladiator",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "tokio",
-            "tokyo"
+            "gladiator",
+            "gladijator"
           ]
         },
         {
-          "naziv": "Atina",
+          "naziv": "The Lord of the Rings: The Return of the King",
           "rijetkost": "čest",
           "bodovi": 1,
           "oblici": [
-            "atena",
-            "atina"
+            "gospodar prstenova",
+            "gospodar prstenova povratak kralja",
+            "gospodarprstenova",
+            "gospodarprstenovapovratakkralja",
+            "lord of the rings",
+            "lordoftherings",
+            "povratak kralja",
+            "povratakkralja",
+            "return of the king",
+            "returnoftheking",
+            "the lord of the rings the return of the king",
+            "the return of the king",
+            "thelordoftheringsthereturnoftheking",
+            "thereturnoftheking"
           ]
         },
         {
-          "naziv": "Peking",
+          "naziv": "Everything Everywhere All at Once",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "beijing",
-            "peking"
+            "everything everywhere",
+            "everything everywhere all at once",
+            "everythingeverywhere",
+            "everythingeverywhereallatonce",
+            "sve u isto vreme",
+            "sve u isto vrijeme",
+            "sveuistovreme",
+            "sveuistovrijeme"
           ]
         },
         {
-          "naziv": "Rio de Janeiro",
+          "naziv": "Slumdog Millionaire",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "rio",
-            "rio de janeiro",
-            "rio de zaneiro",
-            "rio de žaneiro"
+            "milijunas s ulice",
+            "milijunassulice",
+            "milijunaš s ulice",
+            "milijunašsulice",
+            "milioner s ulice",
+            "milioner sa ulice",
+            "milionersaulice",
+            "milionersulice",
+            "slumdog",
+            "slumdog millionaire",
+            "slumdogmillionaire"
           ]
         },
         {
-          "naziv": "Los Angeles",
+          "naziv": "The King's Speech",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "los andeles",
-            "los andjeles",
-            "los angeles",
-            "los anđeles"
+            "kings speech",
+            "kingsspeech",
+            "kraljev govor",
+            "kraljevgovor",
+            "the kings speech",
+            "thekingsspeech"
           ]
         },
         {
-          "naziv": "Barcelona",
+          "naziv": "Argo",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "barcelona"
+            "argo"
           ]
         },
         {
-          "naziv": "Sidnej",
+          "naziv": "Anora",
           "rijetkost": "manje čest",
           "bodovi": 2,
           "oblici": [
-            "sidnej",
-            "sydney"
+            "anora"
           ]
         },
         {
-          "naziv": "Rim",
+          "naziv": "Green Book",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "green book",
+            "greenbook",
+            "zelena knjiga",
+            "zelenaknjiga"
+          ]
+        },
+        {
+          "naziv": "The Departed",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "departed",
+            "dvostruka igra",
+            "dvostrukaigra",
+            "pokojni",
+            "the departed",
+            "thedeparted"
+          ]
+        },
+        {
+          "naziv": "A Beautiful Mind",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "a beautiful mind",
+            "abeautifulmind",
+            "beautiful mind",
+            "beautifulmind",
+            "blistavi um",
+            "blistavium",
+            "genijalni um",
+            "genijalnium"
+          ]
+        },
+        {
+          "naziv": "Chicago",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "chicago",
+            "cikago",
+            "čikago"
+          ]
+        },
+        {
+          "naziv": "Birdman",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "birdman",
+            "covek ptica",
+            "covekptica",
+            "covjek ptica",
+            "covjekptica",
+            "čovek ptica",
+            "čovekptica",
+            "čovjek ptica",
+            "čovjekptica"
+          ]
+        },
+        {
+          "naziv": "One Battle After Another",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "jedna bitka za drugom",
+            "jednabitkazadrugom",
+            "one battle after another",
+            "onebattleafteranother"
+          ]
+        },
+        {
+          "naziv": "CODA",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "coda"
+          ]
+        },
+        {
+          "naziv": "American Beauty",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "rim"
+            "american beauty",
+            "americanbeauty",
+            "vrtlog zivota",
+            "vrtlog života",
+            "vrtlogzivota",
+            "vrtlogživota"
           ]
         },
         {
-          "naziv": "Atlanta",
+          "naziv": "Million Dollar Baby",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "atlanta"
+            "devojka od milion dolara",
+            "devojkaodmiliondolara",
+            "djevojka od milijun dolara",
+            "djevojka od milion dolara",
+            "djevojkaodmilijundolara",
+            "djevojkaodmiliondolara",
+            "million dollar baby",
+            "milliondollarbaby"
           ]
         },
         {
-          "naziv": "Berlin",
+          "naziv": "No Country for Old Men",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "berlin"
+            "nema zemlje za starce",
+            "nemazemljezastarce",
+            "no country for old men",
+            "nocountryforoldmen"
           ]
         },
         {
-          "naziv": "Seul",
+          "naziv": "The Hurt Locker",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "seoul",
-            "seul"
+            "hurt locker",
+            "hurtlocker",
+            "katanac za bol",
+            "katanaczabol",
+            "narednik james",
+            "narednikjames",
+            "the hurt locker",
+            "thehurtlocker"
           ]
         },
         {
-          "naziv": "München",
+          "naziv": "12 Years a Slave",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "minhen",
-            "muenchen",
-            "munchen",
-            "munich",
-            "münchen"
+            "12 godina ropstva",
+            "12 years a slave",
+            "12godinaropstva",
+            "12yearsaslave",
+            "dvanaest godina ropstva",
+            "dvanaestgodinaropstva",
+            "twelve years a slave",
+            "twelveyearsaslave"
           ]
         },
         {
-          "naziv": "Moskva",
+          "naziv": "Moonlight",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "moskva"
+            "mesecina",
+            "mesečina",
+            "mjesecina",
+            "mjesečina",
+            "moonlight"
           ]
         },
         {
-          "naziv": "Montreal",
+          "naziv": "The Shape of Water",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "montreal"
+            "oblik vode",
+            "oblikvode",
+            "shape of water",
+            "shapeofwater",
+            "the shape of water",
+            "theshapeofwater"
           ]
         },
         {
-          "naziv": "Meksiko Siti",
+          "naziv": "Nomadland",
           "rijetkost": "rijedak",
           "bodovi": 4,
           "oblici": [
-            "ciudad de mexico",
-            "ciudad de méxico",
-            "meksiko siti",
-            "mexico city"
+            "nomadland",
+            "zemlja nomada",
+            "zemljanomada"
           ]
         },
         {
-          "naziv": "Amsterdam",
-          "rijetkost": "rijedak",
-          "bodovi": 4,
-          "oblici": [
-            "amsterdam"
-          ]
-        },
-        {
-          "naziv": "Helsinki",
+          "naziv": "Crash",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "helsinki"
+            "crash",
+            "fatalna nesreca",
+            "fatalna nesreća",
+            "fatalnanesreca",
+            "fatalnanesreća"
           ]
         },
         {
-          "naziv": "Stockholm",
+          "naziv": "The Artist",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "stockholm",
-            "stokholm"
+            "artist",
+            "the artist",
+            "theartist",
+            "umetnik",
+            "umjetnik"
           ]
         },
         {
-          "naziv": "Antwerpen",
+          "naziv": "Spotlight",
           "rijetkost": "jako rijedak",
           "bodovi": 8,
           "oblici": [
-            "antverpen",
-            "antwerp",
-            "antwerpen"
-          ]
-        },
-        {
-          "naziv": "St. Louis",
-          "rijetkost": "jako rijedak",
-          "bodovi": 8,
-          "oblici": [
-            "saint louis",
-            "sent luis",
-            "st louis",
-            "st. louis"
-          ]
-        },
-        {
-          "naziv": "Melbourne",
-          "rijetkost": "jako rijedak",
-          "bodovi": 8,
-          "oblici": [
-            "melbourne",
-            "melburn"
+            "pod lupom",
+            "podlupom",
+            "spotlight"
           ]
         }
       ],
       "ne_prihvata_se": [
         {
-          "unos": "Sarajevo",
-          "razlog": "Bilo je domaćin Zimskih olimpijskih igara 1984."
+          "unos": "Ničija zemlja",
+          "razlog": "Osvojila je Oscara za najbolji strani film 2002, ne za najbolji film."
         },
         {
-          "unos": "Soči",
-          "razlog": "Zimske igre 2014."
+          "unos": "La La Land",
+          "razlog": "Greškom proglašen pobjednikom 2017; Oscar je zapravo pripao filmu Moonlight."
         },
         {
-          "unos": "Brisbane",
-          "razlog": "Domaćin tek 2032."
+          "unos": "Titanik",
+          "razlog": "Pobijedio je 1998, prije 2000."
         },
         {
-          "unos": "Hong Kong, Kiel, Tahiti",
-          "razlog": "Imali su samo pojedina takmičenja; izostavljeno jer je sporno."
+          "unos": "Avatar",
+          "razlog": "Bio je nominovan, ali nije pobijedio."
+        },
+        {
+          "unos": "Barbie",
+          "razlog": "Bila je nominovana, ali nije pobijedila."
+        },
+        {
+          "unos": "Joker",
+          "razlog": "Bio je nominovan, ali nije pobijedio."
         }
       ]
     }
