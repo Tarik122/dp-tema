@@ -1,0 +1,759 @@
+{
+  "igra": "dp-igre: lista (po uzoru na Krillion)",
+  "uzorak": true,
+  "datum": null,
+  "jezik": "bs (ijekavica)",
+  "rijetkost": [
+    {
+      "naziv": "čest",
+      "bodovi": 1
+    },
+    {
+      "naziv": "manje čest",
+      "bodovi": 2
+    },
+    {
+      "naziv": "rijedak",
+      "bodovi": 4
+    },
+    {
+      "naziv": "jako rijedak",
+      "bodovi": 8
+    }
+  ],
+  "pravila_unosa": {
+    "poredjenje": "Unos se pretvara u mala slova, uklanjaju se razmaci na početku i kraju, a višestruki razmaci se spajaju u jedan. Zatim se traži tačno poklapanje s listom 'oblici'.",
+    "oblici": "Svaki oblik postoji sa i bez č/ć/š/ž/đ (đ kao 'dj' i kao 'd').",
+    "isti_oblik_vise_pitanja": "Ista riječ može biti odgovor na dva pitanja (npr. 'Uran' je planeta i hemijski element); svako pitanje se boduje posebno."
+  },
+  "pitanja": [
+    {
+      "id": 1,
+      "tekst": "Navedi planetu Sunčevog sistema.",
+      "pojasnjenje": "Samo osam planeta. Patuljaste planete se ne računaju.",
+      "tema": "astronomija",
+      "ukupno_odgovora": 8,
+      "max_bodova": 4,
+      "odgovori": [
+        {
+          "naziv": "Zemlja",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "zemlja"
+          ]
+        },
+        {
+          "naziv": "Mars",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "mars"
+          ]
+        },
+        {
+          "naziv": "Jupiter",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "jupiter"
+          ]
+        },
+        {
+          "naziv": "Saturn",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "saturn"
+          ]
+        },
+        {
+          "naziv": "Venera",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "venera",
+            "venus"
+          ]
+        },
+        {
+          "naziv": "Merkur",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "merkur"
+          ]
+        },
+        {
+          "naziv": "Neptun",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "neptun"
+          ]
+        },
+        {
+          "naziv": "Uran",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "uran",
+            "uranus"
+          ]
+        }
+      ],
+      "ne_prihvata_se": [
+        {
+          "unos": "Pluton",
+          "razlog": "Od 2006. je patuljasta planeta."
+        },
+        {
+          "unos": "Sunce",
+          "razlog": "Zvijezda, ne planeta."
+        },
+        {
+          "unos": "Mjesec",
+          "razlog": "Prirodni satelit Zemlje."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tekst": "Navedi državu u Južnoj Americi.",
+      "pojasnjenje": "Samo nezavisne države.",
+      "tema": "geografija",
+      "ukupno_odgovora": 12,
+      "max_bodova": 8,
+      "odgovori": [
+        {
+          "naziv": "Brazil",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "brazil"
+          ]
+        },
+        {
+          "naziv": "Argentina",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "argentina"
+          ]
+        },
+        {
+          "naziv": "Čile",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "chile",
+            "cile",
+            "čile"
+          ]
+        },
+        {
+          "naziv": "Kolumbija",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "kolumbija"
+          ]
+        },
+        {
+          "naziv": "Urugvaj",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "urugvaj"
+          ]
+        },
+        {
+          "naziv": "Peru",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "peru"
+          ]
+        },
+        {
+          "naziv": "Venecuela",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "venecuela",
+            "venezuela"
+          ]
+        },
+        {
+          "naziv": "Ekvador",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ekvador"
+          ]
+        },
+        {
+          "naziv": "Paragvaj",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "paragvaj"
+          ]
+        },
+        {
+          "naziv": "Bolivija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bolivija"
+          ]
+        },
+        {
+          "naziv": "Gvajana",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "guyana",
+            "gvajana"
+          ]
+        },
+        {
+          "naziv": "Surinam",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "surinam",
+            "suriname"
+          ]
+        }
+      ],
+      "ne_prihvata_se": [
+        {
+          "unos": "Francuska Gvajana",
+          "razlog": "Dio Francuske, nije nezavisna država."
+        },
+        {
+          "unos": "Panama",
+          "razlog": "Srednja Amerika."
+        },
+        {
+          "unos": "Meksiko",
+          "razlog": "Sjeverna Amerika."
+        },
+        {
+          "unos": "Trinidad i Tobago",
+          "razlog": "Obično se svrstava u Karibe; izostavljeno jer je sporno."
+        },
+        {
+          "unos": "Brazilija",
+          "razlog": "Glavni grad Brazila, ne država."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tekst": "Navedi državu kroz koju teče Dunav.",
+      "pojasnjenje": "Računa se i kad Dunav teče granicom države.",
+      "tema": "geografija",
+      "ukupno_odgovora": 10,
+      "max_bodova": 8,
+      "odgovori": [
+        {
+          "naziv": "Srbija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "srbija"
+          ]
+        },
+        {
+          "naziv": "Austrija",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "austrija"
+          ]
+        },
+        {
+          "naziv": "Mađarska",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "madarska",
+            "madjarska",
+            "mađarska"
+          ]
+        },
+        {
+          "naziv": "Hrvatska",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "hrvatska"
+          ]
+        },
+        {
+          "naziv": "Njemačka",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "nemacka",
+            "nemačka",
+            "njemacka",
+            "njemačka"
+          ]
+        },
+        {
+          "naziv": "Slovačka",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "slovacka",
+            "slovačka"
+          ]
+        },
+        {
+          "naziv": "Rumunija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "rumunija",
+            "rumunjska"
+          ]
+        },
+        {
+          "naziv": "Bugarska",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bugarska"
+          ]
+        },
+        {
+          "naziv": "Ukrajina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ukrajina"
+          ]
+        },
+        {
+          "naziv": "Moldavija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "moldavija",
+            "moldova"
+          ]
+        }
+      ],
+      "ne_prihvata_se": [
+        {
+          "unos": "Bosna i Hercegovina",
+          "razlog": "Sava i Drina pripadaju slivu Dunava, ali Dunav ne teče kroz BiH."
+        },
+        {
+          "unos": "Češka",
+          "razlog": "U slivu Dunava, ali Dunav kroz nju ne teče."
+        },
+        {
+          "unos": "Slovenija",
+          "razlog": "U slivu Dunava, ali Dunav kroz nju ne teče."
+        },
+        {
+          "unos": "Švicarska",
+          "razlog": "U slivu Dunava, ali Dunav kroz nju ne teče."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tekst": "Navedi hemijski element čiji se simbol sastoji od samo jednog slova.",
+      "pojasnjenje": "Upiši naziv elementa, ne simbol.",
+      "tema": "hemija",
+      "ukupno_odgovora": 14,
+      "max_bodova": 8,
+      "odgovori": [
+        {
+          "naziv": "Kisik",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "kiseonik",
+            "kisik"
+          ]
+        },
+        {
+          "naziv": "Vodik",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "vodik",
+            "vodonik"
+          ]
+        },
+        {
+          "naziv": "Ugljik",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "ugljenik",
+            "ugljik"
+          ]
+        },
+        {
+          "naziv": "Dušik",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "azot",
+            "dusik",
+            "dušik"
+          ]
+        },
+        {
+          "naziv": "Sumpor",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "sumpor"
+          ]
+        },
+        {
+          "naziv": "Kalij",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "kalij",
+            "kalijum"
+          ]
+        },
+        {
+          "naziv": "Fosfor",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "fosfor"
+          ]
+        },
+        {
+          "naziv": "Fluor",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "fluor"
+          ]
+        },
+        {
+          "naziv": "Jod",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "jod"
+          ]
+        },
+        {
+          "naziv": "Uran",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "uran",
+            "uranij",
+            "uranijum"
+          ]
+        },
+        {
+          "naziv": "Bor",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "bor"
+          ]
+        },
+        {
+          "naziv": "Volfram",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "volfram",
+            "wolfram"
+          ]
+        },
+        {
+          "naziv": "Vanadij",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vanadij",
+            "vanadijum"
+          ]
+        },
+        {
+          "naziv": "Itrij",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "itrij",
+            "itrijum"
+          ]
+        }
+      ],
+      "ne_prihvata_se": [
+        {
+          "unos": "Natrij",
+          "razlog": "Simbol je Na (dva slova)."
+        },
+        {
+          "unos": "Željezo",
+          "razlog": "Simbol je Fe (dva slova)."
+        },
+        {
+          "unos": "Helij",
+          "razlog": "Simbol je He (dva slova)."
+        },
+        {
+          "unos": "Kalcij",
+          "razlog": "Simbol je Ca (dva slova)."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tekst": "Navedi grad koji je bio domaćin Ljetnih olimpijskih igara.",
+      "pojasnjenje": "Igre od 1896. do 2024. Zimske igre se ne računaju.",
+      "tema": "sport",
+      "ukupno_odgovora": 23,
+      "max_bodova": 8,
+      "odgovori": [
+        {
+          "naziv": "Pariz",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "paris",
+            "pariz"
+          ]
+        },
+        {
+          "naziv": "London",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "london"
+          ]
+        },
+        {
+          "naziv": "Tokio",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "tokio",
+            "tokyo"
+          ]
+        },
+        {
+          "naziv": "Atina",
+          "rijetkost": "čest",
+          "bodovi": 1,
+          "oblici": [
+            "atena",
+            "atina"
+          ]
+        },
+        {
+          "naziv": "Peking",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "beijing",
+            "peking"
+          ]
+        },
+        {
+          "naziv": "Rio de Janeiro",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "rio",
+            "rio de janeiro",
+            "rio de zaneiro",
+            "rio de žaneiro"
+          ]
+        },
+        {
+          "naziv": "Los Angeles",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "los andeles",
+            "los andjeles",
+            "los angeles",
+            "los anđeles"
+          ]
+        },
+        {
+          "naziv": "Barcelona",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "barcelona"
+          ]
+        },
+        {
+          "naziv": "Sidnej",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "sidnej",
+            "sydney"
+          ]
+        },
+        {
+          "naziv": "Rim",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "rim"
+          ]
+        },
+        {
+          "naziv": "Atlanta",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "atlanta"
+          ]
+        },
+        {
+          "naziv": "Berlin",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "berlin"
+          ]
+        },
+        {
+          "naziv": "Seul",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "seoul",
+            "seul"
+          ]
+        },
+        {
+          "naziv": "München",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "minhen",
+            "muenchen",
+            "munchen",
+            "munich",
+            "münchen"
+          ]
+        },
+        {
+          "naziv": "Moskva",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "moskva"
+          ]
+        },
+        {
+          "naziv": "Montreal",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "montreal"
+          ]
+        },
+        {
+          "naziv": "Meksiko Siti",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "ciudad de mexico",
+            "ciudad de méxico",
+            "meksiko siti",
+            "mexico city"
+          ]
+        },
+        {
+          "naziv": "Amsterdam",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "amsterdam"
+          ]
+        },
+        {
+          "naziv": "Helsinki",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "helsinki"
+          ]
+        },
+        {
+          "naziv": "Stockholm",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "stockholm",
+            "stokholm"
+          ]
+        },
+        {
+          "naziv": "Antwerpen",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "antverpen",
+            "antwerp",
+            "antwerpen"
+          ]
+        },
+        {
+          "naziv": "St. Louis",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "saint louis",
+            "sent luis",
+            "st louis",
+            "st. louis"
+          ]
+        },
+        {
+          "naziv": "Melbourne",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "melbourne",
+            "melburn"
+          ]
+        }
+      ],
+      "ne_prihvata_se": [
+        {
+          "unos": "Sarajevo",
+          "razlog": "Bilo je domaćin Zimskih olimpijskih igara 1984."
+        },
+        {
+          "unos": "Soči",
+          "razlog": "Zimske igre 2014."
+        },
+        {
+          "unos": "Brisbane",
+          "razlog": "Domaćin tek 2032."
+        },
+        {
+          "unos": "Hong Kong, Kiel, Tahiti",
+          "razlog": "Imali su samo pojedina takmičenja; izostavljeno jer je sporno."
+        }
+      ]
+    }
+  ]
+}
