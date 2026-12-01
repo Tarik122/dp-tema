@@ -30,15 +30,15 @@
     {
       "id": 1,
       "tekst": "Navedi rijeku koja teče kroz Bosnu i Hercegovinu.",
-      "pojasnjenje": "Računaju se i rječice i ponornice, ako imaju ime rijeke.",
+      "pojasnjenje": "Računaju se i rječice, potoci i ponornice, i rijeke koje BiH samo dodiruju (granicom ili kratkim tokom).",
       "tema": "Bosna i Hercegovina",
       "izvor": "bs.wikipedia.org/wiki/Spisak_rijeka_u_Bosni_i_Hercegovini (dio liste), uz ručnu provjeru",
-      "ukupno_odgovora": 177,
+      "ukupno_odgovora": 233,
       "po_rijetkosti": {
         "čest": 7,
         "manje čest": 14,
-        "rijedak": 37,
-        "jako rijedak": 119
+        "rijedak": 39,
+        "jako rijedak": 173
       },
       "odgovori": [
         {
@@ -423,6 +423,22 @@
           "bodovi": 4,
           "oblici": [
             "ugar"
+          ]
+        },
+        {
+          "naziv": "Tara",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "tara"
+          ]
+        },
+        {
+          "naziv": "Piva",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "piva"
           ]
         },
         {
@@ -1554,17 +1570,473 @@
             "zabljak",
             "žabljak"
           ]
+        },
+        {
+          "naziv": "Vrljika",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vrljika"
+          ]
+        },
+        {
+          "naziv": "Korana",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "korana"
+          ]
+        },
+        {
+          "naziv": "Glina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "glina"
+          ]
+        },
+        {
+          "naziv": "Glinica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "glinica"
+          ]
+        },
+        {
+          "naziv": "Butižnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "butiznica",
+            "butižnica"
+          ]
+        },
+        {
+          "naziv": "Uvac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "uvac"
+          ]
+        },
+        {
+          "naziv": "Matica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "matica"
+          ]
+        },
+        {
+          "naziv": "Ričina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ricina",
+            "ričina"
+          ]
+        },
+        {
+          "naziv": "Koševski potok",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "kosevski potok",
+            "kosevskipotok",
+            "koševski potok",
+            "koševskipotok"
+          ]
+        },
+        {
+          "naziv": "Ravska rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ravska rijeka",
+            "ravskarijeka"
+          ]
+        },
+        {
+          "naziv": "Ribnik",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ribnik"
+          ]
+        },
+        {
+          "naziv": "Rika",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "rika"
+          ]
+        },
+        {
+          "naziv": "Sasina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "sasina"
+          ]
+        },
+        {
+          "naziv": "Semešnica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "semesnica",
+            "semešnica"
+          ]
+        },
+        {
+          "naziv": "Seočka rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "seocka rijeka",
+            "seockarijeka",
+            "seočka rijeka",
+            "seočkarijeka"
+          ]
+        },
+        {
+          "naziv": "Slatina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "slatina"
+          ]
+        },
+        {
+          "naziv": "Stratinska rijeka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "stratinska rijeka",
+            "stratinskarijeka"
+          ]
+        },
+        {
+          "naziv": "Studeni Jadar",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "studeni jadar",
+            "studenijadar"
+          ]
+        },
+        {
+          "naziv": "Sturba",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "sturba"
+          ]
+        },
+        {
+          "naziv": "Suturlija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "suturlija"
+          ]
+        },
+        {
+          "naziv": "Svinjara",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "svinjara"
+          ]
+        },
+        {
+          "naziv": "Sadika",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "sadika"
+          ]
+        },
+        {
+          "naziv": "Šanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "šanica"
+          ]
+        },
+        {
+          "naziv": "Šnjegotina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "snjegotina",
+            "šnjegotina"
+          ]
+        },
+        {
+          "naziv": "Tišća",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "tisca",
+            "tišća"
+          ]
+        },
+        {
+          "naziv": "Toplica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "toplica"
+          ]
+        },
+        {
+          "naziv": "Trešanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "tresanica",
+            "trešanica"
+          ]
+        },
+        {
+          "naziv": "Trnovac",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "trnovac"
+          ]
+        },
+        {
+          "naziv": "Trstionica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "trstionica"
+          ]
+        },
+        {
+          "naziv": "Turija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "turija"
+          ]
+        },
+        {
+          "naziv": "Turjak",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "turjak"
+          ]
+        },
+        {
+          "naziv": "Turjanica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "turjanica"
+          ]
+        },
+        {
+          "naziv": "Tuščica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "tuscica",
+            "tuščica"
+          ]
+        },
+        {
+          "naziv": "Ugrić",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ugric",
+            "ugrić"
+          ]
+        },
+        {
+          "naziv": "Ugrovača",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "ugrovaca",
+            "ugrovača"
+          ]
+        },
+        {
+          "naziv": "Vigošća",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vigosca",
+            "vigošća"
+          ]
+        },
+        {
+          "naziv": "Vitina",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vitina"
+          ]
+        },
+        {
+          "naziv": "Vijaka",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vijaka"
+          ]
+        },
+        {
+          "naziv": "Vođenica",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vodenica",
+            "vodjenica",
+            "vođenica"
+          ]
+        },
+        {
+          "naziv": "Vojskova",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vojskova"
+          ]
+        },
+        {
+          "naziv": "Volar",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "volar"
+          ]
+        },
+        {
+          "naziv": "Volujak",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "volujak"
+          ]
+        },
+        {
+          "naziv": "Vrba",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vrba"
+          ]
+        },
+        {
+          "naziv": "Vrbaška",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vrbaska",
+            "vrbaška"
+          ]
+        },
+        {
+          "naziv": "Vukovija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vukovija"
+          ]
+        },
+        {
+          "naziv": "Zdena",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zdena"
+          ]
+        },
+        {
+          "naziv": "Zgošća",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zgosca",
+            "zgošća"
+          ]
+        },
+        {
+          "naziv": "Zmijski potok",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zmijski potok",
+            "zmijskipotok"
+          ]
+        },
+        {
+          "naziv": "Žalja",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zalja",
+            "žalja"
+          ]
+        },
+        {
+          "naziv": "Tribija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "tribija"
+          ]
+        },
+        {
+          "naziv": "Župeljeva",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "zupeljeva",
+            "župeljeva"
+          ]
+        },
+        {
+          "naziv": "Mala Maoča",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "mala maoca",
+            "mala maoča",
+            "malamaoca",
+            "malamaoča"
+          ]
+        },
+        {
+          "naziv": "Velika Maoča",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "velika maoca",
+            "velika maoča",
+            "velikamaoca",
+            "velikamaoča"
+          ]
+        },
+        {
+          "naziv": "Blija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "blija"
+          ]
         }
       ],
       "ne_prihvata_se": [
-        {
-          "unos": "Tara",
-          "razlog": "Teče kroz Crnu Goru; s Pivom tek na granici stvara Drinu."
-        },
-        {
-          "unos": "Piva",
-          "razlog": "Teče kroz Crnu Goru; s Tarom tek na granici stvara Drinu."
-        },
         {
           "unos": "Cetina",
           "razlog": "Teče kroz Hrvatsku."
@@ -1576,14 +2048,6 @@
         {
           "unos": "Dunav",
           "razlog": "Ne teče kroz BiH."
-        },
-        {
-          "unos": "Korana",
-          "razlog": "Uglavnom u Hrvatskoj; izostavljeno jer je sporno."
-        },
-        {
-          "unos": "Glina",
-          "razlog": "Uglavnom u Hrvatskoj; izostavljeno jer je sporno."
         }
       ]
     },
@@ -1593,12 +2057,12 @@
       "pojasnjenje": "Pjesme grupe Merlin i Dinine solo pjesme, singlovi i dueti.",
       "tema": "pop kultura",
       "izvor": "bs.wikipedia.org (Dino Merlin i stranice albuma), hr.wikipedia.org",
-      "ukupno_odgovora": 115,
+      "ukupno_odgovora": 123,
       "po_rijetkosti": {
         "čest": 7,
-        "manje čest": 17,
-        "rijedak": 52,
-        "jako rijedak": 39
+        "manje čest": 18,
+        "rijedak": 56,
+        "jako rijedak": 42
       },
       "odgovori": [
         {
@@ -1664,6 +2128,15 @@
           "oblici": [
             "ispocetka",
             "ispočetka"
+          ]
+        },
+        {
+          "naziv": "Jedna si jedina",
+          "rijetkost": "manje čest",
+          "bodovi": 2,
+          "oblici": [
+            "jedna si jedina",
+            "jednasijedina"
           ]
         },
         {
@@ -1852,6 +2325,46 @@
           "bodovi": 4,
           "oblici": [
             "kremen"
+          ]
+        },
+        {
+          "naziv": "Jednom kad sve ovo bude jučer",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "jednom kad sve ovo bude jucer",
+            "jednom kad sve ovo bude jučer",
+            "jednomkadsveovobudejucer",
+            "jednomkadsveovobudejučer"
+          ]
+        },
+        {
+          "naziv": "Hadžija",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "hadzija",
+            "hadžija"
+          ]
+        },
+        {
+          "naziv": "Moja mala Židovko",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "moja mala zidovko",
+            "moja mala židovko",
+            "mojamalazidovko",
+            "mojamalažidovko"
+          ]
+        },
+        {
+          "naziv": "Prokletog me Bog stvorio",
+          "rijetkost": "rijedak",
+          "bodovi": 4,
+          "oblici": [
+            "prokletog me bog stvorio",
+            "prokletogmebogstvorio"
           ]
         },
         {
@@ -2325,6 +2838,37 @@
           "oblici": [
             "ljubav nije paradajz",
             "ljubavnijeparadajz"
+          ]
+        },
+        {
+          "naziv": "Vojnik sreće",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "vojnik srece",
+            "vojnik sreće",
+            "vojniksrece",
+            "vojniksreće"
+          ]
+        },
+        {
+          "naziv": "Božić je",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "bozic je",
+            "bozicje",
+            "božić je",
+            "božićje"
+          ]
+        },
+        {
+          "naziv": "Cijela Juga jedna avlija",
+          "rijetkost": "jako rijedak",
+          "bodovi": 8,
+          "oblici": [
+            "cijela juga jedna avlija",
+            "cijelajugajednaavlija"
           ]
         },
         {
