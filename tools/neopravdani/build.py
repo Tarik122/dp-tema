@@ -158,7 +158,7 @@ def main():
         "igra": "Neopravdani",
         "opis": "Pet pitanja dnevno, 25 sekundi za svako. Što rjeđi tačan odgovor, to dalje stigneš na putu od Ilidže do Druge gimnazije.",
         "jezik": "bs (ijekavica)",
-        "rijetkost": [{"naziv": t, "bodovi": s, "znaci": f"{s} {'stanica' if s == 1 else 'stanice'} naprijed" + (" (romobil)" if s == 4 else "")} for t, s in TIERS],
+        "rijetkost": [{"naziv": t, "bodovi": s, "znaci": f"{s} {'stanica' if s == 1 else 'stanice'} naprijed" + (" (BinBin)" if s == 4 else "")} for t, s in TIERS],
         "pravila_unosa": {
             "poredjenje": "Mala slova; apostrofi se brišu; ostala interpunkcija i razmaci se ne gledaju; č/ć = c, š = s, ž = z, đ = dj = d. Zatim se traži tačno poklapanje s nekim od 'oblici'.",
             "pravopis": "Ako je unos vrlo blizu nekog odgovora (jedno slovo razlike, ili dva u dugim riječima), igra kaže 'Provjeri pravopis' i ne prihvata ga.",

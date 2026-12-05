@@ -105,17 +105,17 @@
 	/* ---------- mapa ---------- */
 
 	var SVGNS = 'http://www.w3.org/2000/svg';
-	var VB_W = 1200, VB_H = 356;
+	var VB_W = 1260, VB_H = 356;
 	var LINE_Y = 312;
 	// Tačke (viewBox 1200 × 356): tramvaj 3 ravno uz Miljacku, pješke do Sutjeske, pa kroz školu.
 	var P = [];
 	for (var s0 = 0; s0 <= TRAM_END; s0++) P.push([40 + s0 * 58, LINE_Y]);
 	P.push([905, LINE_Y]);  // 15 Sutjeska
-	P.push([958, 300]);     // 16 kapija
-	P.push([1041, 286]);    // 17 ulaz
-	P.push([1166, 286]);    // 18 hodnik (dno stepeništa)
-	P.push([1166, 118]);    // 19 stepenice (vrh)
-	P.push([1107, 124]);    // 20 učionica
+	P.push([959, 300]);     // 16 kapija
+	P.push([1039, 284]);    // 17 ulaz
+	P.push([1160, 284]);    // 18 hodnik
+	P.push([1160, 121]);    // 19 stepenice (gore)
+	P.push([1189, 121]);    // 20 učionica, zadnji sprat
 	// Dužina puta do svake stanice.
 	var LEN = [0];
 	for (var i = 1; i < P.length; i++) LEN[i] = LEN[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
@@ -162,58 +162,57 @@
 	function landscape() {
 		var g = svg('g', { class: 'np-land', 'aria-hidden': 'true' });
 		g.innerHTML =
-			'<path class="np-hill-far" d="M-40 214C40 190 90 160 170 168S300 128 380 140 520 96 600 112 760 86 860 104 1000 70 1080 86 1180 74 1240 80V356H-40Z"/>' +
-			'<path class="np-hill" d="M-40 250C60 236 120 214 210 222S360 196 450 206 600 180 690 196 840 172 930 190 1100 168 1240 176V356H-40Z"/>' +
-			'<path class="np-river" d="M-40 344C60 338 140 349 240 343S440 337 540 344 740 350 840 342 1040 337 1240 343"/>' +
+			'<path class="np-hill-far" d="M-40 214C40 190 90 160 170 168S300 128 380 140 520 96 600 112 760 86 860 104 1000 70 1080 86 1180 74 1300 80V356H-40Z"/>' +
+			'<path class="np-hill" d="M-40 250C60 236 120 214 210 222S360 196 450 206 600 180 690 196 840 172 930 190 1100 168 1300 176V356H-40Z"/>' +
+			'<path class="np-river" d="M-40 344C60 338 140 349 240 343S440 337 540 344 740 350 840 342 1040 337 1300 343"/>' +
 			'<text class="np-river-name" x="300" y="336">Miljacka</text>';
 		return g;
 	}
 
-	/* Druga gimnazija, Sutjeska 1: zgrada iz 1959. na stubovima, sa
-	   lamelama na fasadi, staklenim stepeništem i nižim krilom. */
+	/* Druga gimnazija, Sutjeska 1 (zgrada iz 1959.): dugi blok, prizemlje i tri
+	   sprata, svijetli betonski okvir, veliki prozori i ljubičaste trake ispod
+	   prozora, puni zid na kraju, ravan krov s antenom. Ispred drveće i ograda. */
+	var BAY0 = 992, BAY = 30, BAYS = 8, CLASS_BAY = 6;
 	function school() {
 		var g = svg('g', { class: 'np-school' });
+		var right = BAY0 + BAYS * BAY + 4;
 		var d = '';
-		// Niže krilo s prozorima jedan iznad drugog.
-		d += '<rect class="np-wall" x="966" y="150" width="42" height="142"/>';
-		for (var w = 0; w < 5; w++) d += '<rect class="np-glass" x="979" y="' + (160 + w * 25) + '" width="16" height="11"/>';
-		d += '<rect class="np-ink" x="963" y="146" width="48" height="4"/>';
-		// Glavni blok: tri sprata iznad prizemlja na stubovima.
-		d += '<rect class="np-under" x="1008" y="252" width="176" height="40"/>';
-		for (var c = 0; c < 8; c++) d += '<rect class="np-col" x="' + (1012 + c * 19) + '" y="252" width="4" height="40"/>';
-		d += '<rect class="np-door" x="1032" y="264" width="18" height="28"/>';
-		d += '<rect class="np-wall" x="1008" y="96" width="176" height="156"/>';
-		// Puni zid od kvadratnih ploča.
-		var joints = 'M1065 96V252';
-		for (var jx = 1; jx < 3; jx++) joints += 'M' + (1008 + jx * 19) + ' 96V252';
-		for (var jy = 1; jy < 8; jy++) joints += 'M1008 ' + (96 + jy * 19.5) + 'H1065';
-		d += '<path class="np-joint" d="' + joints + '"/>';
-		// Fasada s lamelama, tri sprata.
-		for (var f = 0; f < 3; f++) {
-			var y0 = 104 + f * 52;
-			d += '<rect class="np-glass" x="1065" y="' + (y0 + 6) + '" width="85" height="28"/>';
-			var fins = '';
-			for (var k = 0; k <= 8; k++) fins += 'M' + (1065 + k * 10.625).toFixed(2) + ' ' + y0 + 'v40';
-			d += '<path class="np-fin" d="' + fins + '"/>';
-			d += '<path class="np-sill" d="M1063 ' + (y0 + 41) + 'h89"/>';
+		// Antena na krovu.
+		d += '<path class="np-mast" d="M1004 97V74M999 80h10M1000 86h8"/>';
+		// Cijela fasada: svijetli beton.
+		d += '<rect class="np-wall" x="960" y="100" width="' + (right - 960) + '" height="192"/>';
+		// Prizemlje: staklo iza stubova, ulaz u drugom polju.
+		d += '<rect class="np-ground" x="' + BAY0 + '" y="254" width="' + (right - BAY0) + '" height="38"/>';
+		var frames = '';
+		for (var b = 0; b < BAYS; b++) {
+			var x0 = BAY0 + b * BAY;
+			frames += 'M' + (x0 + 4 + 13) + ' 254V292';
+			for (var f = 0; f < 3; f++) {
+				var y0 = 102 + f * 50;
+				d += '<rect class="' + (f === 0 && b === CLASS_BAY ? 'np-win np-lit' : 'np-win') + '" x="' + (x0 + 4) + '" y="' + (y0 + 3) + '" width="26" height="33"/>';
+				frames += 'M' + (x0 + 17) + ' ' + (y0 + 3) + 'v33M' + (x0 + 4) + ' ' + (y0 + 14) + 'h26';
+				d += '<rect class="np-band" x="' + (x0 + 4) + '" y="' + (y0 + 36) + '" width="26" height="12"/>';
+			}
 		}
-		d += '<rect class="np-lit" x="1097" y="110" width="21" height="28"/>';
-		// Stakleno stepenište na sva četiri nivoa.
-		d += '<rect class="np-stair" x="1152" y="96" width="30" height="196"/>';
-		var stair = '';
-		for (var st = 0; st < 4; st++) {
-			var sy = 292 - st * 49;
-			stair += 'M1155 ' + sy + 'L1179 ' + (sy - 24) + 'M1179 ' + (sy - 24) + 'L1155 ' + (sy - 49);
-			stair += 'M1152 ' + (sy - 49) + 'h30';
-		}
-		d += '<path class="np-stair-line" d="' + stair + '"/>';
-		d += '<rect class="np-ink" x="1005" y="91" width="182" height="5"/>';
+		for (var c = 0; c <= BAYS; c++) d += '<rect class="np-col" x="' + (BAY0 + c * BAY) + '" y="252" width="4" height="40"/>';
+		d += '<rect class="np-door" x="1026" y="262" width="26" height="30"/>';
+		d += '<path class="np-frame" d="' + frames + 'M1039 262V292"/>';
+		d += '<rect class="np-slab" x="958" y="250" width="' + (right - 956) + '" height="4"/>';
+		// Obris zgrade i krov.
+		d += '<rect class="np-outline" x="960" y="100" width="' + (right - 960) + '" height="192"/>';
+		d += '<path class="np-outline" d="M' + BAY0 + ' 100V250"/>';
+		d += '<rect class="np-ink" x="957" y="96" width="' + (right - 954) + '" height="5"/>';
+		// Drvo lijevo od zgrade i smreka kao na slici.
+		d += '<path class="np-trunk" d="M944 300V246M944 268l-8-9M944 260l7-8"/>';
+		d += '<path class="np-tree" d="M944 196c14 0 24 10 24 22 6 4 8 12 5 19-3 9-13 12-20 9-4 4-13 4-17 0-8 3-18-1-20-10-3-7 0-15 6-18 0-12 10-22 22-22z"/>';
+		d += '<path class="np-spruce" d="M1112 292h-14l9-10h-7l8-11h-6l8-12h-5l7-12 7 12h-5l8 12h-6l8 11h-7l9 10h-14z"/>';
+		d += '<path class="np-trunk" d="M1112 292v8"/>';
 		// Kameni zid i ograda prema ulici, s kapijom.
 		var bars = '';
-		for (var bx = 930; bx <= 1190; bx += 5) if (bx < 947 || bx > 969) bars += 'M' + bx + ' 280V293';
-		d += '<path class="np-bars" d="' + bars + 'M928 281H947M969 281H1192"/>';
-		d += '<path class="np-stone" d="M926 293h21v10h-21zM969 293h223v10H969z"/>';
-		d += '<path class="np-post" d="M947 276v28M969 276v28"/>';
+		for (var bx = 930; bx <= right + 6; bx += 5) if (bx < 948 || bx > 970) bars += 'M' + bx + ' 281V294';
+		d += '<path class="np-bars" d="' + bars + 'M928 282H948M970 282H' + (right + 8) + '"/>';
+		d += '<path class="np-stone" d="M926 294h22v10h-22zM970 294h' + (right + 10 - 970) + 'v10H970z"/>';
+		d += '<path class="np-post" d="M948 277v28M970 277v28"/>';
 		g.innerHTML = d;
 		return g;
 	}
@@ -222,10 +221,10 @@
 		var map = svg('svg', { viewBox: '0 0 ' + VB_W + ' ' + VB_H, class: 'np-svg', role: 'img', 'aria-label': 'Mapa: tramvaj 3 od Ilidže do Marijin Dvora, pješke do Sutjeske i u Drugu gimnaziju' });
 		map.appendChild(landscape());
 		map.appendChild(school());
-		var name = svg('text', { x: 1008, y: 82, class: 'np-label np-label-school', 'text-anchor': 'end' });
+		var name = svg('text', { x: 1018, y: 88, class: 'np-label np-label-school' });
 		name.textContent = 'Druga gimnazija';
 		map.appendChild(name);
-		var bell = icon('bell', 1107, 70, 0.8);
+		var bell = icon('bell', 1189, 84, 0.8);
 		bell.classList.add('np-bell');
 		map.appendChild(bell);
 
@@ -506,7 +505,7 @@
 	}
 
 	function scale() {
-		var rows = [[1, 'Čest', '1 stanica'], [2, 'Manje čest', '2 stanice'], [3, 'Rijedak', '3 stanice'], [4, 'Jako rijedak', '4 stanice, romobilom']];
+		var rows = [[1, 'Čest', '1 stanica'], [2, 'Manje čest', '2 stanice'], [3, 'Rijedak', '3 stanice'], [4, 'Jako rijedak', '4 stanice, BinBinom']];
 		return h('ul', { class: 'np-scale' }, rows.map(function (r) {
 			return h('li', {}, [meter(r[0]), h('strong', { text: r[1] }), h('span', { text: r[2] })]);
 		}));
@@ -704,7 +703,7 @@
 			var t = TIERS[a.tier];
 			var text = a.steps === 0
 				? 'Prvo moraš do stanice, pa ostaješ ' + AT(g.position) + '.'
-				: (a.tier === 4 ? 'Uzimaš romobil. ' : '') + 'Sad si ' + AT(g.position) + '.' + (a.penalty ? ' Stanicu manje zbog pješačenja.' : '');
+				: (a.tier === 4 ? 'Uzimaš BinBin. ' : '') + 'Sad si ' + AT(g.position) + '.' + (a.penalty ? ' Stanicu manje zbog pješačenja.' : '');
 			card = h('div', { class: 'np-verdict np-m' + a.tier }, [
 				h('p', { class: 'np-verdict-kicker' }, [meter(a.tier), h('span', { text: t.name + ', +' + a.steps })]),
 				h('h2', { class: 'np-verdict-title', text: a.name }),
@@ -773,7 +772,7 @@
 				]),
 				h('span', { class: 'np-ride-v' }, [
 					meter(a.name ? a.tier : 0),
-					h('span', { text: a.name ? (a.tier === 4 ? 'romobil +' : '+') + a.steps : 'kontrola' })
+					h('span', { text: a.name ? (a.tier === 4 ? 'BinBin +' : '+') + a.steps : 'kontrola' })
 				])
 			]);
 		}));

@@ -1,7 +1,7 @@
 # Neopravdani: pitanja za dane 2 do 7.
 #
 # Svako pitanje ima četiri liste odgovora, od najčešćeg do najrjeđeg:
-#   cest (1 stanica), manje (2), rijedak (3), jako (4, romobil).
+#   cest (1 stanica), manje (2), rijedak (3), jako (4, BinBin).
 # "Naziv|drugi oblik|treći oblik": prvo je naziv koji se prikazuje, ostalo su
 # drugi prihvaćeni oblici. Oblici bez č/ć/đ/š/ž, mala slova i bez razmaka
 # prave se sami (build.py), pa ih ne treba pisati.

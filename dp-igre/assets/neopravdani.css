@@ -78,36 +78,39 @@
 	vector-effect: non-scaling-stroke;
 }
 
-.np-wall {
-	fill: #f3f2ed;
+.np-wall { fill: #ede7db; }
+.np-ink { fill: var(--dpig-ink); }
+.np-ground { fill: #cfdbea; }
+.np-col { fill: #ede7db; }
+.np-door { fill: #7e93b8; }
+.np-win { fill: #b5c8e4; }
+.np-band { fill: #9a7a93; }
+.np-slab { fill: #ddd5c6; }
+
+.np-frame {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 1.4;
+}
+
+.np-outline {
+	fill: none;
 	stroke: var(--dpig-ink);
 	stroke-width: 1.4;
 }
 
-.np-ink { fill: var(--dpig-ink); }
-.np-under { fill: #4a4f5e; }
-.np-col { fill: #f3f2ed; }
-.np-door { fill: #c9d3f3; }
-
-.np-glass {
-	fill: #c9d3f3;
-}
-
-.np-joint {
+.np-mast,
+.np-trunk {
 	fill: none;
-	stroke: #cfccc1;
-	stroke-width: 1;
-}
-
-.np-fin,
-.np-sill {
-	fill: none;
-	stroke: #8d8d86;
+	stroke: var(--dpig-ink);
 	stroke-width: 1.6;
+	stroke-linecap: round;
 }
+
+.np-tree { fill: #9fbfa6; }
+.np-spruce { fill: #4f7d62; }
 
 .np-lit {
-	fill: #c9d3f3;
 	transition: fill 0.6s;
 }
 
@@ -122,18 +125,6 @@
 
 .np-svg.is-arrived .np-me-g {
 	opacity: 0;
-}
-
-.np-stair {
-	fill: #dfe5f9;
-	stroke: var(--dpig-ink);
-	stroke-width: 1.4;
-}
-
-.np-stair-line {
-	fill: none;
-	stroke: #8794c6;
-	stroke-width: 1.2;
 }
 
 .np-bars {
@@ -189,10 +180,9 @@
 	stroke-width: 6;
 }
 
+/* Kroz školu se ne crta linija: vidi se igrač, pa upaljen prozor. */
 .np-line.np-done.np-inside {
-	stroke: var(--dpig-ink);
-	stroke-width: 3;
-	stroke-dasharray: 0.1 7;
+	stroke: none;
 }
 
 .np-stop {
@@ -922,28 +912,32 @@
 }
 
 .np-rq-list {
-	margin: 0 0 14px;
-	font-size: 15px;
-	line-height: 1.65;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 12px;
 }
 
-.np-ans:not(:last-child)::after {
-	content: ", ";
+.np-ans {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 9px;
+	border: 1px solid var(--np-line);
+	border-radius: 999px;
+	font-size: 14px;
 }
 
 .np-ans.is-mine {
+	border: 2px solid var(--dpig-ink);
 	background: var(--dpig-note);
-	box-shadow: 0 0 0 2px var(--dpig-note);
-	font-weight: 900;
+	font-weight: 800;
 }
 
 .np-ans-n {
-	margin-left: 2px;
 	color: var(--dpig-muted);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 800;
-	vertical-align: super;
-	line-height: 0;
 }
 
 .np-help .np-scale {
