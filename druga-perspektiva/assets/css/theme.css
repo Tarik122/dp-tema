@@ -1475,8 +1475,9 @@ body:has(.dp-igre-hub, .dp-igra-page) {
 		gap: 0.6rem !important;
 	}
 
+	/* Duži nazivi (Neopravdani) dobijaju manje pločice, da stanu u red. */
 	.dp-tiles-title--game .dp-tiles {
-		--dp-tile: 1.9rem;
+		--dp-tile: min(1.9rem, calc((100vw - 7.5rem) / var(--dp-n, 7) * 0.86));
 	}
 
 	.dp-igra-head .dp-stamp {

@@ -1,0 +1,898 @@
+/*
+ * Neopravdani: mapa puta (tramvaj 3, pješke, škola), pitanje sa satom i kraj.
+ * Isti jezik kao ostale igre: crni rub, tvrda sjena, plava i narandžasta.
+ */
+.dpig-np {
+	--np-blue: var(--dpig-hit);
+	--np-blue-tint: #dbe1fc;
+	--np-orange: var(--dpig-near);
+	--np-orange-tint: #fbe2cf;
+	--np-line: #d9d9d6;
+	--np-paper-2: #f4f4f1;
+	--np-serif: var(--wp--preset--font-family--serif, "Source Serif 4", Georgia, serif);
+	max-width: 620px;
+}
+
+.dpig-np .dpig-header {
+	border-bottom: 0;
+}
+
+.np-body {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	margin-top: 10px;
+}
+
+/* ---------- Mapa ---------- */
+
+.np-card {
+	overflow: hidden;
+	border: 2px solid var(--dpig-ink);
+	border-radius: 12px;
+	background: var(--dpig-paper);
+	box-shadow: 5px 5px 0 var(--np-blue);
+}
+
+.np-map {
+	position: relative;
+	height: clamp(150px, 42vw, 230px);
+	background-color: #fff;
+	background-image:
+		linear-gradient(var(--np-paper-2) 1px, transparent 1px),
+		linear-gradient(90deg, var(--np-paper-2) 1px, transparent 1px);
+	background-size: 22px 22px;
+}
+
+.np-svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	font-family: var(--dpig-sans);
+}
+
+.np-line {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.np-line.np-tram {
+	stroke: var(--np-blue-tint);
+	stroke-width: 14;
+}
+
+.np-line.np-walk {
+	stroke: #bdbdb8;
+	stroke-width: 6;
+	stroke-dasharray: 0.1 13;
+}
+
+.np-line.np-inside {
+	stroke: var(--np-orange-tint);
+	stroke-width: 8;
+}
+
+.np-line.np-done.np-tram {
+	stroke: var(--np-blue);
+}
+
+.np-line.np-done.np-walk {
+	stroke: var(--dpig-ink);
+	stroke-dasharray: none;
+	stroke-width: 6;
+	opacity: 0.85;
+}
+
+.np-line.np-done.np-inside {
+	stroke: var(--np-orange);
+}
+
+.np-stop {
+	fill: #fff;
+	stroke: #a9b5f5;
+	stroke-width: 4;
+	transition: stroke 0.25s, fill 0.25s;
+}
+
+.np-stop.is-passed {
+	stroke: var(--dpig-ink);
+}
+
+.np-stop.is-foot {
+	stroke: #bdbdb8;
+}
+
+.np-stop.is-inside {
+	stroke: #f3b98f;
+	stroke-width: 3;
+}
+
+.np-stop.is-foot.is-passed,
+.np-stop.is-inside.is-passed {
+	stroke: var(--dpig-ink);
+}
+
+.np-stop.is-key {
+	stroke-width: 5;
+}
+
+.np-stop.is-bus {
+	fill: var(--np-orange);
+	stroke: var(--dpig-ink);
+	stroke-width: 4;
+}
+
+.np-label {
+	fill: var(--dpig-muted);
+	font-size: calc(var(--np-u, 1) * 12px);
+	font-weight: 700;
+	paint-order: stroke;
+	stroke: #fff;
+	stroke-width: calc(var(--np-u, 1) * 4px);
+	stroke-linejoin: round;
+}
+
+.np-label.is-key {
+	fill: var(--dpig-ink);
+	font-size: calc(var(--np-u, 1) * 13px);
+	font-weight: 900;
+}
+
+.np-svg.is-far .np-label:not(.is-key) {
+	display: none;
+}
+
+.np-label-inside {
+	display: none;
+}
+
+.np-label-school {
+	fill: var(--dpig-ink);
+	font-size: calc(var(--np-u, 1) * 11px);
+	font-weight: 900;
+	letter-spacing: 0.02em;
+}
+
+.np-svg.is-far .np-label-school {
+	font-size: calc(var(--np-u, 1) * 10px);
+}
+
+.np-building {
+	fill: #fff;
+	stroke: var(--dpig-ink);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.np-roof {
+	fill: none;
+	stroke: var(--np-orange);
+	stroke-width: 5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.np-icon {
+	fill: none;
+	stroke: var(--dpig-ink);
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.np-icon .np-fill {
+	fill: var(--dpig-ink);
+	stroke: none;
+}
+
+/* Igrač */
+
+.np-me {
+	fill: var(--np-orange);
+	stroke: var(--dpig-ink);
+	stroke-width: 4;
+}
+
+.np-me-g {
+	filter: drop-shadow(0 3px 0 rgba(20, 20, 20, 0.25));
+}
+
+.np-badge-bg {
+	fill: #fff;
+	stroke: var(--dpig-ink);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.np-me-g[data-kind="scooter"] .np-badge-bg {
+	fill: var(--np-orange);
+}
+
+.np-me-g.is-kicked .np-me {
+	fill: #fff;
+	stroke-dasharray: 5 4;
+}
+
+.np-me-g.is-kicked .np-badge-bg {
+	fill: var(--np-paper-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.np-me-g.is-moving .np-badge {
+		animation: np-bob 0.36s ease-in-out infinite alternate;
+	}
+
+	.np-me-g.is-scooter .np-badge {
+		animation-duration: 0.18s;
+	}
+
+	.np-me-g.is-hop .np-badge {
+		animation: np-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+	}
+}
+
+@keyframes np-bob {
+	from { transform: translateY(0); }
+	to { transform: translateY(-3px); }
+}
+
+@keyframes np-hop {
+	0% { transform: translate(0, 0) rotate(0); }
+	35% { transform: translate(6px, -14px) rotate(8deg); }
+	65% { transform: translate(-4px, 2px) rotate(-6deg); }
+	100% { transform: translate(0, 0) rotate(0); }
+}
+
+/* Linija ispod mape: gdje si i koliko je ostalo */
+
+.np-where {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 14px;
+	border-top: 2px solid var(--dpig-ink);
+	font-size: 15px;
+	line-height: 1.2;
+}
+
+.np-where > span {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.np-where-goal {
+	text-align: right;
+}
+
+.np-where-label {
+	color: var(--dpig-muted);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.np-where strong {
+	overflow: hidden;
+	font-size: 17px;
+	font-weight: 900;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ---------- Dugmad i oznake ---------- */
+
+.dpig .np-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 10px 22px;
+	border: 2px solid var(--dpig-ink);
+	border-radius: 999px;
+	background: var(--dpig-paper);
+	box-shadow: 0 4px 0 var(--dpig-ink);
+	color: var(--dpig-ink);
+	font-size: 17px;
+	font-weight: 900;
+	transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.dpig .np-btn:hover {
+	background: var(--dpig-note);
+}
+
+.dpig .np-btn:active {
+	box-shadow: 0 1px 0 var(--dpig-ink);
+	transform: translateY(3px);
+}
+
+.dpig .np-btn:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.dpig .np-btn.np-btn-go {
+	background: var(--np-blue);
+	color: #fff;
+}
+
+.dpig .np-btn.np-btn-go:hover {
+	background: #2f49cf;
+}
+
+.dpig .np-btn:focus-visible,
+.np-input:focus-visible {
+	outline: 3px solid var(--np-orange);
+	outline-offset: 3px;
+}
+
+.np-chip {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 1.35;
+	white-space: nowrap;
+}
+
+.np-t1 { --np-c: #ececea; --np-t: var(--dpig-ink); }
+.np-t2 { --np-c: var(--np-blue-tint); --np-t: #22359c; }
+.np-t3 { --np-c: var(--np-blue); --np-t: #fff; }
+.np-t4 { --np-c: var(--np-orange); --np-t: var(--dpig-ink); }
+.np-t0 { --np-c: var(--dpig-ink); --np-t: #fff; }
+
+.np-chip[class*="np-t"] {
+	background: var(--np-c);
+	color: var(--np-t);
+}
+
+.np-legend {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.np-legend-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--np-line);
+	font-size: 15px;
+}
+
+.np-legend-row:last-child {
+	border-bottom: 0;
+}
+
+.np-legend-val {
+	color: var(--dpig-muted);
+	font-weight: 700;
+}
+
+.np-fine {
+	margin: 0;
+	color: var(--dpig-muted);
+	font-size: 13px;
+	text-align: center;
+}
+
+/* ---------- Početak ---------- */
+
+.np-intro {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.np-intro .np-btn {
+	align-self: center;
+	min-width: 180px;
+	margin-top: 4px;
+}
+
+.np-intro-title,
+.np-q-text,
+.np-verdict-title,
+.np-end-title {
+	margin: 0;
+	color: var(--dpig-ink);
+	font-family: var(--np-serif);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.np-intro-title {
+	font-size: clamp(26px, 6vw, 34px);
+	line-height: 1.1;
+}
+
+.np-intro-text {
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.5;
+}
+
+/* ---------- Pitanje ---------- */
+
+.np-q {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.np-q-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.np-q-count {
+	color: var(--dpig-muted);
+	font-size: 14px;
+	font-weight: 800;
+}
+
+.np-dots {
+	display: flex;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.np-dot {
+	width: 12px;
+	height: 12px;
+	border: 2px solid var(--dpig-ink);
+	border-radius: 50%;
+	background: #fff;
+}
+
+.np-dot.is-now {
+	background: var(--dpig-note);
+	box-shadow: 0 0 0 3px var(--dpig-note);
+}
+
+.np-dot.is-done {
+	background: var(--np-c);
+}
+
+.np-timer {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.np-timer-track {
+	position: relative;
+	flex: 1;
+	height: 10px;
+	overflow: hidden;
+	border: 2px solid var(--dpig-ink);
+	border-radius: 999px;
+	background: #fff;
+}
+
+.np-timer-fill {
+	position: absolute;
+	inset: 0;
+	background: var(--np-blue);
+	transform-origin: left center;
+}
+
+.np-timer-num {
+	width: 2.2ch;
+	font-size: 18px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 900;
+	text-align: right;
+}
+
+.np-timer.is-low .np-timer-fill {
+	background: var(--np-orange);
+}
+
+.np-timer.is-low .np-timer-num {
+	color: #b34e0f;
+}
+
+.np-q-text {
+	font-size: clamp(24px, 5.6vw, 32px);
+	line-height: 1.15;
+}
+
+.np-q-note {
+	margin: -4px 0 0;
+	color: var(--dpig-muted);
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.np-q-kicked {
+	margin: 0;
+	padding: 8px 12px;
+	border-left: 4px solid var(--dpig-ink);
+	background: var(--np-paper-2);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.np-form {
+	display: flex;
+	gap: 8px;
+}
+
+.np-input {
+	flex: 1;
+	min-width: 0;
+	height: 54px;
+	padding: 0 16px;
+	border: 2px solid var(--dpig-ink);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: inset 0 3px 0 var(--np-paper-2);
+	color: var(--dpig-ink);
+	font-family: var(--dpig-sans);
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.np-input::placeholder {
+	color: #9a9a96;
+	font-weight: 400;
+}
+
+.dpig .np-btn.np-btn-send {
+	min-height: 54px;
+	border-radius: 12px;
+	padding: 0 18px;
+}
+
+.np-msg {
+	min-height: 1.4em;
+	margin: -2px 0 0;
+	font-size: 15px;
+	font-weight: 800;
+	color: #b34e0f;
+}
+
+.np-tries {
+	margin: -8px 0 0;
+	color: var(--dpig-muted);
+	font-size: 13px;
+}
+
+.np-tries:empty {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.np-form.is-shake {
+		animation: np-shake 0.38s;
+	}
+
+	.np-msg.is-on {
+		animation: np-pop 0.25s ease-out;
+	}
+
+	.np-verdict {
+		animation: np-in 0.35s cubic-bezier(0.2, 1.4, 0.5, 1) both;
+	}
+
+	.np-end-title {
+		animation: np-stamp 0.5s cubic-bezier(0.2, 1.6, 0.5, 1) both;
+	}
+}
+
+@keyframes np-shake {
+	20% { transform: translateX(-8px); }
+	40% { transform: translateX(7px); }
+	60% { transform: translateX(-5px); }
+	80% { transform: translateX(3px); }
+}
+
+@keyframes np-pop {
+	from { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes np-in {
+	from { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+@keyframes np-stamp {
+	from { opacity: 0; transform: scale(1.5) rotate(-6deg); }
+	to { transform: rotate(-2deg); }
+}
+
+/* ---------- Poslije odgovora ---------- */
+
+.np-verdict {
+	padding: 18px 18px 20px;
+	border: 2px solid var(--dpig-ink);
+	border-radius: 12px;
+	background: var(--np-c);
+	color: var(--np-t);
+}
+
+.np-verdict-kicker {
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 800;
+	opacity: 0.85;
+}
+
+.np-verdict-title {
+	color: inherit;
+	font-size: clamp(30px, 8vw, 42px);
+	line-height: 1.05;
+}
+
+.np-verdict-text {
+	margin: 8px 0 0;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.np-stage > .np-btn {
+	align-self: center;
+	min-width: 220px;
+}
+
+.np-stage {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* ---------- Kraj ---------- */
+
+.np-end {
+	text-align: center;
+}
+
+.np-end-kicker {
+	margin: 0;
+	color: var(--dpig-muted);
+	font-size: 14px;
+	font-weight: 800;
+}
+
+.np-end-title {
+	display: inline-block;
+	margin: 6px 0 8px;
+	padding: 2px 16px 6px;
+	border: 4px solid currentColor;
+	border-radius: 10px;
+	font-size: clamp(34px, 9vw, 50px);
+	transform: rotate(-2deg);
+}
+
+.np-end-na-casu .np-end-title {
+	color: var(--np-blue);
+}
+
+.np-end-kasnjenje .np-end-title {
+	color: #b34e0f;
+}
+
+.np-end-neopravdani .np-end-title {
+	color: #c0261d;
+}
+
+.np-end-text {
+	margin: 0 0 4px;
+	font-size: 17px;
+	line-height: 1.45;
+}
+
+.np-end-stop {
+	margin: 0;
+	color: var(--dpig-muted);
+	font-size: 15px;
+}
+
+.np-end-stop strong {
+	color: var(--dpig-ink);
+}
+
+.np-ride {
+	margin: 0;
+	padding: 0;
+	border-top: 2px solid var(--dpig-ink);
+	list-style: none;
+}
+
+.np-ride-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 2px;
+	border-bottom: 1px solid var(--np-line);
+}
+
+.np-ride-n {
+	flex: none;
+	width: 24px;
+	color: var(--dpig-muted);
+	font-family: var(--np-serif);
+	font-size: 20px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.np-ride-main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.np-ride-q {
+	overflow: hidden;
+	color: var(--dpig-muted);
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.np-ride-a {
+	font-size: 17px;
+	font-weight: 900;
+}
+
+.np-end-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+}
+
+.np-count {
+	font-variant-numeric: tabular-nums;
+	font-weight: 800;
+}
+
+/* ---------- Prozori ---------- */
+
+.dpig-dialog.np-dialog-wide {
+	max-width: 560px;
+}
+
+.np-review .np-rq {
+	border-bottom: 1px solid var(--np-line);
+}
+
+.np-rq summary {
+	display: flex;
+	gap: 10px;
+	padding: 12px 0;
+	font-weight: 800;
+	cursor: pointer;
+	list-style: none;
+}
+
+.np-rq summary::-webkit-details-marker {
+	display: none;
+}
+
+.np-rq summary::after {
+	content: "+";
+	margin-left: auto;
+	font-size: 20px;
+	line-height: 1;
+}
+
+.np-rq[open] summary::after {
+	content: "−";
+}
+
+.np-rq-n {
+	flex: none;
+	font-family: var(--np-serif);
+	font-size: 18px;
+}
+
+.np-rq-tier {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 6px 0;
+}
+
+.np-rq-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 12px;
+}
+
+.np-ans {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 9px;
+	border: 1px solid var(--np-line);
+	border-radius: 999px;
+	font-size: 14px;
+}
+
+.np-ans.is-mine {
+	border: 2px solid var(--dpig-ink);
+	background: var(--dpig-note);
+	font-weight: 800;
+}
+
+.np-ans-n {
+	color: var(--dpig-muted);
+	font-size: 12px;
+	font-weight: 800;
+}
+
+.np-help .np-legend {
+	margin: 4px 0 12px;
+}
+
+.np-help-list {
+	margin: 0 0 12px;
+	padding-left: 18px;
+}
+
+.np-help-list li {
+	margin-bottom: 4px;
+}
+
+.np-bars {
+	display: grid;
+	gap: 8px;
+}
+
+.np-bar-row {
+	display: grid;
+	grid-template-columns: 96px 1fr 28px;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.np-bar-track {
+	height: 18px;
+	border-radius: 4px;
+	background: var(--np-paper-2);
+}
+
+.np-bar {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+}
+
+.np-bar-na-casu { background: var(--np-blue); }
+.np-bar-kasnjenje { background: var(--np-orange); }
+.np-bar-neopravdani { background: var(--dpig-ink); }
+
+.np-bar-n {
+	text-align: right;
+}
+
+@media (max-width: 420px) {
+	.np-where strong {
+		font-size: 16px;
+	}
+
+	.dpig .np-btn.np-btn-send {
+		padding: 0 14px;
+	}
+}

@@ -1,4 +1,4 @@
-/* Shared pieces for the newer games (Kontekst): requests, windows, messages, sign-in and leaderboards. */
+/* Shared pieces for the newer games (Neopravdani): requests, windows, messages, sign-in and leaderboards. */
 window.DPIG = (function () {
 	'use strict';
 

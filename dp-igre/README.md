@@ -1,6 +1,6 @@
 # Druga Perspektiva – Igre
 
-Daily games for drugaperspektiva.org, packaged as one WordPress plugin: **Riječ dana** (a Bosnian Wordle, `[dp_wordle]`), **Kontekst** (guess the word by meaning, `[dp_kontekst]`) and **Ljestve** (a word ladder, `[dp_ljestve]`). All three share the school Google sign-in, streaks and leaderboards.
+Daily games for drugaperspektiva.org, packaged as one WordPress plugin: **Riječ dana** (a Bosnian Wordle, `[dp_wordle]`) and **Neopravdani** (rare answers get you to school, `[dp_neopravdani]`). Both share the school Google sign-in, streaks and leaderboards. Kontekst and Ljestve were removed in 2.0.0.
 It runs on your existing WordPress hosting, so nothing else needs to be hosted.
 
 ## Features
@@ -24,24 +24,19 @@ It runs on your existing WordPress hosting, so nothing else needs to be hosted.
 - **Look.** The game matches the site's Igre pages: notebook-style letter tiles with a black edge, blue for a right letter in the right spot, orange for a right letter in the wrong spot. On phones the board and keyboard size themselves to fit the screen, and the Google sign-in button moves into the Statistika window.
 - **Sharing.** A share button copies an emoji grid (🟦🟧⬜) that students can paste into chats.
 
-## Kontekst
+## Neopravdani
 
-- **One secret word per day, the same for everyone.** Players type any word, and the game ranks it by meaning: the secret word is #1, the most similar word #2, and so on across about 25,600 words. Blue means hot (up to #300), orange means warm (up to #1500), grey means cold.
-- **Word forms count as the base word**, so "kuće" is the same guess as "kuća".
-- **Pomoć** (a hint) gives a word about twice as close as the best guess so far. **Odustajem** (give up) shows the word, but it breaks the streak. After the game, **Najbliže riječi** lists the 100 closest words.
-- **Hints cost more each time:** the first costs 2 guesses, the second 4, the third 8, and so on. The score is typed guesses plus hint costs.
-- **Leaderboard:** best score today, the longest streak, and most days solved this month.
-- **The words:** the similarity comes from fastText word vectors (Common Crawl Croatian, CC-BY-SA 3.0). Word forms are grouped with the LibreOffice bs/hr/sr spelling dictionaries, and slurs and swearing are left out. `tools/kontekst/README.md` explains how the data in `data/kontekst/` was built. There are 384 daily words (about a year), after which they repeat.
-- **Speed:** the day's ranking is worked out once (about a quarter of a second), stored in the options table, and scheduled just after midnight.
+- **Five questions a day, 25 seconds each, the same for everyone.** Each question has a closed list of correct answers, split into four rarity tiers. A rarer answer moves you further along the morning ride to school: common 1 stop, less common 2, rare 3, very rare 4 (on a scooter).
+- **The ride:** tram 3 from Ilidža to Marijin Dvor (15 real stops), on foot to the Sutjeska bus stop in front of the school, then the gate, entrance, hallway, stairs and classroom: 20 steps in all. Five rare answers reach Sutjeska (15), five very rare answers reach the classroom (20).
+- **Endings:** 20 is **Na času**, 15–19 is **Kašnjenje** (late), under 15 is **Neopravdani**.
+- **No answer in time:** the ticket inspector throws you off the tram, and your next answer is worth one stop less, because you first walk to the next stop.
+- **Typing:** case, punctuation, spaces and č/ć/š/ž/đ do not matter (cevapi = ćevapi). An answer that is one letter off (two in long words) gets "Provjeri pravopis" and is not accepted, so typing random names does not work. Some wrong answers have their own explanation ("Durmitor je u Crnoj Gori.").
+- **Fair play:** the answers never reach the browser before the game is over, and the server keeps the time (with 4 seconds of grace for slow phones). Guests keep their game in a signed token; signed-in players get one ride a day.
+- **Results:** where you stopped, your five answers, a share text, and every accepted answer for each question with how many players gave it today.
+- **Leaderboards:** today (furthest, then fastest), streak (days in a row reaching Sutjeska or further), this month.
+- **Questions:** `data/neopravdani/pitanja.json`, built by `tools/neopravdani/build.py` from `tools/neopravdani/` (day 1 from `dan_1_izvor.json`, days 2–7 from `dani_2_7.py`). The build checks word rules (letters, vowels, anagrams) and answers that would collide after normalizing. Day 1 is the day the plugin was updated; the admin page warns when fewer than 7 days of questions are left.
 
-## Ljestve
-
-- **One ladder per day, the same for everyone.** Get from the start word to the target word (both 4 letters) by changing one letter at a time. Every step must be a real word. LJ, NJ and DŽ count as one letter.
-- **Playing:** tap a letter in the empty row (or use the arrow keys), type the new letter, press Enter. **Vrati korak** undoes the last step.
-- **Any real word counts as a step** (about 4,500 words checked against the bs/hr/sr spelling dictionaries), but the day's shortest ladder and the hints only use about 1,100 common words, so the puzzle is always solvable with everyday words.
-- **Pomoć** fills in the next word of a shortest ladder from where you are. Hints cost 2, 4, 8… steps, as in Kontekst. The score is typed steps plus hint costs; lower is better. **Odustajem** shows a shortest ladder, but it breaks the streak.
-- **Puzzles:** 730 (about two years), with shortest ladders of 4 to 6 steps. `tools/ljestve/generate.py` builds `data/ljestve/`.
- (WP admin → "Riječ dana")
+## Admin panel (WP admin → "Riječ dana")
 
 - **Raspored riječi.** Pick a date and set a special word for it, with an optional message shown after the game ("Sretan Dan škole!"). The table shows past and upcoming days and how many played and solved each day.
   - Words for normal days are picked at random from the word list on the day itself, without repeats.
@@ -54,7 +49,7 @@ It runs on your existing WordPress hosting, so nothing else needs to be hosted.
 
 1. Download `dp-igre.zip` from this repository.
 2. WordPress admin → **Plugins → Add New → Upload Plugin**, choose the zip, then **Activate**.
-3. Create a page for each game (for example "Riječ", "Kontekst" and "Ljestve" under "Igre") and put its shortcode in it: `[dp_wordle]`, `[dp_kontekst]` or `[dp_ljestve]`.
+3. Create a page for each game (for example "Riječ dana" and "Neopravdani" under "Igre") and put its shortcode in it: `[dp_wordle]` or `[dp_neopravdani]`. If you had Kontekst or Ljestve pages, move them to the trash.
 4. **Settings → General → Timezone:** choose **Sarajevo**.
 5. Set up Google sign-in. Until you do, the game works but anonymous play only.
    1. Go to <https://console.cloud.google.com/apis/credentials>. It's best to use a school Google account.

@@ -96,29 +96,19 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 - stavi oznaku **Novo** prvih 30 dana,
 - ispod svake igre prikaže **Više igara**.
 
-**Kontekst (nova igra u dodatku DP igre)**
+**Neopravdani (verzija 2.0.0 dodatka DP igre): Kontekst i Ljestve su izbačeni**
 
-Prvo ažurirajte dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**. Dodatak je sada oko 4 MB (u njemu je rječnik za Kontekst). Ako WordPress kaže da je fajl prevelik, pitajte hosting da povećaju "upload_max_filesize" (dovoljno je 16 MB).
-
-Zatim napravite stranicu kao u koracima 1 do 5 iznad:
-
-| Naslov | Kratki kod | Izvod (za karticu) |
-|---|---|---|
-| Kontekst | `[dp_kontekst]` | Pogodi tajnu riječ po značenju. |
-
-Roditeljska stranica je **Igre**, a šablon **Igre: jedna igra**. Igra radi sama: nova riječ stiže svaki dan u ponoć (riječi ima za oko godinu dana, a onda kreću ispočetka). Brojanje (#1, #2…) počinje od dana kad ste ažurirali dodatak. Pomoć košta sve više: prva 2 pokušaja, druga 4, treća 8.
-
-**Ljestve (nova igra, verzija 1.4.0)**
-
-Ažurirajte dodatak isto kao za Kontekst (`dp-igre.zip` → **Zamijeni postojeći**), pa napravite još jednu stranicu:
+1. Ažurirajte dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**. Dodatak je sada mnogo manji (oko 0,5 MB), jer više nema rječnika za Kontekst.
+2. Stranice **Kontekst** i **Ljestve** (pod **Igre**) premjestite u **Smeće**. Kratki kodovi `[dp_kontekst]` i `[dp_ljestve]` više ne rade, pa bi te stranice bile prazne.
+3. Napravite novu stranicu kao u koracima 1 do 5 iznad:
 
 | Naslov | Kratki kod | Izvod (za karticu) |
 |---|---|---|
-| Ljestve | `[dp_ljestve]` | Od riječi do riječi, slovo po slovo. |
+| Neopravdani | `[dp_neopravdani]` | Pet pitanja, 25 sekundi. Što rjeđi odgovor, to dalje stigneš na putu do škole. |
 
-Roditeljska stranica je **Igre**, šablon **Igre: jedna igra**. Svaki dan su nove ljestve (ima ih za oko dvije godine). Brojanje počinje od dana kad ste ažurirali dodatak.
+Roditeljska stranica je **Igre**, šablon **Igre: jedna igra**. Igra #1 je dan kad ste ažurirali dodatak. Pitanja ima za 7 dana; kad ih ostane manje od sedam, na stranici **Riječ dana** u administraciji se pojavi upozorenje. Nova pitanja stižu kao nova verzija dodatka (`data/neopravdani/pitanja.json`, pravi ih `tools/neopravdani/build.py`). Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi.
 
-Ako ste napravili stranicu **Tramvaj**, obrišite je: ta igra je izbačena. Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi, bez dodatnog podešavanja.
+Ažurirajte i temu (`druga-perspektiva.zip`, verzija 3.5.3): naslov od pločica sada stane i kad je naziv igre dug kao „Neopravdani“.
 
 **Redoslijed i boje:** igre idu redom kojim su objavljene, pa nova igra ide na kraj. Kartice su redom plava, narandžasta, zelena i crna. Za drugi redoslijed koristite polje **Redoslijed** (Order) u postavkama stranice: manji broj ide prvi.
 

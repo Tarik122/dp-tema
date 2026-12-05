@@ -49,6 +49,10 @@ function dpig_admin_page() {
 	if ( ! get_option( 'dpig_client_id' ) ) {
 		echo '<div class="notice notice-warning"><p>Google prijava nije podešena. Otvori <a href="' . esc_url( dpig_admin_url( 'settings' ) ) . '">Postavke</a>. Do tada se može igrati samo anonimno.</p></div>';
 	}
+	$np_left = dpig_np_days_left();
+	if ( $np_left < 7 ) {
+		echo '<div class="notice notice-warning"><p><strong>Neopravdani:</strong> ' . ( $np_left ? 'pitanja ima još za ' . (int) $np_left . ' ' . ( 1 === $np_left ? 'dan' : 'dana' ) : 'pitanja su potrošena, igra danas pokazuje poruku „Danas nema vožnje“' ) . '. Nova pitanja dolaze s novom verzijom dodatka (datoteka <code>data/neopravdani/pitanja.json</code>).</p></div>';
+	}
 	if ( ! empty( $_GET['dpig_msg'] ) ) {
 		echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( wp_unslash( $_GET['dpig_msg'] ) ) . '</p></div>';
 	}
@@ -309,7 +313,7 @@ function dpig_admin_tab_settings() {
 		<?php submit_button(); ?>
 	</form>
 	<h2>Kako dodati igru na stranicu</h2>
-	<p>Napravi novu stranicu (npr. „Igre”) i u nju ubaci kratki kod <code>[dp_wordle]</code>. Vrijeme promjene riječi se ravna po vremenskoj zoni iz <a href="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>">Postavke → Općenito</a> (trenutno: <?php echo esc_html( wp_timezone_string() ); ?>).</p>
+	<p>Napravi novu stranicu (npr. „Riječ dana” ili „Neopravdani” kao podstranicu stranice „Igre”) i u nju ubaci kratki kod <code>[dp_wordle]</code> ili <code>[dp_neopravdani]</code>. Neopravdani: danas je igra #<?php echo (int) dpig_np_number( dpig_today() ); ?>, a pitanja ima još za <?php echo (int) dpig_np_days_left(); ?> dana. Vrijeme promjene riječi se ravna po vremenskoj zoni iz <a href="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>">Postavke → Općenito</a> (trenutno: <?php echo esc_html( wp_timezone_string() ); ?>).</p>
 	<?php
 }
 

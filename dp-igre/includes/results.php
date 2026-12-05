@@ -1,6 +1,6 @@
 <?php
 /**
- * Results, statistics, streaks and leaderboards for the newer games (Kontekst, Ljestve).
+ * Results and leaderboards for the newer games (Neopravdani).
  *
  * Riječ dana keeps its own table (dpig_games). The newer games share
  * dpig_results: one row per player, game and day.
@@ -15,7 +15,7 @@ function dpig_day_number( $option, $date ) {
 	$first = get_option( $option );
 	if ( ! $first ) {
 		// Missing when the plugin was updated without re-activating. Count from the first day anyone played.
-		$games = array( 'dpig_kx_start' => 'kontekst', 'dpig_lj_start' => 'ljestve' );
+		$games = array( 'dpig_np_start' => 'neopravdani' );
 		$first = isset( $games[ $option ] ) ? dpig_first_played( $games[ $option ] ) : '';
 		$first = $first ? $first : wp_date( 'Y-m-d' );
 		update_option( $option, $first );
@@ -88,45 +88,11 @@ function dpig_result_save( $player_id, $game, $date, array $data, $status = 'pla
 	}
 }
 
-/** How a score is written on the leaderboard. */
-function dpig_result_format( $game, $score ) {
-	return (string) (int) round( (float) $score );
-}
-
-function dpig_result_stats( $player_id, $game ) {
-	global $wpdb;
-	$rows = $wpdb->get_results(
-		$wpdb->prepare(
-			'SELECT puzzle_date, status, score FROM ' . dpig_table( 'results' ) . " WHERE player_id = %d AND game = %s AND status <> 'playing' ORDER BY puzzle_date",
-			$player_id,
-			$game
-		),
-		ARRAY_A
-	);
-	$won    = array();
-	$lost   = array();
-	$scores = array();
-	foreach ( $rows as $r ) {
-		if ( 'won' === $r['status'] ) {
-			$won[]    = $r['puzzle_date'];
-			$scores[] = (int) $r['score'];
-		} else {
-			$lost[] = $r['puzzle_date'];
-		}
-	}
-	$streaks = dpig_streaks( $won, $lost, dpig_today() );
-	return array(
-		'played'        => count( $rows ),
-		'won'           => count( $won ),
-		'currentStreak' => $streaks['current'],
-		'maxStreak'     => $streaks['best'],
-		'best'          => $scores ? min( $scores ) : null,
-		'average'       => $scores ? (int) round( array_sum( $scores ) / count( $scores ) ) : null,
-	);
-}
-
 /**
- * @param string $game kontekst | ljestve
+ * Neopravdani leaderboards. score = stanica * 1000 + (999 - sekunde), so a
+ * higher score is further along, and faster among equals.
+ *
+ * @param string $game neopravdani
  * @param string $type today | streak | month
  */
 function dpig_result_leaderboard( $game, $type ) {
@@ -140,37 +106,29 @@ function dpig_result_leaderboard( $game, $type ) {
 
 	$players = dpig_table( 'players' );
 	$results = dpig_table( 'results' );
+	$stops   = dpig_np_stops();
 	$rows    = array();
 
 	if ( 'today' === $type ) {
 		$found = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT p.id, p.name, p.anonymous, r.score, r.data
+				"SELECT p.id, p.name, p.anonymous, r.score
 				FROM $results r JOIN $players p ON p.id = r.player_id
-				WHERE r.game = %s AND r.puzzle_date = %s AND r.status = 'won' AND p.hidden = 0
-				ORDER BY r.score ASC, r.finished_at ASC LIMIT 100",
+				WHERE r.game = %s AND r.puzzle_date = %s AND r.status <> 'playing' AND p.hidden = 0
+				ORDER BY r.score DESC, r.finished_at ASC LIMIT 100",
 				$game,
 				$today
 			),
 			ARRAY_A
 		);
 		foreach ( $found as $r ) {
-			$row = array(
+			$pos    = intdiv( (int) $r['score'], 1000 );
+			$rows[] = array(
 				'id'    => (int) $r['id'],
 				'name'  => dpig_display_name( $r ),
-				'value' => dpig_result_format( $game, $r['score'] ),
+				'value' => $pos . '/' . DPIG_NP_GOAL,
+				'extra' => $stops[ $pos ] ?? '',
 			);
-			$data  = json_decode( (string) $r['data'], true );
-			$hints = 0;
-			if ( 'kontekst' === $game && function_exists( 'dpig_kx_hint_count' ) ) {
-				$hints = dpig_kx_hint_count( $data['g'] ?? array() );
-			} elseif ( 'ljestve' === $game ) {
-				$hints = (int) ( $data['k'] ?? 0 );
-			}
-			if ( $hints ) {
-				$row['extra'] = $hints . ' ' . ( 1 === $hints ? 'pomoć' : 'pomoći' );
-			}
-			$rows[] = $row;
 		}
 	} elseif ( 'streak' === $type ) {
 		$found     = $wpdb->get_results(
@@ -212,25 +170,26 @@ function dpig_result_leaderboard( $game, $type ) {
 		}
 		unset( $row );
 	} else {
-		// This month: most days solved, then the better average.
+		// This month: most days at school on time (Sutjeska or further), then the better average.
 		$found = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT p.id, p.name, p.anonymous, COUNT(*) AS wins, AVG(r.score) AS average
+				"SELECT p.id, p.name, p.anonymous, SUM(r.status = 'won') AS wins, AVG(FLOOR(r.score / 1000)) AS average
 				FROM $results r JOIN $players p ON p.id = r.player_id
-				WHERE r.game = %s AND r.puzzle_date >= %s AND r.status = 'won' AND p.hidden = 0
+				WHERE r.game = %s AND r.puzzle_date >= %s AND r.status <> 'playing' AND p.hidden = 0
 				GROUP BY p.id, p.name, p.anonymous
-				ORDER BY wins DESC, average ASC LIMIT 100",
+				ORDER BY wins DESC, average DESC LIMIT 100",
 				$game,
 				wp_date( 'Y-m-01' )
 			),
 			ARRAY_A
 		);
 		foreach ( $found as $r ) {
+			$wins   = (int) $r['wins'];
 			$rows[] = array(
 				'id'    => (int) $r['id'],
 				'name'  => dpig_display_name( $r ),
-				'value' => (int) $r['wins'] . ' ' . ( 1 === (int) $r['wins'] % 10 && 11 !== (int) $r['wins'] % 100 ? 'dan' : 'dana' ),
-				'extra' => 'prosjek ' . dpig_result_format( $game, $r['average'] ),
+				'value' => $wins . ' ' . ( 1 === $wins % 10 && 11 !== $wins % 100 ? 'dan' : 'dana' ),
+				'extra' => 'prosjek ' . number_format( (float) $r['average'], 1, ',', '' ) . '/' . DPIG_NP_GOAL,
 			);
 		}
 	}
@@ -239,10 +198,10 @@ function dpig_result_leaderboard( $game, $type ) {
 	return $rows;
 }
 
-/** GET /board?game=kontekst&type=today */
+/** GET /board?game=neopravdani&type=today */
 function dpig_rest_board( WP_REST_Request $request ) {
 	$game = $request->get_param( 'game' );
-	if ( ! in_array( $game, array( 'kontekst', 'ljestve' ), true ) ) {
+	if ( ! in_array( $game, array( 'neopravdani' ), true ) ) {
 		return dpig_error_response( new WP_Error( 'dpig_game', 'Nepoznata igra.' ) );
 	}
 	$type = $request->get_param( 'type' );
@@ -258,19 +217,6 @@ function dpig_rest_board( WP_REST_Request $request ) {
 		$rows[] = $row;
 	}
 	return dpig_response( array( 'type' => $type, 'rows' => $rows ) );
-}
-
-/** The player part of a state response for Kontekst or Ljestve. */
-function dpig_result_player_payload( $player, $game ) {
-	if ( ! $player ) {
-		return null;
-	}
-	return array(
-		'name'      => $player['name'],
-		'email'     => $player['email'],
-		'anonymous' => (bool) $player['anonymous'],
-		'stats'     => dpig_result_stats( $player['id'], $game ),
-	);
 }
 
 /** Register a route with the same rules as the Riječ dana routes. */

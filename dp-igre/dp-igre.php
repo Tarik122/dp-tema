@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Druga Perspektiva – Igre
- * Description:       Dnevne igre Druge perspektive s Google prijavom za školske e-mailove, ljestvicama i nizovima: Riječ dana [dp_wordle], Kontekst [dp_kontekst] i Ljestve [dp_ljestve]. Svaku igru ubacite na stranicu njenim kratkim kodom.
- * Version:           1.4.1
+ * Description:       Dnevne igre Druge perspektive s Google prijavom za školske e-mailove, ljestvicama i nizovima: Riječ dana [dp_wordle] i Neopravdani [dp_neopravdani]. Svaku igru ubacite na stranicu njenim kratkim kodom.
+ * Version:           2.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Druga Perspektiva
@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DPIG_VERSION', '1.4.1' );
-define( 'DPIG_DB_VERSION', '3' );
+define( 'DPIG_VERSION', '2.0.0' );
+define( 'DPIG_DB_VERSION', '4' );
 define( 'DPIG_FILE', __FILE__ );
 define( 'DPIG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DPIG_URL', plugin_dir_url( __FILE__ ) );
@@ -29,8 +29,7 @@ require_once DPIG_DIR . 'includes/game.php';
 require_once DPIG_DIR . 'includes/rest.php';
 require_once DPIG_DIR . 'includes/shortcode.php';
 require_once DPIG_DIR . 'includes/results.php';
-require_once DPIG_DIR . 'includes/kontekst.php';
-require_once DPIG_DIR . 'includes/ljestve.php';
+require_once DPIG_DIR . 'includes/neopravdani.php';
 require_once DPIG_DIR . 'includes/admin.php';
 
 register_activation_hook( __FILE__, 'dpig_activate' );

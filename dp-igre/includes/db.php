@@ -24,12 +24,12 @@ function dpig_activate() {
 	add_option( 'dpig_domain', '2gimnazija.edu.ba' );
 	add_option( 'dpig_client_id', '' );
 	add_option( 'dpig_title', 'Riječ dana' );
-	// Kontekst and Ljestve number their days from the first day anyone played (or from today).
-	dpig_day_number( 'dpig_kx_start', wp_date( 'Y-m-d' ) );
-	dpig_day_number( 'dpig_lj_start', wp_date( 'Y-m-d' ) );
-	// Work out Kontekst's ranking just after midnight, so the first player of the day does not wait.
-	if ( ! wp_next_scheduled( 'dpig_kx_warm' ) ) {
-		wp_schedule_event( ( new DateTimeImmutable( 'tomorrow', wp_timezone() ) )->getTimestamp() + 60, 'daily', 'dpig_kx_warm' );
+	// Neopravdani numbers its days from the day it was set up: day 1 uses the first questions.
+	dpig_day_number( 'dpig_np_start', wp_date( 'Y-m-d' ) );
+	// Kontekst and Ljestve were removed in 2.0: clean up what they left behind.
+	wp_clear_scheduled_hook( 'dpig_kx_warm' );
+	foreach ( array( 'dpig_kx_start', 'dpig_lj_start', 'dpig_kx_day' ) as $old ) {
+		delete_option( $old );
 	}
 }
 
@@ -96,9 +96,8 @@ function dpig_install_tables() {
 		) $charset;"
 	);
 
-	// Results of the newer games (Kontekst): one row per player, game and day.
-	// data holds the game's own details as JSON; score is what the leaderboard sorts by
-	// (for Kontekst: guesses plus the cost of hints).
+	// Results of the newer games (Neopravdani): one row per player, game and day.
+	// data holds the game's own details as JSON; score is what the leaderboard sorts by.
 	$results = dpig_table( 'results' );
 	dbDelta(
 		"CREATE TABLE $results (

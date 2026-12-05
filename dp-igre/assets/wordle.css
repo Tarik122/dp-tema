@@ -652,11 +652,10 @@
 	}
 }
 
-/* ---------- Zajedničko za novije igre (Kontekst) ---------- */
+/* ---------- Zajedničko za novije igre (Neopravdani) ---------- */
 
 /* Poruke na vrhu ekrana, da ne pokrivaju igru. */
-.dpig-kx .dpig-toasts,
-.dpig-lj .dpig-toasts {
+.dpig-np .dpig-toasts {
 	position: fixed;
 	top: 14px;
 	z-index: 99999;
