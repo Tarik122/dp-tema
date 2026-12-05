@@ -34,6 +34,15 @@ function dpig_np_stops() {
 	);
 }
 
+/** Gdje si: isti redoslijed kao dpig_np_stops(), s prijedlogom („na Otoci“). */
+function dpig_np_stops_at() {
+	return array(
+		'na Ilidži', 'kod Energoinvesta', 'na Stupu', 'kod Avaza', 'na Nedžarićima', 'na Alipašinom polju', 'na Alipašinom mostu',
+		'na Otoci', 'na Čengić Vili', 'na Dolac Malti', 'na Socijalnom', 'na Pofalićima', 'kod Univerziteta', 'kod Tehničke škole',
+		'na Marijin Dvoru', 'na Sutjesci', 'na kapiji', 'na ulazu', 'u hodniku', 'na stepenicama', 'u učionici',
+	);
+}
+
 /* ---------- Pitanja ---------- */
 
 function dpig_np_data() {
@@ -456,6 +465,7 @@ add_shortcode(
 				'title'    => 'Neopravdani',
 				'seconds'  => DPIG_NP_SECONDS,
 				'stops'    => dpig_np_stops(),
+				'stopsAt'  => dpig_np_stops_at(),
 				'goal'     => DPIG_NP_GOAL,
 				'late'     => DPIG_NP_LATE,
 				'question' => DPIG_NP_QUESTIONS,

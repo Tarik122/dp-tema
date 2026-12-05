@@ -96,7 +96,7 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 - stavi oznaku **Novo** prvih 30 dana,
 - ispod svake igre prikaže **Više igara**.
 
-**Neopravdani (verzija 2.0.0 dodatka DP igre): Kontekst i Ljestve su izbačeni**
+**Neopravdani (verzija 2.1.0 dodatka DP igre): Kontekst i Ljestve su izbačeni**
 
 1. Ažurirajte dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**. Dodatak je sada mnogo manji (oko 0,5 MB), jer više nema rječnika za Kontekst.
 2. Stranice **Kontekst** i **Ljestve** (pod **Igre**) premjestite u **Smeće**. Kratki kodovi `[dp_kontekst]` i `[dp_ljestve]` više ne rade, pa bi te stranice bile prazne.
@@ -104,7 +104,7 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 
 | Naslov | Kratki kod | Izvod (za karticu) |
 |---|---|---|
-| Neopravdani | `[dp_neopravdani]` | Pet pitanja, 25 sekundi. Što rjeđi odgovor, to dalje stigneš na putu do škole. |
+| Neopravdani | `[dp_neopravdani]` | Tramvajem 3 od Ilidže do Druge gimnazije, prije zvona u 8:00. |
 
 Roditeljska stranica je **Igre**, šablon **Igre: jedna igra**. Igra #1 je dan kad ste ažurirali dodatak. Pitanja ima za 7 dana; kad ih ostane manje od sedam, na stranici **Riječ dana** u administraciji se pojavi upozorenje. Nova pitanja stižu kao nova verzija dodatka (`data/neopravdani/pitanja.json`, pravi ih `tools/neopravdani/build.py`). Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi.
 

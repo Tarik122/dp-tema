@@ -1,14 +1,17 @@
 /*
- * Neopravdani: mapa puta (tramvaj 3, pješke, škola), pitanje sa satom i kraj.
- * Isti jezik kao ostale igre: crni rub, tvrda sjena, plava i narandžasta.
+ * Neopravdani: tramvaj 3 od Ilidže, pješke do Sutjeske, pa kroz Drugu gimnaziju.
+ * Mapa je crtež linije (brda, Miljacka, škola), traka ispod nje je ekran iz
+ * tramvaja. Rijetkost se svuda prikazuje istim mjeračem od četiri crtice.
  */
 .dpig-np {
 	--np-blue: var(--dpig-hit);
-	--np-blue-tint: #dbe1fc;
+	--np-blue-2: var(--wp--preset--color--plava, #5271fe);
 	--np-orange: var(--dpig-near);
-	--np-orange-tint: #fbe2cf;
+	--np-orange-ink: var(--wp--preset--color--narandza-chip, #b34e0f);
+	--np-red: #c0261d;
 	--np-line: #d9d9d6;
 	--np-paper-2: #f4f4f1;
+	--np-off: #dcdcd7;
 	--np-serif: var(--wp--preset--font-family--serif, "Source Serif 4", Georgia, serif);
 	max-width: 620px;
 }
@@ -20,7 +23,7 @@
 .np-body {
 	display: flex;
 	flex-direction: column;
-	gap: 18px;
+	gap: 22px;
 	margin-top: 10px;
 }
 
@@ -29,19 +32,14 @@
 .np-card {
 	overflow: hidden;
 	border: 2px solid var(--dpig-ink);
-	border-radius: 12px;
-	background: var(--dpig-paper);
-	box-shadow: 5px 5px 0 var(--np-blue);
+	border-radius: 10px;
+	background: #fff;
 }
 
 .np-map {
 	position: relative;
-	height: clamp(150px, 42vw, 230px);
-	background-color: #fff;
-	background-image:
-		linear-gradient(var(--np-paper-2) 1px, transparent 1px),
-		linear-gradient(90deg, var(--np-paper-2) 1px, transparent 1px);
-	background-size: 22px 22px;
+	height: clamp(170px, 46vw, 220px);
+	background: #fff;
 }
 
 .np-svg {
@@ -52,6 +50,114 @@
 	font-family: var(--dpig-sans);
 }
 
+.np-hill-far { fill: #f1f3fb; }
+.np-hill { fill: #e8ecf9; }
+
+.np-river {
+	fill: none;
+	stroke: #b8c5f5;
+	stroke-width: 5;
+	stroke-linecap: round;
+}
+
+.np-river-name {
+	fill: #7d8fd6;
+	font-family: var(--np-serif);
+	font-size: calc(var(--np-u, 1) * 12px);
+	font-style: italic;
+}
+
+.np-svg.is-far .np-river-name {
+	display: none;
+}
+
+/* Škola */
+
+.np-school rect,
+.np-school path {
+	vector-effect: non-scaling-stroke;
+}
+
+.np-wall {
+	fill: #f3f2ed;
+	stroke: var(--dpig-ink);
+	stroke-width: 1.4;
+}
+
+.np-ink { fill: var(--dpig-ink); }
+.np-under { fill: #4a4f5e; }
+.np-col { fill: #f3f2ed; }
+.np-door { fill: #c9d3f3; }
+
+.np-glass {
+	fill: #c9d3f3;
+}
+
+.np-joint {
+	fill: none;
+	stroke: #cfccc1;
+	stroke-width: 1;
+}
+
+.np-fin,
+.np-sill {
+	fill: none;
+	stroke: #8d8d86;
+	stroke-width: 1.6;
+}
+
+.np-lit {
+	fill: #c9d3f3;
+	transition: fill 0.6s;
+}
+
+.np-svg.is-arrived .np-lit {
+	fill: var(--np-orange);
+}
+
+/* U učionici: igrač je unutra, vidi se samo upaljen prozor. */
+.np-me-g {
+	transition: opacity 0.4s 0.2s;
+}
+
+.np-svg.is-arrived .np-me-g {
+	opacity: 0;
+}
+
+.np-stair {
+	fill: #dfe5f9;
+	stroke: var(--dpig-ink);
+	stroke-width: 1.4;
+}
+
+.np-stair-line {
+	fill: none;
+	stroke: #8794c6;
+	stroke-width: 1.2;
+}
+
+.np-bars {
+	fill: none;
+	stroke: var(--dpig-ink);
+	stroke-width: 1;
+}
+
+.np-stone {
+	fill: #dbd7cb;
+	stroke: #a6a297;
+	stroke-width: 1;
+}
+
+.np-post,
+.np-pole {
+	fill: none;
+	stroke: var(--dpig-ink);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+}
+
+/* Linija */
+
 .np-line {
 	fill: none;
 	stroke-linecap: round;
@@ -59,19 +165,18 @@
 }
 
 .np-line.np-tram {
-	stroke: var(--np-blue-tint);
-	stroke-width: 14;
+	stroke: #cdd5fb;
+	stroke-width: 10;
 }
 
 .np-line.np-walk {
-	stroke: #bdbdb8;
-	stroke-width: 6;
-	stroke-dasharray: 0.1 13;
+	stroke: #a9a9a3;
+	stroke-width: 5;
+	stroke-dasharray: 0.1 11;
 }
 
 .np-line.np-inside {
-	stroke: var(--np-orange-tint);
-	stroke-width: 8;
+	stroke: none;
 }
 
 .np-line.np-done.np-tram {
@@ -80,52 +185,44 @@
 
 .np-line.np-done.np-walk {
 	stroke: var(--dpig-ink);
-	stroke-dasharray: none;
+	stroke-dasharray: 0.1 11;
 	stroke-width: 6;
-	opacity: 0.85;
 }
 
 .np-line.np-done.np-inside {
-	stroke: var(--np-orange);
+	stroke: var(--dpig-ink);
+	stroke-width: 3;
+	stroke-dasharray: 0.1 7;
 }
 
 .np-stop {
 	fill: #fff;
-	stroke: #a9b5f5;
-	stroke-width: 4;
-	transition: stroke 0.25s, fill 0.25s;
+	stroke: #9fadf3;
+	stroke-width: 3;
+	transition: stroke 0.25s;
 }
 
-.np-stop.is-passed {
+.np-stop.is-passed,
+.np-stop.is-foot.is-passed {
 	stroke: var(--dpig-ink);
 }
 
 .np-stop.is-foot {
-	stroke: #bdbdb8;
-}
-
-.np-stop.is-inside {
-	stroke: #f3b98f;
-	stroke-width: 3;
-}
-
-.np-stop.is-foot.is-passed,
-.np-stop.is-inside.is-passed {
-	stroke: var(--dpig-ink);
+	stroke: #a9a9a3;
 }
 
 .np-stop.is-key {
-	stroke-width: 5;
+	stroke-width: 4;
 }
 
 .np-stop.is-bus {
 	fill: var(--np-orange);
 	stroke: var(--dpig-ink);
-	stroke-width: 4;
+	stroke-width: 2;
 }
 
 .np-label {
-	fill: var(--dpig-muted);
+	fill: #55554f;
 	font-size: calc(var(--np-u, 1) * 12px);
 	font-weight: 700;
 	paint-order: stroke;
@@ -144,34 +241,12 @@
 	display: none;
 }
 
-.np-label-inside {
-	display: none;
-}
-
 .np-label-school {
 	fill: var(--dpig-ink);
-	font-size: calc(var(--np-u, 1) * 11px);
-	font-weight: 900;
-	letter-spacing: 0.02em;
-}
-
-.np-svg.is-far .np-label-school {
-	font-size: calc(var(--np-u, 1) * 10px);
-}
-
-.np-building {
-	fill: #fff;
-	stroke: var(--dpig-ink);
-	stroke-width: 3;
-	stroke-linejoin: round;
-}
-
-.np-roof {
-	fill: none;
-	stroke: var(--np-orange);
-	stroke-width: 5;
-	stroke-linecap: round;
-	stroke-linejoin: round;
+	font-family: var(--np-serif);
+	font-size: calc(var(--np-u, 1) * 13px);
+	font-style: italic;
+	font-weight: 700;
 }
 
 .np-icon {
@@ -187,22 +262,23 @@
 	stroke: none;
 }
 
+.np-bell {
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+}
+
 /* Igrač */
 
 .np-me {
 	fill: var(--np-orange);
 	stroke: var(--dpig-ink);
-	stroke-width: 4;
-}
-
-.np-me-g {
-	filter: drop-shadow(0 3px 0 rgba(20, 20, 20, 0.25));
+	stroke-width: 3.5;
 }
 
 .np-badge-bg {
 	fill: #fff;
 	stroke: var(--dpig-ink);
-	stroke-width: 3;
+	stroke-width: 2.5;
 	stroke-linejoin: round;
 }
 
@@ -231,6 +307,10 @@
 	.np-me-g.is-hop .np-badge {
 		animation: np-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 	}
+
+	.np-svg.is-arrived .np-bell {
+		animation: np-ring 0.9s ease-in-out 0.3s 2;
+	}
 }
 
 @keyframes np-bob {
@@ -245,33 +325,49 @@
 	100% { transform: translate(0, 0) rotate(0); }
 }
 
-/* Linija ispod mape: gdje si i koliko je ostalo */
+@keyframes np-ring {
+	20% { transform: rotate(18deg); }
+	45% { transform: rotate(-14deg); }
+	70% { transform: rotate(8deg); }
+}
+
+/* Ekran iz tramvaja ispod mape */
 
 .np-where {
 	display: flex;
+	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
 	padding: 10px 14px;
-	border-top: 2px solid var(--dpig-ink);
-	font-size: 15px;
+	background: var(--dpig-ink);
+	color: #fff;
 	line-height: 1.2;
 }
 
-.np-where > span {
+.np-where-now {
 	display: flex;
-	flex-direction: column;
-	gap: 2px;
+	align-items: center;
+	gap: 10px;
 	min-width: 0;
 }
 
-.np-where-goal {
-	text-align: right;
+.np-where-line {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 28px;
+	padding: 0 5px;
+	border-radius: 4px;
+	background: var(--np-orange);
+	color: var(--dpig-ink);
+	font-size: 15px;
+	font-weight: 900;
 }
 
-.np-where-label {
-	color: var(--dpig-muted);
-	font-size: 12px;
-	font-weight: 700;
+.np-where-line.is-foot {
+	background: #fff;
 }
 
 .np-where strong {
@@ -282,32 +378,33 @@
 	white-space: nowrap;
 }
 
-/* ---------- Dugmad i oznake ---------- */
+.np-where-goal {
+	flex: none;
+	color: #bdbdb8;
+	font-size: 14px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Dugmad, mjerač ---------- */
 
 .dpig .np-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
 	min-height: 48px;
-	padding: 10px 22px;
+	padding: 0 22px;
 	border: 2px solid var(--dpig-ink);
-	border-radius: 999px;
-	background: var(--dpig-paper);
-	box-shadow: 0 4px 0 var(--dpig-ink);
+	border-radius: 8px;
+	background: #fff;
 	color: var(--dpig-ink);
 	font-size: 17px;
 	font-weight: 900;
-	transition: transform 0.08s, box-shadow 0.08s;
+	transition: background-color 0.12s;
 }
 
 .dpig .np-btn:hover {
-	background: var(--dpig-note);
-}
-
-.dpig .np-btn:active {
-	box-shadow: 0 1px 0 var(--dpig-ink);
-	transform: translateY(3px);
+	background: var(--np-paper-2);
 }
 
 .dpig .np-btn:disabled {
@@ -316,12 +413,12 @@
 }
 
 .dpig .np-btn.np-btn-go {
-	background: var(--np-blue);
+	background: var(--dpig-ink);
 	color: #fff;
 }
 
 .dpig .np-btn.np-btn-go:hover {
-	background: #2f49cf;
+	background: #343434;
 }
 
 .dpig .np-btn:focus-visible,
@@ -330,59 +427,39 @@
 	outline-offset: 3px;
 }
 
-.np-chip {
-	display: inline-block;
-	padding: 3px 10px;
-	border-radius: 999px;
-	font-size: 13px;
-	font-weight: 800;
-	line-height: 1.35;
-	white-space: nowrap;
+.np-meter {
+	display: inline-flex;
+	flex: none;
+	gap: 2px;
 }
 
-.np-t1 { --np-c: #ececea; --np-t: var(--dpig-ink); }
-.np-t2 { --np-c: var(--np-blue-tint); --np-t: #22359c; }
-.np-t3 { --np-c: var(--np-blue); --np-t: #fff; }
-.np-t4 { --np-c: var(--np-orange); --np-t: var(--dpig-ink); }
-.np-t0 { --np-c: var(--dpig-ink); --np-t: #fff; }
-
-.np-chip[class*="np-t"] {
-	background: var(--np-c);
-	color: var(--np-t);
+.np-meter i {
+	width: 9px;
+	height: 6px;
+	border-radius: 1px;
+	background: var(--np-off);
 }
 
-.np-legend {
-	display: grid;
-	gap: 6px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
+.np-meter i.is-on {
+	background: var(--np-blue);
 }
 
-.np-legend-row {
+.np-m4 .np-meter i.is-on,
+.np-meter.np-m4 i.is-on {
+	background: var(--np-orange);
+}
+
+.np-actions {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 10px;
-	padding-bottom: 6px;
-	border-bottom: 1px solid var(--np-line);
-	font-size: 15px;
-}
-
-.np-legend-row:last-child {
-	border-bottom: 0;
-}
-
-.np-legend-val {
-	color: var(--dpig-muted);
-	font-weight: 700;
+	gap: 10px 16px;
 }
 
 .np-fine {
 	margin: 0;
 	color: var(--dpig-muted);
-	font-size: 13px;
-	text-align: center;
+	font-size: 14px;
 }
 
 /* ---------- Početak ---------- */
@@ -393,16 +470,10 @@
 	gap: 14px;
 }
 
-.np-intro .np-btn {
-	align-self: center;
-	min-width: 180px;
-	margin-top: 4px;
-}
-
-.np-intro-title,
-.np-q-text,
-.np-verdict-title,
-.np-end-title {
+.dpig .np-intro-title,
+.dpig .np-q-text,
+.dpig .np-verdict-title,
+.dpig .np-end-title {
 	margin: 0;
 	color: var(--dpig-ink);
 	font-family: var(--np-serif);
@@ -412,14 +483,61 @@
 }
 
 .np-intro-title {
-	font-size: clamp(26px, 6vw, 34px);
-	line-height: 1.1;
+	max-width: 17em;
+	font-size: clamp(27px, 6.4vw, 36px);
+	line-height: 1.08;
 }
 
 .np-intro-text {
 	margin: 0;
 	font-size: 17px;
 	line-height: 1.5;
+}
+
+.np-intro-text.np-small {
+	color: var(--dpig-muted);
+	font-size: 15px;
+}
+
+.np-scale {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px 16px;
+	margin: 2px 0;
+	padding: 12px 0;
+	border-top: 1px solid var(--np-line);
+	border-bottom: 1px solid var(--np-line);
+	list-style: none;
+}
+
+.np-scale li {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	line-height: 1.25;
+}
+
+.np-scale .np-meter {
+	margin-bottom: 3px;
+}
+
+.np-scale li:last-child .np-meter i.is-on {
+	background: var(--np-orange);
+}
+
+.np-scale strong {
+	font-size: 15px;
+}
+
+.np-scale span:not(.np-meter) {
+	color: var(--dpig-muted);
+	font-size: 14px;
+}
+
+@media (min-width: 540px) {
+	.np-scale {
+		grid-template-columns: repeat(4, 1fr);
+	}
 }
 
 /* ---------- Pitanje ---------- */
@@ -445,28 +563,25 @@
 
 .np-dots {
 	display: flex;
-	gap: 6px;
+	gap: 4px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .np-dot {
-	width: 12px;
-	height: 12px;
-	border: 2px solid var(--dpig-ink);
-	border-radius: 50%;
-	background: #fff;
+	width: 20px;
+	height: 5px;
+	border-radius: 1px;
+	background: var(--np-off);
 }
 
-.np-dot.is-now {
-	background: var(--dpig-note);
-	box-shadow: 0 0 0 3px var(--dpig-note);
-}
-
-.np-dot.is-done {
-	background: var(--np-c);
-}
+.np-dot.is-now { background: var(--dpig-ink); }
+.np-dot.np-m0 { background: #8d8d86; }
+.np-dot.np-m1 { background: #b4c0fb; }
+.np-dot.np-m2 { background: #7e93fb; }
+.np-dot.np-m3 { background: var(--np-blue); }
+.np-dot.np-m4 { background: var(--np-orange); }
 
 .np-timer {
 	display: flex;
@@ -477,23 +592,21 @@
 .np-timer-track {
 	position: relative;
 	flex: 1;
-	height: 10px;
+	height: 4px;
 	overflow: hidden;
-	border: 2px solid var(--dpig-ink);
-	border-radius: 999px;
-	background: #fff;
+	background: var(--np-off);
 }
 
 .np-timer-fill {
 	position: absolute;
 	inset: 0;
-	background: var(--np-blue);
+	background: var(--dpig-ink);
 	transform-origin: left center;
 }
 
 .np-timer-num {
 	width: 2.2ch;
-	font-size: 18px;
+	font-size: 17px;
 	font-variant-numeric: tabular-nums;
 	font-weight: 900;
 	text-align: right;
@@ -504,7 +617,7 @@
 }
 
 .np-timer.is-low .np-timer-num {
-	color: #b34e0f;
+	color: var(--np-orange-ink);
 }
 
 .np-q-text {
@@ -521,11 +634,9 @@
 
 .np-q-kicked {
 	margin: 0;
-	padding: 8px 12px;
-	border-left: 4px solid var(--dpig-ink);
-	background: var(--np-paper-2);
-	font-size: 14px;
-	font-weight: 700;
+	padding-left: 10px;
+	border-left: 3px solid var(--np-orange);
+	font-size: 15px;
 }
 
 .np-form {
@@ -536,12 +647,11 @@
 .np-input {
 	flex: 1;
 	min-width: 0;
-	height: 54px;
-	padding: 0 16px;
+	height: 52px;
+	padding: 0 14px;
 	border: 2px solid var(--dpig-ink);
-	border-radius: 12px;
+	border-radius: 8px;
 	background: #fff;
-	box-shadow: inset 0 3px 0 var(--np-paper-2);
 	color: var(--dpig-ink);
 	font-family: var(--dpig-sans);
 	font-size: 19px;
@@ -554,23 +664,22 @@
 }
 
 .dpig .np-btn.np-btn-send {
-	min-height: 54px;
-	border-radius: 12px;
+	min-height: 52px;
 	padding: 0 18px;
 }
 
 .np-msg {
 	min-height: 1.4em;
 	margin: -2px 0 0;
+	color: var(--np-orange-ink);
 	font-size: 15px;
 	font-weight: 800;
-	color: #b34e0f;
 }
 
 .np-tries {
 	margin: -8px 0 0;
 	color: var(--dpig-muted);
-	font-size: 13px;
+	font-size: 14px;
 }
 
 .np-tries:empty {
@@ -586,12 +695,9 @@
 		animation: np-pop 0.25s ease-out;
 	}
 
-	.np-verdict {
-		animation: np-in 0.35s cubic-bezier(0.2, 1.4, 0.5, 1) both;
-	}
-
-	.np-end-title {
-		animation: np-stamp 0.5s cubic-bezier(0.2, 1.6, 0.5, 1) both;
+	.np-verdict,
+	.np-end {
+		animation: np-in 0.3s ease-out both;
 	}
 }
 
@@ -607,104 +713,94 @@
 }
 
 @keyframes np-in {
-	from { opacity: 0; transform: translateY(8px) scale(0.97); }
-}
-
-@keyframes np-stamp {
-	from { opacity: 0; transform: scale(1.5) rotate(-6deg); }
-	to { transform: rotate(-2deg); }
+	from { opacity: 0; transform: translateY(6px); }
 }
 
 /* ---------- Poslije odgovora ---------- */
 
-.np-verdict {
-	padding: 18px 18px 20px;
-	border: 2px solid var(--dpig-ink);
-	border-radius: 12px;
-	background: var(--np-c);
-	color: var(--np-t);
-}
-
-.np-verdict-kicker {
-	margin: 0 0 4px;
-	font-size: 15px;
-	font-weight: 800;
-	opacity: 0.85;
-}
-
-.np-verdict-title {
-	color: inherit;
-	font-size: clamp(30px, 8vw, 42px);
-	line-height: 1.05;
-}
-
-.np-verdict-text {
-	margin: 8px 0 0;
-	font-size: 16px;
-	font-weight: 700;
-	line-height: 1.4;
-}
-
-.np-stage > .np-btn {
-	align-self: center;
-	min-width: 220px;
-}
-
 .np-stage {
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	gap: 18px;
 }
 
-/* ---------- Kraj ---------- */
-
-.np-end {
-	text-align: center;
+.np-stage > .np-btn {
+	align-self: flex-start;
+	min-width: 200px;
 }
 
-.np-end-kicker {
-	margin: 0;
+.np-verdict-kicker {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 6px;
 	color: var(--dpig-muted);
-	font-size: 14px;
+	font-size: 15px;
 	font-weight: 800;
 }
 
-.np-end-title {
-	display: inline-block;
-	margin: 6px 0 8px;
-	padding: 2px 16px 6px;
-	border: 4px solid currentColor;
-	border-radius: 10px;
-	font-size: clamp(34px, 9vw, 50px);
-	transform: rotate(-2deg);
+.np-verdict.np-m4 .np-verdict-kicker {
+	color: var(--np-orange-ink);
 }
 
-.np-end-na-casu .np-end-title {
+.np-verdict.np-m3 .np-verdict-kicker {
 	color: var(--np-blue);
 }
 
-.np-end-kasnjenje .np-end-title {
-	color: #b34e0f;
+.np-verdict-title {
+	font-size: clamp(34px, 9vw, 46px);
+	line-height: 1.02;
+	overflow-wrap: anywhere;
 }
 
-.np-end-neopravdani .np-end-title {
-	color: #c0261d;
+.np-verdict.is-miss .np-verdict-title {
+	color: var(--np-orange-ink);
 }
 
-.np-end-text {
-	margin: 0 0 4px;
+.np-verdict-text {
+	margin: 10px 0 0;
 	font-size: 17px;
 	line-height: 1.45;
 }
 
-.np-end-stop {
+/* ---------- Kraj ---------- */
+
+.np-end-kicker {
 	margin: 0;
 	color: var(--dpig-muted);
-	font-size: 15px;
+	font-size: 16px;
+	font-weight: 700;
 }
 
-.np-end-stop strong {
-	color: var(--dpig-ink);
+.np-end-title {
+	margin: 2px 0 10px;
+	font-size: clamp(44px, 12vw, 64px);
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+}
+
+.np-end-status {
+	margin: 0;
+	font-size: 17px;
+}
+
+.np-end-status strong {
+	font-weight: 900;
+}
+
+.np-end-status span {
+	color: var(--dpig-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.np-end-na-casu .np-end-status strong { color: var(--np-blue); }
+.np-end-kasnjenje .np-end-status strong { color: var(--np-orange-ink); }
+.np-end-neopravdani .np-end-status strong { color: var(--np-red); }
+
+.np-end-text {
+	margin: 4px 0 0;
+	font-size: 17px;
+	line-height: 1.45;
 }
 
 .np-ride {
@@ -718,18 +814,17 @@
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 10px 2px;
+	padding: 11px 0;
 	border-bottom: 1px solid var(--np-line);
 }
 
 .np-ride-n {
 	flex: none;
-	width: 24px;
+	width: 18px;
 	color: var(--dpig-muted);
 	font-family: var(--np-serif);
-	font-size: 20px;
+	font-size: 18px;
 	font-weight: 700;
-	text-align: center;
 }
 
 .np-ride-main {
@@ -748,15 +843,30 @@
 }
 
 .np-ride-a {
-	font-size: 17px;
-	font-weight: 900;
+	font-family: var(--np-serif);
+	font-size: 19px;
+	font-weight: 700;
 }
 
-.np-end-buttons {
+.np-ride-a.is-miss {
+	color: var(--dpig-muted);
+	font-style: italic;
+	font-weight: 400;
+}
+
+.np-ride-v {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 12px;
+	flex: none;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+	color: var(--dpig-muted);
+	font-size: 13px;
+	font-weight: 800;
+}
+
+.np-ride-v .np-m4 + span {
+	color: var(--np-orange-ink);
 }
 
 .np-count {
@@ -812,35 +922,31 @@
 }
 
 .np-rq-list {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-	margin: 0 0 12px;
+	margin: 0 0 14px;
+	font-size: 15px;
+	line-height: 1.65;
 }
 
-.np-ans {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 2px 9px;
-	border: 1px solid var(--np-line);
-	border-radius: 999px;
-	font-size: 14px;
+.np-ans:not(:last-child)::after {
+	content: ", ";
 }
 
 .np-ans.is-mine {
-	border: 2px solid var(--dpig-ink);
 	background: var(--dpig-note);
-	font-weight: 800;
+	box-shadow: 0 0 0 2px var(--dpig-note);
+	font-weight: 900;
 }
 
 .np-ans-n {
+	margin-left: 2px;
 	color: var(--dpig-muted);
-	font-size: 12px;
+	font-size: 11px;
 	font-weight: 800;
+	vertical-align: super;
+	line-height: 0;
 }
 
-.np-help .np-legend {
+.np-help .np-scale {
 	margin: 4px 0 12px;
 }
 

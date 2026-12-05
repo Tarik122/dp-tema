@@ -9,6 +9,8 @@
 	var CFG = D.CFG;
 
 	var STOPS = CFG.stops || [];
+	var STOPS_AT = CFG.stopsAt || [];
+	function AT(i) { return STOPS_AT[i] || STOPS[i] || ''; }
 	var GOAL = parseInt(CFG.goal, 10) || 20;
 	var LATE = parseInt(CFG.late, 10) || 15;
 	var SECONDS = parseInt(CFG.seconds, 10) || 25;
@@ -18,17 +20,12 @@
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	var TIERS = {
-		1: { name: 'Čest odgovor', short: 'čest', cls: 't1' },
-		2: { name: 'Manje čest', short: 'manje čest', cls: 't2' },
-		3: { name: 'Rijedak!', short: 'rijedak', cls: 't3' },
-		4: { name: 'Jako rijedak!', short: 'jako rijedak', cls: 't4' }
+		1: { name: 'Čest odgovor' },
+		2: { name: 'Manje čest' },
+		3: { name: 'Rijedak' },
+		4: { name: 'Jako rijedak' }
 	};
 	// Sve rečenice su bez roda, iste za svakoga.
-	var ENDINGS = {
-		'na-casu': { title: 'Na času!', text: 'U učionici prije zvona. Danas bez izostanka.', share: 'Na času' },
-		'kasnjenje': { title: 'Kašnjenje', text: 'Do škole jesi, ali poslije zvona.', share: 'Kašnjenje' },
-		'neopravdani': { title: 'Neopravdani', text: 'Škola je danas ostala daleko. Upisan je neopravdani.', share: 'Neopravdani' }
-	};
 
 	var S = {
 		date: null, number: 0, nextIn: 0, player: null, game: null,
@@ -108,19 +105,17 @@
 	/* ---------- mapa ---------- */
 
 	var SVGNS = 'http://www.w3.org/2000/svg';
-	var VB_W = 1110, VB_H = 330;
-	// Tačke stanica (viewBox 1110 × 330): niži dio linije, dijagonala, viši dio, pješke, škola.
-	var P = [
-		[40, 236], [100, 236], [160, 236], [220, 236], [280, 236], [340, 236],
-		[400, 176], [460, 126], [520, 126], [580, 126], [640, 126], [700, 126], [760, 126], [820, 126],
-		[870, 126], // 14 Marijin Dvor
-		[920, 76],  // 15 Sutjeska
-		[968, 76],  // 16 kapija
-		[1004, 76], // 17 ulaz
-		[1040, 76], // 18 hodnik
-		[1040, 40], // 19 stepenice
-		[1076, 40]  // 20 učionica
-	];
+	var VB_W = 1200, VB_H = 356;
+	var LINE_Y = 312;
+	// Tačke (viewBox 1200 × 356): tramvaj 3 ravno uz Miljacku, pješke do Sutjeske, pa kroz školu.
+	var P = [];
+	for (var s0 = 0; s0 <= TRAM_END; s0++) P.push([40 + s0 * 58, LINE_Y]);
+	P.push([905, LINE_Y]);  // 15 Sutjeska
+	P.push([958, 300]);     // 16 kapija
+	P.push([1041, 286]);    // 17 ulaz
+	P.push([1166, 286]);    // 18 hodnik (dno stepeništa)
+	P.push([1166, 118]);    // 19 stepenice (vrh)
+	P.push([1107, 124]);    // 20 učionica
 	// Dužina puta do svake stanice.
 	var LEN = [0];
 	for (var i = 1; i < P.length; i++) LEN[i] = LEN[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
@@ -138,7 +133,7 @@
 		return d;
 	}
 
-	/* Točka na putu na udaljenosti len. */
+	/* Tačka na putu na udaljenosti len. */
 	function pointAt(len) {
 		len = Math.max(0, Math.min(LEN[LEN.length - 1], len));
 		for (var i = 1; i < P.length; i++) {
@@ -163,18 +158,79 @@
 		return g;
 	}
 
-	function buildMap() {
-		var map = svg('svg', { viewBox: '0 0 ' + VB_W + ' ' + VB_H, class: 'np-svg', role: 'img', 'aria-label': 'Mapa puta od Ilidže do Druge gimnazije' });
+	/* Brda oko Sarajeva i Miljacka: pozadina, bez detalja. */
+	function landscape() {
+		var g = svg('g', { class: 'np-land', 'aria-hidden': 'true' });
+		g.innerHTML =
+			'<path class="np-hill-far" d="M-40 214C40 190 90 160 170 168S300 128 380 140 520 96 600 112 760 86 860 104 1000 70 1080 86 1180 74 1240 80V356H-40Z"/>' +
+			'<path class="np-hill" d="M-40 250C60 236 120 214 210 222S360 196 450 206 600 180 690 196 840 172 930 190 1100 168 1240 176V356H-40Z"/>' +
+			'<path class="np-river" d="M-40 344C60 338 140 349 240 343S440 337 540 344 740 350 840 342 1040 337 1240 343"/>' +
+			'<text class="np-river-name" x="300" y="336">Miljacka</text>';
+		return g;
+	}
 
-		// Škola: zgrada s krovom.
-		var school = svg('g', { class: 'np-school' }, [
-			svg('path', { d: 'M950 108V22l63-16 63 16v86z', class: 'np-building' }),
-			svg('path', { d: 'M950 22l63-16 63 16', class: 'np-roof' })
-		]);
-		var schoolLabel = svg('text', { x: 1013, y: 100, class: 'np-label np-label-school', 'text-anchor': 'middle' });
-		schoolLabel.textContent = 'Druga gimnazija';
-		school.appendChild(schoolLabel);
-		map.appendChild(school);
+	/* Druga gimnazija, Sutjeska 1: zgrada iz 1959. na stubovima, sa
+	   lamelama na fasadi, staklenim stepeništem i nižim krilom. */
+	function school() {
+		var g = svg('g', { class: 'np-school' });
+		var d = '';
+		// Niže krilo s prozorima jedan iznad drugog.
+		d += '<rect class="np-wall" x="966" y="150" width="42" height="142"/>';
+		for (var w = 0; w < 5; w++) d += '<rect class="np-glass" x="979" y="' + (160 + w * 25) + '" width="16" height="11"/>';
+		d += '<rect class="np-ink" x="963" y="146" width="48" height="4"/>';
+		// Glavni blok: tri sprata iznad prizemlja na stubovima.
+		d += '<rect class="np-under" x="1008" y="252" width="176" height="40"/>';
+		for (var c = 0; c < 8; c++) d += '<rect class="np-col" x="' + (1012 + c * 19) + '" y="252" width="4" height="40"/>';
+		d += '<rect class="np-door" x="1032" y="264" width="18" height="28"/>';
+		d += '<rect class="np-wall" x="1008" y="96" width="176" height="156"/>';
+		// Puni zid od kvadratnih ploča.
+		var joints = 'M1065 96V252';
+		for (var jx = 1; jx < 3; jx++) joints += 'M' + (1008 + jx * 19) + ' 96V252';
+		for (var jy = 1; jy < 8; jy++) joints += 'M1008 ' + (96 + jy * 19.5) + 'H1065';
+		d += '<path class="np-joint" d="' + joints + '"/>';
+		// Fasada s lamelama, tri sprata.
+		for (var f = 0; f < 3; f++) {
+			var y0 = 104 + f * 52;
+			d += '<rect class="np-glass" x="1065" y="' + (y0 + 6) + '" width="85" height="28"/>';
+			var fins = '';
+			for (var k = 0; k <= 8; k++) fins += 'M' + (1065 + k * 10.625).toFixed(2) + ' ' + y0 + 'v40';
+			d += '<path class="np-fin" d="' + fins + '"/>';
+			d += '<path class="np-sill" d="M1063 ' + (y0 + 41) + 'h89"/>';
+		}
+		d += '<rect class="np-lit" x="1097" y="110" width="21" height="28"/>';
+		// Stakleno stepenište na sva četiri nivoa.
+		d += '<rect class="np-stair" x="1152" y="96" width="30" height="196"/>';
+		var stair = '';
+		for (var st = 0; st < 4; st++) {
+			var sy = 292 - st * 49;
+			stair += 'M1155 ' + sy + 'L1179 ' + (sy - 24) + 'M1179 ' + (sy - 24) + 'L1155 ' + (sy - 49);
+			stair += 'M1152 ' + (sy - 49) + 'h30';
+		}
+		d += '<path class="np-stair-line" d="' + stair + '"/>';
+		d += '<rect class="np-ink" x="1005" y="91" width="182" height="5"/>';
+		// Kameni zid i ograda prema ulici, s kapijom.
+		var bars = '';
+		for (var bx = 930; bx <= 1190; bx += 5) if (bx < 947 || bx > 969) bars += 'M' + bx + ' 280V293';
+		d += '<path class="np-bars" d="' + bars + 'M928 281H947M969 281H1192"/>';
+		d += '<path class="np-stone" d="M926 293h21v10h-21zM969 293h223v10H969z"/>';
+		d += '<path class="np-post" d="M947 276v28M969 276v28"/>';
+		g.innerHTML = d;
+		return g;
+	}
+
+	function buildMap() {
+		var map = svg('svg', { viewBox: '0 0 ' + VB_W + ' ' + VB_H, class: 'np-svg', role: 'img', 'aria-label': 'Mapa: tramvaj 3 od Ilidže do Marijin Dvora, pješke do Sutjeske i u Drugu gimnaziju' });
+		map.appendChild(landscape());
+		map.appendChild(school());
+		var name = svg('text', { x: 1008, y: 82, class: 'np-label np-label-school', 'text-anchor': 'end' });
+		name.textContent = 'Druga gimnazija';
+		map.appendChild(name);
+		var bell = icon('bell', 1107, 70, 0.8);
+		bell.classList.add('np-bell');
+		map.appendChild(bell);
+
+		// Znak autobuske stanice Sutjeska.
+		map.appendChild(svg('path', { d: 'M905 ' + LINE_Y + 'V276', class: 'np-pole' }));
 
 		var segs = [[0, TRAM_END, 'tram'], [TRAM_END, LATE, 'walk'], [LATE, GOAL, 'inside']];
 		el.progress = [];
@@ -188,36 +244,37 @@
 			map.appendChild(p);
 		});
 
-		// Stanice i nazivi.
+		// Stanice i nazivi (u školi nema tačaka: put se vidi kroz zgradu).
 		el.stops = [];
 		el.labels = [];
 		P.forEach(function (pt, i) {
-			var key = i === 0 || i === TRAM_END || i === LATE || i === GOAL;
-			var cls = 'np-stop' + (i > TRAM_END ? ' is-foot' : '') + (i > LATE ? ' is-inside' : '') + (key ? ' is-key' : '');
-			var dot = i === LATE
-				? svg('rect', { x: pt[0] - 10, y: pt[1] - 10, width: 20, height: 20, rx: 4, class: cls + ' is-bus' })
-				: svg('circle', { cx: pt[0], cy: pt[1], r: key ? 9 : (i > LATE ? 5 : 7), class: cls });
+			var key = i === 0 || i === TRAM_END || i === LATE;
+			var dot;
+			if (i === LATE) {
+				dot = svg('rect', { x: pt[0] - 9, y: 266, width: 18, height: 14, rx: 2, class: 'np-stop is-bus is-key' });
+			} else if (i > LATE) {
+				dot = svg('circle', { cx: pt[0], cy: pt[1], r: 0, class: 'np-stop is-inside' });
+			} else {
+				dot = svg('circle', { cx: pt[0], cy: pt[1], r: key ? 8 : 6, class: 'np-stop' + (i > TRAM_END ? ' is-foot' : '') + (key ? ' is-key' : '') });
+			}
 			el.stops.push(dot);
 			map.appendChild(dot);
+			if (i > LATE) { el.labels.push(null); return; }
 			var label = svg('text', { class: 'np-label' + (key ? ' is-key' : '') });
 			label.textContent = STOPS[i] || '';
-			var below = i <= 6 || i === TRAM_END;
-			if (i > LATE) {
-				label.setAttribute('class', 'np-label np-label-inside');
-			} else if (i === LATE) {
-				label.setAttribute('x', pt[0] - 4);
-				label.setAttribute('y', pt[1] - 20);
-				label.setAttribute('text-anchor', 'end');
+			if (i === LATE) {
+				label.setAttribute('x', pt[0]);
+				label.setAttribute('y', pt[1] + 26);
+				label.setAttribute('text-anchor', 'middle');
 			} else {
-				var dx = 6, dy = below ? 22 : -20;
-				label.setAttribute('x', pt[0] + dx);
-				label.setAttribute('y', pt[1] + dy);
-				label.setAttribute('transform', 'rotate(' + (below ? 38 : -38) + ' ' + (pt[0] + dx) + ' ' + (pt[1] + dy) + ')');
+				var x = pt[0] + 4, y = pt[1] - 16;
+				label.setAttribute('x', x);
+				label.setAttribute('y', y);
+				label.setAttribute('transform', 'rotate(-40 ' + x + ' ' + y + ')');
 			}
 			el.labels.push(label);
 			map.appendChild(label);
 		});
-		map.appendChild(icon('bell', P[GOAL][0], P[GOAL][1] - 20, 0.9));
 
 		// Igrač: krug i značka s prijevozom.
 		el.badgeIcon = svg('g', { class: 'np-badge-icon' });
@@ -225,7 +282,7 @@
 			svg('path', { d: 'M-17 -50h34a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H6l-6 7-6-7h-11a6 6 0 0 1-6-6v-22a6 6 0 0 1 6-6z', class: 'np-badge-bg' }),
 			el.badgeIcon
 		]);
-		el.dot = svg('circle', { r: 11, class: 'np-me' });
+		el.dot = svg('circle', { r: 10, class: 'np-me' });
 		el.me = svg('g', { class: 'np-me-g' }, [el.dot, el.badge]);
 		map.appendChild(el.me);
 		el.svg = map;
@@ -283,6 +340,7 @@
 
 	/* Pomjeri igrača s jedne udaljenosti na drugu (i kameru za njim). */
 	var anim = null;
+	var shownAt = -1;
 	var curLen = 0;
 	var overview = true;
 
@@ -294,6 +352,7 @@
 			var done = Math.max(0, Math.min(p.len, len - p.from));
 			p.path.style.strokeDasharray = done.toFixed(1) + ' 99999';
 		});
+		el.svg.classList.toggle('is-arrived', len >= LEN[GOAL] - 0.5);
 		for (var i = 0; i < el.stops.length; i++) {
 			el.stops[i].classList.toggle('is-passed', LEN[i] <= len + 0.5);
 		}
@@ -339,13 +398,36 @@
 			};
 			applyCam();
 			var at = 0;
-			while (at < GOAL && LEN[at + 1] <= len) at++;
+			while (at < GOAL && LEN[at + 1] <= len + 0.5) at++;
 			updateBadge(at, opts.kind);
+			if (at !== shownAt && !opts.overview) { shownAt = at; whereLine(at); }
 			if (t < 1) { anim.id = requestAnimationFrame(frame); return; }
 			anim = null;
 			el.me.classList.remove('is-moving', 'is-scooter');
 			updateBadge(position);
 			if (opts.done) opts.done();
+		}
+		anim.id = requestAnimationFrame(frame);
+	}
+
+	/* Samo kamera klizi (igrač stoji): na početku od škole do Ilidže. */
+	function panCam(fromLen, toLen, dur) {
+		if (anim) cancelAnimationFrame(anim.id);
+		overview = false;
+		var a = camFor(fromLen), b = camFor(toLen);
+		if (reduceMotion || !dur) { cam = b; applyCam(); anim = null; return; }
+		cam = a;
+		applyCam();
+		var t0 = performance.now() + 500;
+		anim = { id: 0 };
+		function frame(now) {
+			var t = Math.max(0, Math.min(1, (now - t0) / dur));
+			var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+			b = camFor(toLen);
+			cam = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w: b.w, h: b.h };
+			applyCam();
+			if (t < 1) { anim.id = requestAnimationFrame(frame); return; }
+			anim = null;
 		}
 		anim.id = requestAnimationFrame(frame);
 	}
@@ -399,46 +481,51 @@
 		children.forEach(function (c) { if (c) el.stage.appendChild(c); });
 	}
 
+	/* Ekran u tramvaju: linija, gdje si i koliko je ostalo do klupe. */
 	function whereLine(position) {
 		el.where.innerHTML = '';
-		var name = STOPS[position] || '';
-		var mode = position >= GOAL ? 'U učionici' : position > LATE ? 'U školi' : position >= TRAM_END ? 'Pješke' : 'Tramvaj 3';
-		if (S.game && S.game.kicked && position < TRAM_END) mode = 'Pješke do sljedeće stanice';
-		el.where.appendChild(h('span', { class: 'np-where-now' }, [h('span', { class: 'np-where-label', text: mode }), h('strong', { text: name })]));
-		el.where.appendChild(h('span', { class: 'np-where-goal' }, [
-			h('span', { class: 'np-where-label', text: 'Do učionice' }),
-			h('strong', { text: Math.max(0, GOAL - position) + ' ' + stationWord(Math.max(0, GOAL - position)) })
+		var g = S.game;
+		var onFoot = position >= TRAM_END || (g && g.kicked && position < TRAM_END && !g.finished);
+		var line = onFoot ? null : '3';
+		var mark = h('span', { class: 'np-where-line' + (line ? '' : ' is-foot'), 'aria-hidden': 'true' });
+		if (line) mark.textContent = line;
+		else mark.innerHTML = '<svg viewBox="-12 -14 24 28" width="14" height="18"><g class="np-icon">' + ICON.walk + '</g></svg>';
+		var left = Math.max(0, GOAL - position);
+		el.where.appendChild(h('span', { class: 'np-where-now' }, [
+			mark,
+			h('strong', { text: STOPS[position] || '' })
 		]));
+		el.where.appendChild(h('span', { class: 'np-where-goal', text: left ? 'do klupe još ' + left : 'u klupi' }));
 	}
 
-	function legend() {
-		var rows = [
-			['t1', 'Čest odgovor', '1 stanica'],
-			['t2', 'Manje čest', '2 stanice'],
-			['t3', 'Rijedak', '3 stanice'],
-			['t4', 'Jako rijedak', 'romobil, 4 stanice'],
-			['t0', 'Bez odgovora', 'kontrola te izbaci']
-		];
-		return h('ul', { class: 'np-legend' }, rows.map(function (r) {
-			return h('li', { class: 'np-legend-row' }, [
-				h('span', { class: 'np-chip np-' + r[0], text: r[1] }),
-				h('span', { class: 'np-legend-val', text: r[2] })
-			]);
+	/* Rijetkost kao četiri crtice: koliko je stanica odgovor vrijedio. */
+	function meter(tier) {
+		var m = h('span', { class: 'np-meter np-m' + tier, 'aria-hidden': 'true' });
+		for (var i = 1; i <= 4; i++) m.appendChild(h('i', { class: i <= tier ? 'is-on' : '' }));
+		return m;
+	}
+
+	function scale() {
+		var rows = [[1, 'Čest', '1 stanica'], [2, 'Manje čest', '2 stanice'], [3, 'Rijedak', '3 stanice'], [4, 'Jako rijedak', '4 stanice, romobilom']];
+		return h('ul', { class: 'np-scale' }, rows.map(function (r) {
+			return h('li', {}, [meter(r[0]), h('strong', { text: r[1] }), h('span', { text: r[2] })]);
 		}));
 	}
 
 	function showIntro() {
 		S.phase = 'intro';
 		whereLine(0);
-		moveTo(0, { overview: true, instant: true });
-		var btn = h('button', { class: 'np-btn np-btn-go', type: 'button', onclick: openQuestion }, [h('span', { text: 'Kreni' })]);
+		drawAt(0);
+		updateBadge(0);
+		panCam(LEN[GOAL], 0, 2600);
+		var btn = h('button', { class: 'np-btn np-btn-go', type: 'button', onclick: openQuestion, text: 'Kreni' });
 		stageSet([
 			h('div', { class: 'np-intro' }, [
-				h('h2', { class: 'np-intro-title', text: 'Stigni u školu prije zvona.' }),
-				h('p', { class: 'np-intro-text', text: 'Pet pitanja, 25 sekundi za svako. Što rjeđi tačan odgovor, to dalje stigneš. Pet rijetkih odgovora te dovede do Sutjeske, a pet jako rijetkih pravo u učionicu.' }),
-				legend(),
-				btn,
-				h('p', { class: 'np-fine', text: 'Imaš jednu vožnju dnevno. Sat kreće kad pritisneš dugme.' })
+				h('h2', { class: 'np-intro-title', text: 'Prvi čas je u 8:00, a ti si tek na Ilidži.' }),
+				h('p', { class: 'np-intro-text', text: 'Pet pitanja, 25 sekundi za svako. Što rjeđi odgovor daš, to dalje odeš.' }),
+				scale(),
+				h('p', { class: 'np-intro-text np-small', text: 'Ako vrijeme istekne, kontrola te izbaci iz tramvaja. Pet rijetkih odgovora te dovede do Sutjeske, pet jako rijetkih pravo u klupu.' }),
+				h('div', { class: 'np-actions' }, [btn, h('span', { class: 'np-fine', text: 'Jedna vožnja dnevno.' })])
 			])
 		]);
 	}
@@ -446,10 +533,11 @@
 	function showNone() {
 		S.phase = 'none';
 		whereLine(0);
-		moveTo(0, { overview: true, instant: true });
+		drawAt(0);
+		panCam(LEN[GOAL], LEN[GOAL], 0);
 		stageSet([h('div', { class: 'np-intro' }, [
-			h('h2', { class: 'np-intro-title', text: 'Danas nema vožnje.' }),
-			h('p', { class: 'np-intro-text', text: 'Redakcija sprema nova pitanja. Svrati sutra, a do tada probaj Riječ dana.' })
+			h('h2', { class: 'np-intro-title', text: 'Danas tramvaj ne vozi.' }),
+			h('p', { class: 'np-intro-text', text: 'Nova pitanja još nisu spremna. Svrati sutra, a do tada ima Riječ dana.' })
 		])]);
 	}
 
@@ -479,16 +567,16 @@
 		el.timerNum = h('span', { class: 'np-timer-num' });
 		el.input = h('input', {
 			class: 'np-input', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
-			spellcheck: 'false', enterkeyhint: 'send', maxlength: '80', 'aria-label': 'Tvoj odgovor', placeholder: 'Upiši odgovor'
+			spellcheck: 'false', enterkeyhint: 'send', maxlength: '80', 'aria-label': 'Tvoj odgovor', placeholder: 'Tvoj odgovor'
 		});
-		el.send = h('button', { class: 'np-btn np-btn-send', type: 'submit', text: 'Unesi' });
+		el.send = h('button', { class: 'np-btn np-btn-go np-btn-send', type: 'submit', text: 'Unesi' });
 		el.msg = h('p', { class: 'np-msg', 'aria-live': 'assertive' });
 		el.triesBox = h('p', { class: 'np-tries' });
 		var form = h('form', { class: 'np-form', onsubmit: function (e) { e.preventDefault(); submit(); } }, [el.input, el.send]);
 		var dots = h('ol', { class: 'np-dots', 'aria-label': 'Pitanje ' + (g.index + 1) + ' od ' + QUESTIONS }, []);
 		for (var i = 0; i < QUESTIONS; i++) {
 			var a = g.answers[i];
-			dots.appendChild(h('li', { class: 'np-dot' + (i === g.index ? ' is-now' : '') + (a ? ' is-done np-' + (a.name ? 't' + a.tier : 't0') : '') }));
+			dots.appendChild(h('li', { class: 'np-dot' + (i === g.index ? ' is-now' : '') + (a ? ' is-done np-m' + (a.name ? a.tier : 0) : '') }));
 		}
 		stageSet([
 			h('div', { class: 'np-q' }, [
@@ -499,7 +587,7 @@
 				h('div', { class: 'np-timer', role: 'timer', 'aria-label': 'Preostalo vrijeme' }, [h('span', { class: 'np-timer-track' }, [el.timerFill]), el.timerNum]),
 				h('h2', { class: 'np-q-text', text: g.question.text }),
 				g.question.note ? h('p', { class: 'np-q-note', text: g.question.note }) : null,
-				g.kicked ? h('p', { class: 'np-q-kicked', text: 'Pješačiš do sljedeće stanice: ovaj odgovor vrijedi stanicu manje.' }) : null,
+				g.kicked ? h('p', { class: 'np-q-kicked', text: 'Još pješačiš do stanice, pa ovaj odgovor vrijedi stanicu manje.' }) : null,
 				form,
 				el.msg,
 				el.triesBox
@@ -565,7 +653,7 @@
 		void form.offsetWidth;
 		form.classList.add('is-shake');
 		if (S.tries.indexOf(text) < 0) S.tries.push(text);
-		el.triesBox.textContent = S.tries.length ? 'Pokušano: ' + S.tries.join(', ') : '';
+		el.triesBox.textContent = S.tries.length ? 'Već probano: ' + S.tries.join(', ') : '';
 		el.input.select();
 		el.input.focus();
 	}
@@ -596,29 +684,31 @@
 	}
 
 	function showVerdict(a, before) {
-		var last = S.game.finished;
+		var g = S.game;
+		var last = g.finished;
 		var next = h('button', {
 			class: 'np-btn np-btn-go', type: 'button',
-			onclick: function () { if (last) showResults(true); else openQuestion(); }
-		}, [h('span', { text: last ? 'Kraj vožnje' : 'Sljedeće pitanje' })]);
+			onclick: function () { if (last) showResults(true); else openQuestion(); },
+			text: last ? 'Kraj vožnje' : 'Sljedeće pitanje'
+		});
 		var card;
 		if (!a.name) {
-			card = h('div', { class: 'np-verdict np-t0' }, [
-				h('p', { class: 'np-verdict-kicker', text: 'Isteklo je vrijeme' }),
-				h('h2', { class: 'np-verdict-title', text: 'Kontrola!' }),
+			card = h('div', { class: 'np-verdict is-miss' }, [
+				h('p', { class: 'np-verdict-kicker' }, [meter(0), h('span', { text: 'Vrijeme je isteklo' })]),
+				h('h2', { class: 'np-verdict-title', text: before >= TRAM_END ? 'Stojiš.' : 'Kontrola.' }),
 				h('p', { class: 'np-verdict-text', text: before >= TRAM_END
-					? 'Bez odgovora ostaješ gdje jesi. Sljedeći odgovor vrijedi korak manje.'
-					: 'Kontrola te izbacila iz tramvaja kod stanice ' + (STOPS[before] || '') + '. Sljedeći odgovor vrijedi stanicu manje, jer prvo pješačiš do stanice.' })
+					? 'Ostaješ ' + AT(before) + '. Sljedeći odgovor vrijedi stanicu manje.'
+					: 'Izlaziš ' + AT(before) + ' i pješačiš do sljedeće stanice, pa sljedeći odgovor vrijedi stanicu manje.' })
 			]);
 		} else {
 			var t = TIERS[a.tier];
-			var steps = a.steps;
-			var line = (a.tier === 4 ? 'Romobil! ' : '') + '+' + steps + ' ' + stationWord(steps) + ' do: ' + (STOPS[S.game.position] || '');
-			if (steps === 0) line = 'Prvo pješačiš do stanice, pa danas ostaješ na mjestu.';
-			card = h('div', { class: 'np-verdict np-' + t.cls }, [
-				h('p', { class: 'np-verdict-kicker', text: a.name }),
-				h('h2', { class: 'np-verdict-title', text: t.name }),
-				h('p', { class: 'np-verdict-text', text: line + (a.penalty && steps > 0 ? ' (stanica manje zbog kontrole)' : '') })
+			var text = a.steps === 0
+				? 'Prvo moraš do stanice, pa ostaješ ' + AT(g.position) + '.'
+				: (a.tier === 4 ? 'Uzimaš romobil. ' : '') + 'Sad si ' + AT(g.position) + '.' + (a.penalty ? ' Stanicu manje zbog pješačenja.' : '');
+			card = h('div', { class: 'np-verdict np-m' + a.tier }, [
+				h('p', { class: 'np-verdict-kicker' }, [meter(a.tier), h('span', { text: t.name + ', +' + a.steps })]),
+				h('h2', { class: 'np-verdict-title', text: a.name }),
+				h('p', { class: 'np-verdict-text', text: text })
 			]);
 		}
 		stageSet([card, next]);
@@ -629,48 +719,78 @@
 
 	function shareText() {
 		var g = S.game;
-		var e = ENDINGS[g.ending];
 		var marks = g.answers.map(function (a) {
 			if (!a.name) return '👮';
 			return (a.tier === 4 ? '🛴' : '🚋') + '+' + a.steps;
 		}).join(' ');
-		return 'Neopravdani #' + S.number + ': ' + e.share + ' (' + g.position + '/' + GOAL + ')\n' + marks + '\n' + (CFG.pageUrl || location.href);
+		var line = g.position >= GOAL ? 'U klupi prije zvona' : 'Zvono me zateklo ' + AT(g.position);
+		return 'Neopravdani #' + S.number + '\n' + line + ' (' + g.position + '/' + GOAL + ')\n' + marks + '\n' + (CFG.pageUrl || location.href);
 	}
+
+	// Šta piše ispod mjesta gdje te zateklo zvono.
+	var LATE_NOTE = {
+		15: 'Škola je preko puta, ali zvono je bilo brže.',
+		16: 'Kapija je još otvorena. Upisano kašnjenje.',
+		17: 'Dežurni učenik upisuje tvoje ime.',
+		18: 'Hodnik je već prazan.',
+		19: 'Još jedan sprat. Upisano kašnjenje.'
+	};
 
 	function showResults(animate) {
 		var g = S.game;
 		S.phase = 'results';
 		clearInterval(timerId);
 		setKicked(false);
-		var e = ENDINGS[g.ending] || ENDINGS.neopravdani;
 		whereLine(g.position);
-		if (animate) moveTo(g.position, { overview: true, fromPos: g.position });
-		else { drawAt(LEN[g.position]); moveTo(g.position, { overview: true, instant: true }); }
+		if (animate) moveTo(g.position, { fromPos: g.position });
+		else { drawAt(LEN[g.position]); moveTo(g.position, { instant: true }); }
+
+		var kicker, place, status, note;
+		if (g.ending === 'na-casu') {
+			kicker = 'Zvono u 8:00.';
+			place = 'U klupi.';
+			status = 'Na času';
+			note = 'Sjedaš prije nego što je zvono zazvonilo. Danas bez izostanka.';
+		} else {
+			kicker = 'Zvono u 8:00 te zateklo';
+			place = AT(g.position) + '.';
+			if (g.ending === 'kasnjenje') {
+				status = 'Kašnjenje';
+				note = LATE_NOTE[g.position] || 'Upisano kašnjenje.';
+			} else {
+				status = 'Neopravdani izostanak';
+				var miss = LATE - g.position;
+				note = 'Do Sutjeske je falilo još ' + miss + ' ' + stationWord(miss) + '.';
+			}
+		}
 
 		var list = h('ol', { class: 'np-ride' }, g.answers.map(function (a, i) {
-			var tier = a.name ? TIERS[a.tier] : null;
 			return h('li', { class: 'np-ride-row' }, [
 				h('span', { class: 'np-ride-n', text: String(i + 1) }),
 				h('span', { class: 'np-ride-main' }, [
 					h('span', { class: 'np-ride-q', text: a.question }),
-					h('strong', { class: 'np-ride-a', text: a.name || 'Bez odgovora' })
+					h('strong', { class: 'np-ride-a' + (a.name ? '' : ' is-miss'), text: a.name || 'bez odgovora' })
 				]),
-				h('span', { class: 'np-chip np-' + (tier ? tier.cls : 't0'), text: tier ? (a.tier === 4 ? 'romobil ' : '') + '+' + a.steps : 'kontrola' })
+				h('span', { class: 'np-ride-v' }, [
+					meter(a.name ? a.tier : 0),
+					h('span', { text: a.name ? (a.tier === 4 ? 'romobil +' : '+') + a.steps : 'kontrola' })
+				])
 			]);
 		}));
 		var countdown = h('span', { class: 'np-count' });
 		stageSet([
 			h('div', { class: 'np-end np-end-' + g.ending }, [
-				h('h2', { class: 'np-end-title', text: e.title }),
-				h('p', { class: 'np-end-text', text: e.text }),
-				h('p', { class: 'np-end-stop' }, ['Zadnja stanica: ', h('strong', { text: STOPS[g.position] || '' }), ' (' + g.position + '/' + GOAL + ')'])
+				h('p', { class: 'np-end-kicker', text: kicker }),
+				h('h2', { class: 'np-end-title', text: place }),
+				h('p', { class: 'np-end-status' }, [h('strong', { text: status }), h('span', { text: ' ' + g.position + '/' + GOAL })]),
+				h('p', { class: 'np-end-text', text: note })
 			]),
 			list,
-			h('div', { class: 'np-end-buttons' }, [
-				h('button', { class: 'np-btn np-btn-go', type: 'button', onclick: function () { D.share(shell, shareText()); } }, [h('span', { text: 'Podijeli' })]),
+			h('div', { class: 'np-actions' }, [
+				h('button', { class: 'np-btn np-btn-go', type: 'button', onclick: function () { D.share(shell, shareText()); }, text: 'Podijeli' }),
 				h('button', { class: 'np-btn', type: 'button', onclick: showReview, text: 'Svi odgovori' })
 			]),
-			h('p', { class: 'np-fine' }, ['Nova pitanja za ', countdown])
+			h('p', { class: 'np-fine' }, ['Sljedeća vožnja za ', countdown])
 		]);
 		D.countdown(countdown, S.nextIn - Math.round((Date.now() - S.loadedAt) / 1000));
 	}
@@ -690,7 +810,7 @@
 				var tier = 4 - ri;
 				if (!list.length) return;
 				var sorted = list.slice().sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'bs'); });
-				sec.appendChild(h('h3', { class: 'np-rq-tier' }, [h('span', { class: 'np-chip np-t' + tier, text: names[tier - 1] }), h('span', { class: 'dpig-label', text: '+' + tier + ' ' + stationWord(tier) })]));
+				sec.appendChild(h('h3', { class: 'np-rq-tier' }, [meter(tier), h('span', { text: names[tier - 1] + ', +' + tier })]));
 				sec.appendChild(h('p', { class: 'np-rq-list' }, sorted.map(function (x) {
 					return h('span', { class: 'np-ans' + (x[0] === mine ? ' is-mine' : '') }, [x[0], x[1] ? h('span', { class: 'np-ans-n', title: 'Toliko igrača je dalo ovaj odgovor', text: String(x[1]) }) : null]);
 				})));
@@ -706,16 +826,17 @@
 
 	function showHelp() {
 		shell.open('Kako se igra', h('div', { class: 'np-help' }, [
-			h('p', { text: 'Svako jutro putuješ tramvajem 3 od Ilidže do Marijin Dvora, pa pješke do Sutjeske i u Drugu gimnaziju. Dokle stigneš, zavisi od tvojih odgovora.' }),
-			h('p', { text: 'Dobiješ pet pitanja i 25 sekundi za svako. Upiši bilo koji tačan odgovor. Ako ga nema na listi, probaj drugi dok ne istekne vrijeme.' }),
-			legend(),
-			h('h3', { text: 'Kraj vožnje' }),
+			h('p', { text: 'Tramvaj 3 od Ilidže do Marijin Dvora, pješke do Sutjeske, pa uz stepenice u učionicu. Prvi čas je u 8:00.' }),
+			h('p', { text: 'Dobiješ pet pitanja i 25 sekundi za svako. Upiši bilo koji tačan odgovor. Ako ga nema na listi, probaj drugi dok ima vremena.' }),
+			scale(),
+			h('p', { text: 'Ako ne odgovoriš na vrijeme, kontrola te izbaci iz tramvaja, pa sljedeći odgovor vrijedi stanicu manje.' }),
+			h('h3', { text: 'Gdje te zatekne zvono' }),
 			h('ul', { class: 'np-help-list' }, [
-				h('li', {}, [h('strong', { text: 'Na času: ' }), 'stigneš u učionicu (pet jako rijetkih odgovora).']),
-				h('li', {}, [h('strong', { text: 'Kašnjenje: ' }), 'od Sutjeske do stepenica (pet rijetkih odgovora te dovede do Sutjeske).']),
-				h('li', {}, [h('strong', { text: 'Neopravdani: ' }), 'ne stigneš ni do Sutjeske.'])
+				h('li', {}, [h('strong', { text: 'U klupi: ' }), 'na času. Za to treba pet jako rijetkih odgovora.']),
+				h('li', {}, [h('strong', { text: 'Od Sutjeske do stepenica: ' }), 'kašnjenje. Pet rijetkih odgovora te dovede do Sutjeske.']),
+				h('li', {}, [h('strong', { text: 'Prije Sutjeske: ' }), 'neopravdani.'])
 			]),
-			h('p', { class: 'dpig-label', text: 'Kvačice nisu bitne (cevapi = ćevapi). Ako je odgovor skoro tačan, igra kaže „Provjeri pravopis“. Nova pitanja stižu svaki dan u ponoć.' })
+			h('p', { class: 'dpig-label', text: 'Kvačice nisu bitne (cevapi = ćevapi). Kad je odgovor skoro tačan, igra kaže „Provjeri pravopis“. Nova pitanja stižu u ponoć.' })
 		]));
 	}
 
@@ -779,8 +900,8 @@
 				moveTo(S.game.position, { instant: true });
 				setKicked(S.game.kicked);
 				whereLine(S.game.position);
-				var b = h('button', { class: 'np-btn np-btn-go', type: 'button', onclick: openQuestion }, [h('span', { text: 'Nastavi: pitanje ' + (S.game.index + 1) })]);
-				stageSet([h('div', { class: 'np-intro' }, [h('h2', { class: 'np-intro-title', text: 'Vožnja te čeka.' }), h('p', { class: 'np-intro-text', text: 'Sat kreće kad otvoriš sljedeće pitanje.' })]), b]);
+				var b = h('button', { class: 'np-btn np-btn-go', type: 'button', onclick: openQuestion, text: 'Pitanje ' + (S.game.index + 1) });
+				stageSet([h('div', { class: 'np-intro' }, [h('h2', { class: 'np-intro-title', text: 'Tramvaj čeka ' + AT(S.game.position) + '.' }), h('p', { class: 'np-intro-text', text: 'Sat kreće tek kad otvoriš sljedeće pitanje.' })]), b]);
 			}
 		}).catch(function (e) {
 			stageSet([h('p', { class: 'np-msg is-on', text: (e && e.message) || 'Igra se nije učitala. Osvježi stranicu.' })]);
@@ -788,6 +909,8 @@
 	}
 
 	build();
-	refit();
+	overview = false;
+	cam = camFor(LEN[GOAL]);
+	applyCam();
 	load();
 })();
