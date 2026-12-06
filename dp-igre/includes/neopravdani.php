@@ -220,6 +220,9 @@ function dpig_np_close( array $st, array $q, $index ) {
 	$st['s']  += $index < 0 ? DPIG_NP_SECONDS : $used;
 	$st['i']++;
 	$st['o'] = 0;
+	if ( dpig_np_finished( $st ) ) {
+		dpig_count_play( DPIG_NP_GAME, $st['d'], 'finished' );
+	}
 	return $st;
 }
 
@@ -396,6 +399,9 @@ function dpig_rest_np_open( WP_REST_Request $request ) {
 	}
 	list( $day, $player, $st ) = $begin;
 	if ( ! $st['o'] ) {
+		if ( 0 === (int) $st['i'] ) {
+			dpig_count_play( DPIG_NP_GAME, $st['d'], 'started' );
+		}
 		$st['o'] = 1;
 		$st['t'] = time();
 		dpig_np_save( $player, $st );

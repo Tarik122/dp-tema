@@ -168,6 +168,12 @@ function dpig_rest_guess( WP_REST_Request $request ) {
 	if ( $player ) {
 		dpig_save_game( $player['id'], $date, $guesses, $replay['status'] );
 	}
+	if ( ! $previous ) {
+		dpig_count_play( 'rijec', $date, 'started' );
+	}
+	if ( 'playing' !== $replay['status'] ) {
+		dpig_count_play( 'rijec', $date, 'finished' );
+	}
 
 	return dpig_response(
 		array(

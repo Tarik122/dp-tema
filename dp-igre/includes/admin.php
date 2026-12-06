@@ -38,12 +38,13 @@ function dpig_admin_page() {
 		return;
 	}
 	$tabs = array(
+		'stats'    => 'Statistika',
 		'schedule' => 'Raspored riječi',
 		'words'    => 'Liste riječi',
 		'players'  => 'Igrači',
 		'settings' => 'Postavke',
 	);
-	$tab  = isset( $_GET['tab'], $tabs[ $_GET['tab'] ] ) ? sanitize_key( $_GET['tab'] ) : 'schedule';
+	$tab  = isset( $_GET['tab'], $tabs[ $_GET['tab'] ] ) ? sanitize_key( $_GET['tab'] ) : 'stats';
 
 	echo '<div class="wrap"><h1>Riječ dana</h1>';
 	if ( ! get_option( 'dpig_client_id' ) ) {
@@ -64,6 +65,90 @@ function dpig_admin_page() {
 	call_user_func( 'dpig_admin_tab_' . $tab );
 	echo '</div>';
 }
+
+/* ---------- Statistika: koliko ljudi igra ---------- */
+
+/** Igre koje se broje, ključ => naziv. */
+function dpig_counted_games() {
+	return array(
+		'rijec'       => 'Riječ dana',
+		'neopravdani' => 'Neopravdani',
+	);
+}
+
+function dpig_admin_tab_stats() {
+	$games  = dpig_counted_games();
+	$counts = dpig_play_counts( 14 );
+	$totals = dpig_play_totals();
+	$today  = wp_date( 'Y-m-d' );
+	echo '<p>Broje se svi igrači, i prijavljeni i oni koji igraju bez prijave. <strong>Počelo</strong> znači da je neko odigrao bar prvi potez (prvu riječ, odnosno otvorio prvo pitanje), <strong>završilo</strong> da je igru odigrao do kraja. Gost koji obriše podatke preglednika ili igra na drugom uređaju broji se ponovo, pa su brojevi za goste približni.</p>';
+	echo '<h2>Danas</h2><div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px">';
+	foreach ( $games as $key => $name ) {
+		$c = $counts[ $today ][ $key ] ?? array( 0, 0 );
+		echo '<div style="background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:14px 18px;min-width:200px">';
+		echo '<div style="font-size:13px;color:#50575e">' . esc_html( $name ) . '</div>';
+		echo '<div style="font-size:34px;font-weight:600;line-height:1.2">' . (int) $c[0] . '</div>';
+		echo '<div style="color:#50575e">igrača danas, od toga ' . (int) $c[1] . ' do kraja</div></div>';
+	}
+	echo '</div>';
+
+	echo '<h2>Zadnjih 14 dana</h2><table class="widefat striped" style="max-width:720px"><thead><tr><th>Datum</th>';
+	foreach ( $games as $name ) {
+		echo '<th>' . esc_html( $name ) . ': počelo / završilo</th>';
+	}
+	echo '</tr></thead><tbody>';
+	$sum = array();
+	for ( $i = 0; $i < 14; $i++ ) {
+		$date = gmdate( 'Y-m-d', strtotime( $today . ' -' . $i . ' days' ) );
+		echo '<tr' . ( $date === $today ? ' style="font-weight:600"' : '' ) . '><td>' . esc_html( date_i18n( 'D, j.n.Y.', strtotime( $date ) ) ) . ( $date === $today ? ' (danas)' : '' ) . '</td>';
+		foreach ( $games as $key => $name ) {
+			$c = $counts[ $date ][ $key ] ?? array( 0, 0 );
+			$sum[ $key ][0] = ( $sum[ $key ][0] ?? 0 ) + $c[0];
+			$sum[ $key ][1] = ( $sum[ $key ][1] ?? 0 ) + $c[1];
+			echo '<td>' . (int) $c[0] . ' / ' . (int) $c[1] . '</td>';
+		}
+		echo '</tr>';
+	}
+	echo '</tbody><tfoot><tr><th>Ukupno, 14 dana</th>';
+	foreach ( $games as $key => $name ) {
+		echo '<th>' . (int) ( $sum[ $key ][0] ?? 0 ) . ' / ' . (int) ( $sum[ $key ][1] ?? 0 ) . '</th>';
+	}
+	echo '</tr><tr><th>Ukupno, od početka brojanja</th>';
+	foreach ( $games as $key => $name ) {
+		$t = $totals[ $key ] ?? array( 0, 0 );
+		echo '<th>' . (int) $t[0] . ' / ' . (int) $t[1] . '</th>';
+	}
+	echo '</tr></tfoot></table>';
+	echo '<p class="description">Brojanje je počelo s verzijom 2.2.0 dodatka, pa za ranije dane nema podataka.</p>';
+}
+
+/* Kutija na Nadzornoj ploči (prva stranica administracije). */
+add_action(
+	'wp_dashboard_setup',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		wp_add_dashboard_widget(
+			'dpig_plays',
+			'Igre: igrači danas',
+			function () {
+				$today  = wp_date( 'Y-m-d' );
+				$counts = dpig_play_counts( 7 );
+				echo '<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Igra</th><th style="text-align:right">Danas</th><th style="text-align:right">Zadnjih 7 dana</th></tr></thead><tbody>';
+				foreach ( dpig_counted_games() as $key => $name ) {
+					$week = 0;
+					foreach ( $counts as $day ) {
+						$week += $day[ $key ][0] ?? 0;
+					}
+					$c = $counts[ $today ][ $key ] ?? array( 0, 0 );
+					echo '<tr><td style="padding:6px 0">' . esc_html( $name ) . '</td><td style="text-align:right;font-size:18px;font-weight:600">' . (int) $c[0] . '</td><td style="text-align:right">' . (int) $week . '</td></tr>';
+				}
+				echo '</tbody></table><p style="margin-bottom:0"><a href="' . esc_url( dpig_admin_url( 'stats' ) ) . '">Sva statistika</a>. Broje se i gosti i prijavljeni.</p>';
+			}
+		);
+	}
+);
 
 /* ---------- Schedule ---------- */
 

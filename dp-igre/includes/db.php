@@ -116,5 +116,55 @@ function dpig_install_tables() {
 		) $charset;"
 	);
 
+	// How many people played each game each day, guests included: one row per game and day.
+	$plays = dpig_table( 'plays' );
+	dbDelta(
+		"CREATE TABLE $plays (
+			game varchar(20) NOT NULL,
+			play_date date NOT NULL,
+			started int(10) unsigned NOT NULL DEFAULT 0,
+			finished int(10) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (game,play_date)
+		) $charset;"
+	);
+
 	update_option( 'dpig_db_version', DPIG_DB_VERSION );
+}
+
+/**
+ * Count a play: $what is 'started' (first move of the day) or 'finished'.
+ * Works the same for guests and signed-in players. The +1 happens in one SQL
+ * statement, so two players at the same moment are both counted.
+ */
+function dpig_count_play( $game, $date, $what ) {
+	global $wpdb;
+	if ( ! in_array( $what, array( 'started', 'finished' ), true ) ) {
+		return;
+	}
+	$table = dpig_table( 'plays' );
+	$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO $table (game, play_date, started, finished) VALUES (%s, %s, 0, 0)", $game, $date ) );
+	$wpdb->query( $wpdb->prepare( "UPDATE $table SET $what = $what + 1 WHERE game = %s AND play_date = %s", $game, $date ) );
+}
+
+/** Plays per day for the last $days days: [date => [game => [started, finished]]]. */
+function dpig_play_counts( $days = 14 ) {
+	global $wpdb;
+	$from = gmdate( 'Y-m-d', strtotime( wp_date( 'Y-m-d' ) . ' -' . ( $days - 1 ) . ' days' ) );
+	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . dpig_table( 'plays' ) . ' WHERE play_date >= %s', $from ), ARRAY_A );
+	$out  = array();
+	foreach ( (array) $rows as $r ) {
+		$out[ $r['play_date'] ][ $r['game'] ] = array( (int) $r['started'], (int) $r['finished'] );
+	}
+	return $out;
+}
+
+/** All-time totals per game: [game => [started, finished]]. */
+function dpig_play_totals() {
+	global $wpdb;
+	$rows = $wpdb->get_results( 'SELECT game, SUM(started) AS s, SUM(finished) AS f FROM ' . dpig_table( 'plays' ) . ' GROUP BY game', ARRAY_A );
+	$out  = array();
+	foreach ( (array) $rows as $r ) {
+		$out[ $r['game'] ] = array( (int) $r['s'], (int) $r['f'] );
+	}
+	return $out;
 }

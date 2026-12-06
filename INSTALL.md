@@ -96,7 +96,11 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 - stavi oznaku **Novo** prvih 30 dana,
 - ispod svake igre prikaže **Više igara**.
 
-**Neopravdani (verzija 2.1.2 dodatka DP igre): Kontekst i Ljestve su izbačeni**
+**Broj igrača (verzija 2.2.0 dodatka DP igre)**
+
+Nakon ažuriranja dodatka (`dp-igre.zip`, **Zamijeni postojeći**) u administraciji pod **Riječ dana → Statistika** piše koliko je ljudi danas i zadnjih 14 dana igralo Riječ dana i Neopravdane, i prijavljenih i onih bez prijave (počelo / završilo). Isti brojevi za danas su i u kutiji **Igre: igrači danas** na Nadzornoj ploči. Brojanje počinje od dana ažuriranja. Gost koji obriše podatke preglednika ili igra na drugom uređaju broji se ponovo, pa su brojevi za goste približni.
+
+**Neopravdani (od verzije 2.0.0 dodatka DP igre): Kontekst i Ljestve su izbačeni**
 
 1. Ažurirajte dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**. Dodatak je sada mnogo manji (oko 0,5 MB), jer više nema rječnika za Kontekst.
 2. Stranice **Kontekst** i **Ljestve** (pod **Igre**) premjestite u **Smeće**. Kratki kodovi `[dp_kontekst]` i `[dp_ljestve]` više ne rade, pa bi te stranice bile prazne.

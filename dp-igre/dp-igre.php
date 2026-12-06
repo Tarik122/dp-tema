@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Druga Perspektiva – Igre
  * Description:       Dnevne igre Druge perspektive s Google prijavom za školske e-mailove, ljestvicama i nizovima: Riječ dana [dp_wordle] i Neopravdani [dp_neopravdani]. Svaku igru ubacite na stranicu njenim kratkim kodom.
- * Version:           2.1.2
+ * Version:           2.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Druga Perspektiva
@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DPIG_VERSION', '2.1.2' );
-define( 'DPIG_DB_VERSION', '4' );
+define( 'DPIG_VERSION', '2.2.0' );
+define( 'DPIG_DB_VERSION', '5' );
 define( 'DPIG_FILE', __FILE__ );
 define( 'DPIG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DPIG_URL', plugin_dir_url( __FILE__ ) );
