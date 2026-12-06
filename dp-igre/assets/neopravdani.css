@@ -12,7 +12,6 @@
 	--np-line: #d9d9d6;
 	--np-paper-2: #f4f4f1;
 	--np-off: #dcdcd7;
-	--np-serif: var(--wp--preset--font-family--serif, "Source Serif 4", Georgia, serif);
 	max-width: 620px;
 }
 
@@ -62,9 +61,8 @@
 
 .np-river-name {
 	fill: #7d8fd6;
-	font-family: var(--np-serif);
+	font-family: var(--dpig-sans);
 	font-size: calc(var(--np-u, 1) * 12px);
-	font-style: italic;
 }
 
 .np-svg.is-far .np-river-name {
@@ -233,9 +231,8 @@
 
 .np-label-school {
 	fill: var(--dpig-ink);
-	font-family: var(--np-serif);
+	font-family: var(--dpig-sans);
 	font-size: calc(var(--np-u, 1) * 13px);
-	font-style: italic;
 	font-weight: 700;
 }
 
@@ -466,9 +463,9 @@
 .dpig .np-end-title {
 	margin: 0;
 	color: var(--dpig-ink);
-	font-family: var(--np-serif);
-	font-weight: 700;
-	letter-spacing: -0.01em;
+	font-family: var(--dpig-sans);
+	font-weight: 900;
+	letter-spacing: -0.02em;
 	text-transform: none;
 }
 
@@ -812,7 +809,7 @@
 	flex: none;
 	width: 18px;
 	color: var(--dpig-muted);
-	font-family: var(--np-serif);
+	font-family: var(--dpig-sans);
 	font-size: 18px;
 	font-weight: 700;
 }
@@ -833,9 +830,9 @@
 }
 
 .np-ride-a {
-	font-family: var(--np-serif);
-	font-size: 19px;
-	font-weight: 700;
+	font-family: var(--dpig-sans);
+	font-size: 18px;
+	font-weight: 900;
 }
 
 .np-ride-a.is-miss {
@@ -900,7 +897,7 @@
 
 .np-rq-n {
 	flex: none;
-	font-family: var(--np-serif);
+	font-family: var(--dpig-sans);
 	font-size: 18px;
 }
 
