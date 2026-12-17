@@ -637,6 +637,7 @@ add_shortcode(
 				'home'     => dpig_np_home_url(),
 			)
 		);
-		return '<div class="dpig dpig-np" id="dpig-root"><noscript>Za igru je potreban JavaScript.</noscript></div>';
+		// Dok se igra učita, već stoji preko cijelog ekrana, da stranica ispod ne bljesne.
+		return '<div class="dpig dpig-np" id="dpig-root"><div class="np-cekaj"><p class="np-cekaj-naslov">Neopravdani</p><p class="np-cekaj-tekst">Tramvaj stiže…</p><noscript><p>Za igru je potreban JavaScript.</p></noscript><a href="' . esc_url( dpig_np_home_url() ) . '">Sve igre</a></div></div>';
 	}
 );

@@ -106,7 +106,9 @@ Look at the approved examples in `.claude/skills/dp-dizajn/primjeri/` (open them
 
 ### Games sub-style (only for Igre graphics)
 
-White tiles with a 5 px Tinta border, 16 px rounded corners and a hard shadow (`0 8px 0 #141414`), as in the games. Blue `#3B57E8` for a hit, Narandžasta for a near miss. Faint notebook squares (white at 8%, 64 px) are allowed on a blue background. The games are Riječle, Kontekst and Ljestve, at drugaperspektiva.org/igre.
+White tiles with a 5 px Tinta border, 16 px rounded corners and a hard shadow (`0 8px 0 #141414`), as in the games. Blue `#3B57E8` for a hit, Narandžasta for a near miss. Faint notebook squares (white at 8%, 64 px) are allowed on a blue background. The games are Riječ dana and Neopravdani, at drugaperspektiva.org/igre.
+
+Neopravdani has its own look: pixel art, full screen. For its graphics do not use tiles or notebook squares. Use the game's own drawing (`promo/neopravdani/naslovna.html` renders any stop and time of day from `dp-igre/assets/neopravdani-svijet.js`), the Jersey font from `dp-igre/assets/fonts/`, white title with a hard Narandžasta and navy `#141A3C` shadow, blue `#4F6BFF` signs. Keep pixels sharp: scale only by whole numbers.
 
 ## Technical
 

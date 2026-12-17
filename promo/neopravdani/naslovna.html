@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Slika za karticu igre i za dijeljenje linka. Crta je ista datoteka koja crta igru. Vidi render.mjs. -->
+<style>
+@font-face { font-family: "Jersey 10"; src: url(../../dp-igre/assets/fonts/jersey-10-latin-400-normal.woff2); }
+@font-face { font-family: "Jersey 10"; src: url(../../dp-igre/assets/fonts/jersey-10-latin-ext-400-normal.woff2); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Jersey 15"; src: url(../../dp-igre/assets/fonts/jersey-15-latin-400-normal.woff2); }
+body { margin: 0; overflow: hidden; background: #141a4a; }
+canvas { display: block; image-rendering: pixelated; }
+h1 { position: absolute; inset: 0 0 auto; margin: 0; padding-top: 13vh; color: #fff; font: 400 178px/1 "Jersey 15"; text-align: center; text-shadow: 10px 10px 0 #ee7f2d, 20px 20px 0 #141a3c; }
+/* Slika za dijeljenje je niža. */
+@media (max-height: 700px) { h1 { padding-top: 9vh; } }
+</style>
+<canvas id="c"></canvas><h1>Neopravdani</h1>
+<script src="../../dp-igre/assets/neopravdani-svijet.js"></script>
+<script>
+var q = new URLSearchParams(location.search), stops = [];
+Promise.all(['18px "Jersey 10"', '18px "Jersey 15"'].map(function (f) { return document.fonts.load(f, 'Aaš'); })).then(function () {
+	var w = DPIG_SVIJET(document.getElementById('c'), { stops: stops, snow: q.has('zima'), still: true, scale: 5 }), A = w.A;
+	w.start();
+	A.pos = 12.12; A.tramX = w.x(12.12); A.time = 0.56; A.inspector = 0.66; A.tramSpeed = 0; A.camX = w.x(12.12) + 34;
+	w.resize(innerWidth, innerHeight);
+	setTimeout(function () { document.title = 'gotovo'; }, 400);
+});
+</script>

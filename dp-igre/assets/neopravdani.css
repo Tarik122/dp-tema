@@ -10,7 +10,14 @@
 
 html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 
-.dpig-np:not(.np-full) { min-height: 60vh; }
+/* Prije nego što se igra učita. */
+.dpig-np:not(.np-full) { position: fixed; inset: 0; z-index: 100000; max-width: none; margin: 0; background: linear-gradient(#0b1033, #232663 55%, #6b3d78); }
+.np-cekaj { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 100%; padding: 20px; color: #fff; font: 400 25px/1.1 "Jersey 15", monospace; text-align: center; }
+.np-cekaj p { margin: 0; }
+.np-cekaj-naslov { font-size: clamp(60px, 18vw, 110px); line-height: 0.85; text-shadow: 4px 4px 0 #ee7f2d, 8px 8px 0 #141a3c; }
+.np-cekaj-tekst { animation: np-tap 1.2s steps(1) infinite; }
+.np-cekaj a { margin-top: 20px; color: #b7c0ea; opacity: 0; animation: np-show 0.1s 4s forwards; }
+@keyframes np-show { to { opacity: 1; } }
 
 .dpig-np.np-full {
 	--navy: #141a3c;

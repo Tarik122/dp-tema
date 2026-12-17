@@ -215,6 +215,7 @@ window.DPIG_SVIJET = (function () {
 		p.r(x - 28, 24, 55, 2, '#39406a');
 		p.r(x - 24, 4, 47, 18, 'rgba(190,212,255,.28)');
 		p.r(x - 18, 5, 24, 2, '#8a5a34'); p.r(x - 16, 0, 2, 5, '#39406a'); p.r(x + 2, 0, 2, 5, '#39406a');
+		if (!name) return; // Naslovna slika nema table.
 		// Tabla visi iznad tramvaja, da se vidi i dok tramvaj stoji na stanici.
 		var t = text(name, '#ffffff'), w = t.w + 9;
 		p.r(x + 23, 24, 1, 34, '#39406a');
@@ -421,7 +422,7 @@ window.DPIG_SVIJET = (function () {
 
 		function resize(w, h) {
 			// Cijeli broj piksela po tački, da slika ostane oštra.
-			scale = h < 720 ? 2 : Math.max(2, Math.min(Math.round(h / 225), Math.max(2, Math.floor(w / 118))));
+			scale = opts.scale ? opts.scale : h < 720 ? 2 : Math.max(2, Math.min(Math.round(h / 225), Math.max(2, Math.floor(w / 118))));
 			W = Math.ceil(w / scale); H = Math.ceil(h / scale);
 			cv.width = W; cv.height = H;
 			cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px';

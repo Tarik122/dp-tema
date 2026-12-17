@@ -1119,6 +1119,47 @@ function dp_letter_tiles( $text, $max = 11 ) {
 }
 
 
+/**
+ * Igre koje zauzimaju cijeli ekran: kratki kod => naziv slika u assets/images.
+ * Takva igra nema zaglavlje i podnožje sajta, a na karticama ima svoju sliku.
+ */
+function dp_fullscreen_games() {
+	return apply_filters( 'dp_fullscreen_games', array( 'dp_neopravdani' => 'neopravdani' ) );
+}
+
+/** Naziv slika za igru preko cijelog ekrana, ili '' ako stranica nije takva igra. */
+function dp_fullscreen_game( $post ) {
+	$post = get_post( $post );
+	if ( $post instanceof WP_Post && 'page' === $post->post_type ) {
+		foreach ( dp_fullscreen_games() as $shortcode => $image ) {
+			// has_shortcode() traži samo kodove uključenih dodataka: bez dodatka stranica ostaje obična.
+			if ( has_shortcode( $post->post_content, $shortcode ) ) {
+				return $image;
+			}
+		}
+	}
+	return '';
+}
+
+/** Slika igre za kartice. Od decembra do februara je snijeg, kao i u igri. */
+function dp_game_cover( $post_id ) {
+	$name = dp_fullscreen_game( $post_id );
+	if ( '' === $name ) {
+		return '';
+	}
+	$winter = in_array( (int) wp_date( 'n' ), array( 12, 1, 2 ), true );
+	foreach ( $winter ? array( '-zima', '' ) : array( '' ) as $suffix ) {
+		$file = 'assets/images/igra-' . $name . $suffix . '.png';
+		if ( is_readable( get_theme_file_path( $file ) ) ) {
+			return sprintf(
+				'<img class="dp-igra-slika" src="%s" alt="" width="1200" height="750" loading="lazy" decoding="async">',
+				esc_url( add_query_arg( 'v', wp_get_theme( get_template() )->get( 'Version' ), get_theme_file_uri( $file ) ) )
+			);
+		}
+	}
+	return '';
+}
+
 /** Naslov sa klasom "dp-tiles-title" (stranica /igre) prikazuje se kao pločice. */
 function dp_tiles_title( $content, $block, $instance ) {
 	if ( false === strpos( $block['attrs']['className'] ?? '', 'dp-tiles-title' ) ) {
@@ -1139,7 +1180,7 @@ function dp_tiles_title( $content, $block, $instance ) {
 }
 add_filter( 'render_block_core/post-title', 'dp_tiles_title', 10, 3 );
 
-/** Igra bez istaknute slike dobija sliku od slova svog naziva. */
+/** Igra bez istaknute slike dobija svoju sliku (igre preko cijelog ekrana) ili sliku od slova naziva. */
 function dp_game_visual( $content, $block, $instance ) {
 	$class = $block['attrs']['className'] ?? '';
 	if ( false === strpos( $class, 'dp-igra-visual' ) || '' !== trim( $content ) ) {
@@ -1147,6 +1188,10 @@ function dp_game_visual( $content, $block, $instance ) {
 	}
 
 	$post_id = isset( $instance->context['postId'] ) ? $instance->context['postId'] : get_the_ID();
+	$cover   = dp_game_cover( $post_id );
+	if ( $cover ) {
+		return sprintf( '<figure class="wp-block-post-featured-image %1$s">%2$s</figure>', esc_attr( $class ), $cover );
+	}
 
 	return sprintf(
 		'<figure class="wp-block-post-featured-image %1$s dp-igra-visual--tiles">%2$s</figure>',
@@ -1173,13 +1218,13 @@ function dp_game_links( $content, $block ) {
 		return $content;
 	}
 
-	// A small card per game: letter tiles, name and one line from the excerpt.
+	// A small card per game: its picture or letter tiles, name and one line from the excerpt.
 	$cards = '';
 	foreach ( dp_game_ids( dp_games_hub_id(), 5 ) as $id ) {
 		$cards .= sprintf(
 			'<li><a class="dp-igre-card" href="%1$s">%2$s<span class="dp-igre-card-name">%3$s</span>%4$s</a></li>',
 			esc_url( get_permalink( $id ) ),
-			dp_letter_tiles( get_the_title( $id ) ),
+			dp_game_cover( $id ) ?: dp_letter_tiles( get_the_title( $id ) ),
 			esc_html( get_the_title( $id ) ),
 			has_excerpt( $id ) ? '<span class="dp-igre-card-opis">' . esc_html( get_the_excerpt( $id ) ) . '</span>' : ''
 		);
@@ -1195,7 +1240,17 @@ add_filter( 'render_block_core/paragraph', 'dp_game_links', 10, 2 );
  */
 function dp_game_page_template( $templates ) {
 	$page = get_queried_object();
-	if ( ! $page instanceof WP_Post || ! $page->post_parent || get_page_template_slug( $page ) ) {
+	if ( ! $page instanceof WP_Post ) {
+		return $templates;
+	}
+
+	// Igra preko cijelog ekrana dobija svoj šablon i kad je ranije odabran "Igre: jedna igra".
+	if ( in_array( get_page_template_slug( $page ), array( '', 'page-igra' ), true ) && dp_fullscreen_game( $page ) ) {
+		array_unshift( $templates, 'page-igra-ekran.php' );
+		return $templates;
+	}
+
+	if ( ! $page->post_parent || get_page_template_slug( $page ) ) {
 		return $templates;
 	}
 
@@ -1206,6 +1261,48 @@ function dp_game_page_template( $templates ) {
 	return $templates;
 }
 add_filter( 'page_template_hierarchy', 'dp_game_page_template' );
+
+/**
+ * Zaglavlje stranice s igrom preko cijelog ekrana: boja trake preglednika na
+ * telefonu i slika koja se pojavi kad neko podijeli link. Ako sajt ima SEO
+ * dodatak, oznake za dijeljenje ostaju njemu.
+ */
+function dp_fullscreen_game_head() {
+	$name = is_page() ? dp_fullscreen_game( get_queried_object() ) : '';
+	if ( '' === $name ) {
+		return;
+	}
+	echo '<meta name="theme-color" content="#0b1033">' . "\n";
+
+	$image = 'assets/images/podijeli-' . $name . '.png';
+	$seo   = defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'JETPACK__VERSION' );
+	if ( $seo || ! is_readable( get_theme_file_path( $image ) ) ) {
+		return;
+	}
+	$tags = array(
+		'og:type'         => 'website',
+		'og:title'        => get_the_title( get_queried_object_id() ),
+		'og:description'  => has_excerpt( get_queried_object_id() ) ? get_the_excerpt( get_queried_object_id() ) : '',
+		'og:url'          => get_permalink( get_queried_object_id() ),
+		'og:image'        => get_theme_file_uri( $image ),
+		'og:image:width'  => '1200',
+		'og:image:height' => '630',
+	);
+	foreach ( array_filter( $tags ) as $property => $value ) {
+		printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $property ), esc_attr( wp_strip_all_tags( $value ) ) );
+	}
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+}
+add_action( 'wp_head', 'dp_fullscreen_game_head', 5 );
+
+/** Klasa na <body>, da je cijela stranica tamna i prije nego što se igra učita. */
+function dp_fullscreen_game_body( $classes ) {
+	if ( is_page() && dp_fullscreen_game( get_queried_object() ) ) {
+		$classes[] = 'dp-ekran';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'dp_fullscreen_game_body' );
 
 /* -------------------------------------------------------------------------
  * Sitnice

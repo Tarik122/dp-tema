@@ -1253,6 +1253,28 @@ body:has(.dp-igre-hub, .dp-igra-page) {
 	--dp-tile: clamp(1.5rem, calc(68cqi / var(--dp-n, 5)), 3.75rem);
 }
 
+/* Slika u pikselima: oštre ivice i kad se smanji, i bez papirnog okvira. */
+.dp-igra-slika {
+	display: block;
+	image-rendering: pixelated;
+}
+
+.dp-igra-visual:has(.dp-igra-slika) {
+	background: #232663;
+}
+
+/* Igra preko cijelog ekrana (šablon "Igre: igra preko cijelog ekrana"). */
+html:has(body.dp-ekran),
+body.dp-ekran {
+	background: #0b1033;
+}
+
+body.dp-ekran :is(.wp-site-blocks, .dp-igra-ekran, .entry-content) {
+	margin: 0;
+	padding: 0;
+	max-width: none;
+}
+
 /* Naljepnica "Novo!". */
 .dp-igra-novo {
 	position: absolute;
@@ -2664,6 +2686,7 @@ nav.dp-nav {
 
 .dp-igre-tile .dp-igre-links .dp-igre-card {
 	position: relative;
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	gap: 0.45rem;
@@ -2705,6 +2728,32 @@ nav.dp-nav {
 .dp-igre-card .dp-tiles {
 	--dp-tile: clamp(1.1rem, calc(62cqi / var(--dp-n, 5)), 2.1rem);
 	margin: 0.25rem 0 0.35rem;
+}
+
+.dp-igre-tile .dp-igre-card .dp-igra-slika {
+	width: calc(100% + 2.2rem);
+	max-width: none;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	margin: -1.1rem -1.1rem 0.4rem;
+	border-bottom: 2px solid var(--dp-ink);
+	border-radius: 4px 4px 0 0;
+	object-fit: cover;
+	object-position: 50% 40%;
+}
+
+/* Kad neka igra ima sliku, i pločice dobiju isto toliko mjesta, da su kartice jednake. */
+.dp-igre-tile .dp-igre-links:has(.dp-igra-slika) .dp-igre-card .dp-tiles {
+	--dp-tile: clamp(1.5rem, calc(66cqi / var(--dp-n, 5)), 3rem);
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	width: calc(100% + 2.2rem);
+	aspect-ratio: 16 / 9;
+	margin: -1.1rem -1.1rem 0.4rem;
+	border-bottom: 2px solid var(--dp-ink);
+	border-radius: 4px 4px 0 0;
+	background: color-mix(in srgb, var(--wp--preset--color--plava-chip) 12%, #fff);
 }
 
 .dp-igre-card-name {

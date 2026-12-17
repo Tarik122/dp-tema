@@ -100,11 +100,23 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 
 Nakon ažuriranja dodatka (`dp-igre.zip`, **Zamijeni postojeći**) u administraciji pod **Riječ dana → Statistika** piše koliko je ljudi danas i zadnjih 14 dana igralo Riječ dana i Neopravdane, i prijavljenih i onih bez prijave (počelo / završilo). Isti brojevi za danas su i u kutiji **Igre: igrači danas** na Nadzornoj ploči. Brojanje počinje od dana ažuriranja. Gost koji obriše podatke preglednika ili igra na drugom uređaju broji se ponovo, pa su brojevi za goste približni.
 
-**Neopravdani 3.1.0: igra preko cijelog ekrana i nova pitanja**
+**Neopravdani u pikselima: dodatak DP igre 3.1.1 i tema 3.6.0**
 
-1. **Dodaci → Dodaj novi → Otpremi dodatak**, odaberite `dp-igre.zip`, pa **Zamijeni postojeći**.
-2. Ako sajt koristi keširanje (LiteSpeed i sl.), ispraznite keš.
-3. Otvorite igru. Od tog trenutka teče novih 14 dana pitanja; poslije toga se ponavljaju, pa igra nikad nije prazna.
+Ažurirajte oboje, istim redom:
+
+1. **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**.
+2. **Izgled → Teme → Dodaj novu → Otpremi temu** → `druga-perspektiva.zip` → **Zamijeni postojeću**.
+3. Nije obavezno: `dp-postavke.zip` (1.1.2) na isti način kao dodatak. Dodaje samo link do odgovora za Neopravdane.
+4. Ako sajt koristi keširanje (LiteSpeed i sl.), ispraznite keš.
+5. Otvorite `/igre/neopravdani/`. Od tog trenutka teče novih 14 dana pitanja; poslije toga se ponavljaju, pa igra nikad nije prazna.
+
+Šta tema sada radi sama, čim je na stranici kratki kod `[dp_neopravdani]`:
+
+- stranica koristi šablon **Igre: igra preko cijelog ekrana** (bez zaglavlja i podnožja), i ako je ranije bio odabran **Igre: jedna igra**;
+- kartica na `/igre`, u plavoj traci na naslovnici i pod **Još igara** ima sliku iz igre, od decembra do februara sa snijegom. Ako želite drugu sliku na `/igre`, postavite **Istaknutu sliku**;
+- kad neko podijeli link (WhatsApp, Viber, Instagram poruke), pojavi se slika igre. Ako imate SEO dodatak (Yoast, Rank Math…), to ostaje njemu, pa sliku postavite tamo (`assets/images/podijeli-neopravdani.png` u temi).
+
+Predlog za **Izvod** stranice Neopravdani (piše na kartici): *Pet pitanja, 30 sekundi i tramvaj 3. Stigni u klupu prije zvona.*
 
 Ko je taj dan već igrao staru verziju, može odigrati i novu. Nizovi i ljestvice ostaju.
 
@@ -118,11 +130,9 @@ Pod **Riječ dana → Neopravdani** piše šta su igrači upisali, a nije na lis
 
 | Naslov | Kratki kod | Izvod (za karticu) |
 |---|---|---|
-| Neopravdani | `[dp_neopravdani]` | Tramvajem 3 od Ilidže do Druge gimnazije, prije zvona u 8:00. |
+| Neopravdani | `[dp_neopravdani]` | Pet pitanja, 30 sekundi i tramvaj 3. Stigni u klupu prije zvona. |
 
-Roditeljska stranica je **Igre**, šablon **Igre: jedna igra**. Igra #1 je dan kad ste ažurirali dodatak. Pitanja se pišu u `tools/neopravdani/pitanja/`, a `tools/neopravdani/build.py` ih pripremi za dodatak. Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi.
-
-Ažurirajte i temu (`druga-perspektiva.zip`, verzija 3.5.3): naslov od pločica sada stane i kad je naziv igre dug kao „Neopravdani“.
+Roditeljska stranica je **Igre**, a šablon tema odabere sama. Igra #1 je dan kad ste ažurirali dodatak. Pitanja se pišu u `tools/neopravdani/pitanja/`, a `tools/neopravdani/build.py` ih pripremi za dodatak. Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi.
 
 **Redoslijed i boje:** igre idu redom kojim su objavljene, pa nova igra ide na kraj. Kartice su redom plava, narandžasta, zelena i crna. Za drugi redoslijed koristite polje **Redoslijed** (Order) u postavkama stranice: manji broj ide prvi.
 

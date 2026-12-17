@@ -576,6 +576,11 @@
 			]
 		},
 		{
+			"name": "page-igra-ekran",
+			"title": "Igre: igra preko cijelog ekrana",
+			"postTypes": ["page"]
+		},
+		{
 			"name": "page-no-title",
 			"title": "Stranica bez naslova",
 			"postTypes": [

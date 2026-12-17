@@ -227,7 +227,7 @@ function dpp_admin_tab_opcije() {
 	echo '<li><strong>Meni i logo:</strong> <a href="' . esc_url( admin_url( 'site-editor.php' ) ) . '">Izgled → Editor</a> → Zaglavlje.</li>';
 	echo '<li><strong>Izvodi (sažeci) članaka:</strong> u samom članku, desna kolona → Izvod.</li>';
 	if ( dpp_plugin_active( 'dp-igre' ) ) {
-		echo '<li><strong>Igre (Riječ dana, Neopravdani):</strong> <a href="' . esc_url( admin_url( 'admin.php?page=dpig' ) ) . '">Riječ dana</a>.</li>';
+		echo '<li><strong>Igre (Riječ dana, Neopravdani):</strong> <a href="' . esc_url( admin_url( 'admin.php?page=dpig' ) ) . '">Riječ dana</a>. Odgovori koje igrači upisuju a nema ih na listi: <a href="' . esc_url( admin_url( 'admin.php?page=dpig&tab=neo' ) ) . '">Neopravdani</a>.</li>';
 	}
 	echo '</ul>';
 }
