@@ -2,18 +2,16 @@
 
 | Datoteka | Šta je |
 |---|---|
-| `neopravdani-story.mp4` | Story, 21 sekunda, sa zvukom (1080 × 1920) |
-| `neopravdani-story.png` | Ista završna slika bez pokreta |
+| `neopravdani-story.mp4` | Story, 6 sekundi, bez zvuka (1080 × 1920) |
+| `neopravdani-story.png` | Ista slika bez pokreta |
 | `story.html`, `render-story.mjs` | Izvor. Svijet crta ista datoteka koja crta igru |
 | `naslovna.html`, `render.mjs` | Slika za kartice na sajtu i za dijeljenje linka |
 
 ## Objava
 
-1. Objavite video kao story.
-2. Dodajte naljepnicu **Link** sa `https://drugaperspektiva.org/igre/neopravdani/` i stavite je na cestu, odmah ispod tramvaja. Naljepnica stoji cijelo vrijeme, a tu ništa važno ne prekriva.
-
-Pitanje „Navedi boju.“ je izmišljeno za video i nije u igri, da se ne otkrije nijedan odgovor.
+1. Objavite video ili sliku kao story. Pjesmu dodajte u Instagramu.
+2. Dodajte naljepnicu **Link** sa `https://drugaperspektiva.org/igre/neopravdani/` i stavite je preko plavog stikera. Nacrtani stiker se ne može dodirnuti.
 
 ## Izmjena
 
-Tekst i vremena su u `story.html`. Zatim iz korijena repozitorija: `node promo/neopravdani/render-story.mjs` (treba Playwright i ffmpeg).
+Tekst je u `story.html`. Zatim iz korijena repozitorija: `node promo/neopravdani/render-story.mjs` (treba Playwright i ffmpeg).

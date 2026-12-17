@@ -1,234 +1,50 @@
 <!DOCTYPE html>
 <html lang="bs">
 <meta charset="utf-8">
-<title>Neopravdani: Instagram story (video)</title>
-<!--
-Video za story, 1080 × 1920. Svijet crta ista datoteka koja crta igru. Svaki kadar je računat iz vremena, pa je snimak
-uvijek isti. Snima ga render-story.mjs. Za pregled u pregledniku: story.html?pusti
-Slova su veličine koja je umnožak od 27 px, jer tada padaju tačno na piksele.
--->
+<title>Neopravdani: Instagram story</title>
+<!-- 1080 × 1920. Svijet crta ista datoteka koja crta igru. Snima ga render-story.mjs. Pregled: story.html?pusti
+     Slova su umnožak od 27 px, jer tada padaju tačno na piksele. -->
 <style>
 @font-face { font-family: "Jersey 10"; src: url(../../dp-igre/assets/fonts/jersey-10-latin-400-normal.woff2); }
-@font-face { font-family: "Jersey 10"; src: url(../../dp-igre/assets/fonts/jersey-10-latin-ext-400-normal.woff2); unicode-range: U+0100-02BA; }
 @font-face { font-family: "Jersey 15"; src: url(../../dp-igre/assets/fonts/jersey-15-latin-400-normal.woff2); }
-@font-face { font-family: "Jersey 15"; src: url(../../dp-igre/assets/fonts/jersey-15-latin-ext-400-normal.woff2); unicode-range: U+0100-02BA; }
 * { box-sizing: border-box; margin: 0; }
-body { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b1033; color: #fff; font: 400 81px/1.02 "Jersey 15"; }
+body { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b1033; color: #fff; font: 400 135px/1 "Jersey 15"; text-align: center; }
 canvas { position: absolute; top: 0; left: 0; image-rendering: pixelated; }
-[hidden] { display: none !important; }
-
-/* Instagram prekriva gornjih 250 i donjih 300 px. */
-#hud { position: absolute; top: 250px; left: 64px; right: 64px; }
-#led { display: flex; justify-content: space-between; align-items: center; height: 120px; padding: 0 32px 6px; background: #141414; box-shadow: inset 0 0 0 6px #39406a; color: #ffa53f; }
-#sat { color: #ffe0a8; }
-#put { display: flex; gap: 5px; margin-top: 16px; padding: 10px; background: rgba(20, 26, 60, 0.85); }
-#put i { flex: 1; height: 22px; background: #39406a; }
-#put i.kasno { background: #8a5a24; } #put i.casu { background: #2f6f40; } #put i.cilj { background: #8a6d14; }
-#put i.da { background: #4f6bff; } #put i.kasno.da { background: #ee7f2d; } #put i.casu.da { background: #39d98a; }
-#put i.ja { background: #fff; box-shadow: 0 0 0 5px #fff; }
-
-.ploca { position: absolute; left: 64px; right: 64px; top: 446px; padding: 32px 44px 40px; background: #141a3c; box-shadow: 0 -10px 0 #4f6bff, 0 10px 0 #4f6bff, -10px 0 0 #4f6bff, 10px 0 0 #4f6bff; }
-.tajmer { display: flex; align-items: center; gap: 5px; }
-.tajmer i { flex: 1; height: 36px; background: #39d98a; }
-.tajmer i:nth-child(-n + 12) { background: #ffd35c; } .tajmer i:nth-child(-n + 5) { background: #ff5a4c; }
-.tajmer i.ne { background: #2c3466; }
-.tajmer b { width: 1.35em; font-weight: 400; text-align: right; }
-.pitanje { margin-top: 14px; font-size: 108px; line-height: 1; }
-.unos { height: 132px; margin-top: 26px; padding: 24px 32px 0; background: #fff; box-shadow: inset 0 10px 0 #c3cbe2, 0 0 0 10px #ee7f2d; color: #141414; }
-.kursor { display: inline-block; width: 9px; height: 66px; margin-left: 6px; background: #141414; vertical-align: -9px; }
-
-#odgovor { text-align: center; background: rgba(20, 26, 60, 0.96); box-shadow: none; padding: 26px 40px 34px; }
-#rijec { font-size: 162px; line-height: 0.95; transform-origin: 50% 60%; }
-.koraci { display: flex; justify-content: center; gap: 24px; margin: 24px 0 20px; }
-.koraci b { width: 168px; height: 130px; padding-top: 20px; box-shadow: inset 0 0 0 8px #4a5596; color: #6f7ab8; font-weight: 400; }
-.koraci b.da { box-shadow: none; color: #fff; }
-.koraci b:nth-child(1).da { background: #6f7cae; } .koraci b:nth-child(2).da { background: #3b57e8; } .koraci b:nth-child(3).da { background: #8a3fd1; } .koraci b:nth-child(4).da { background: #ffd35c; color: #141414; }
-#sud.t4 { color: #ffd35c; }
-
-#tekst { position: absolute; left: 64px; right: 64px; top: 452px; font-size: 135px; line-height: 0.98; text-shadow: 10px 10px 0 #141a3c; }
-#tekst p + p { margin-top: 34px; }
-#tekst.u-ploci { padding: 34px 44px 48px; background: rgba(20, 26, 60, 0.96); font-size: 108px; text-shadow: none; }
-#tekst .zuto { color: #ffd35c; }
-
-#kraj h1 { position: absolute; top: 384px; left: 0; right: 0; font: 400 189px/1 "Jersey 15"; text-align: center; text-shadow: 10px 10px 0 #ee7f2d, 20px 20px 0 #141a3c; }
-#kraj p { position: absolute; left: 0; right: 0; text-align: center; text-shadow: 8px 8px 0 #141a3c; }
-#kraj img { position: absolute; left: 50%; top: 250px; width: 150px; translate: -50% 0; }
-#bljesak { position: absolute; inset: 0; background: #fff; opacity: 0; }
+img { position: absolute; left: 50%; top: 250px; width: 150px; translate: -50% 0; }
+h1 { position: absolute; top: 384px; left: 0; right: 0; font: 400 189px/1 "Jersey 15"; text-shadow: 10px 10px 0 #ee7f2d, 20px 20px 0 #141a3c; }
+p { position: absolute; top: 622px; left: 0; right: 0; text-shadow: 10px 10px 0 #141a3c; }
+#stiker { position: absolute; left: 50%; top: 950px; padding: 16px 36px 26px; translate: -50% 0; background: #4f6bff; box-shadow: 0 0 0 10px #141a3c; font-size: 81px; white-space: nowrap; }
 </style>
 <body>
-<canvas id="c1"></canvas><canvas id="c2" hidden></canvas>
-<div id="hud"><div id="led"><span id="mjesto"></span><span id="sat"></span></div><div id="put"></div></div>
-<div class="ploca" id="panel" hidden><div class="tajmer"></div><p class="pitanje">Navedi boju.</p><p class="unos"><span id="slova"></span><span class="kursor"></span></p></div>
-<div class="ploca" id="odgovor" hidden><p id="rijec"></p><div class="koraci"><b>+1</b><b>+2</b><b>+3</b><b>+4</b></div><p id="sud"></p></div>
-<div id="tekst" hidden></div>
-<div id="kraj" hidden><h1>Neopravdani</h1><p id="kraj1" style="top:606px;font-size:108px">Pet pitanja svaki dan.<br>Stigni prije zvona.</p><p id="kraj2" style="top:850px;color:#ffd35c">drugaperspektiva.org/igre</p><img src="../../dp-objave/assets/logo-bijeli.png" alt=""></div>
-<div id="bljesak"></div>
+<canvas id="c"></canvas>
+<img src="../../dp-objave/assets/logo-bijeli.png" alt="">
+<h1>Neopravdani</h1>
+<p>Kao Krillion,<br>samo za DGS.</p>
+<div id="stiker">drugaperspektiva.org/igre</div>
 <script>
-// Sat i slučajni brojevi pod kontrolom, prije nego što se učita svijet igre.
-var PUSTI = location.search.indexOf('pusti') > 0, FPS = 30, T = 0, red = [], sjeme = 99;
-var pravi = window.requestAnimationFrame.bind(window);
+var FPS = 30, KRAJ = 6, T = 0, red = [], sjeme = 99;
 performance.now = function () { return T * 1000; };
 window.requestAnimationFrame = function (f) { red.push(f); return red.length; };
 Math.random = function () { sjeme = (sjeme * 16807) % 2147483647; return (sjeme & 0xfffffff) / 0x10000000; };
 </script>
 <script src="../../dp-igre/assets/neopravdani-svijet.js"></script>
 <script>
-var $ = function (id) { return document.getElementById(id); };
-var STANICE = ['Ilidža', 'Energoinvest', 'Stup', 'Avaz', 'Nedžarići', 'Alipašino polje', 'Alipašin most', 'Otoka', 'Čengić Vila', 'Dolac Malta', 'Socijalno', 'Pofalići', 'Univerzitet', 'Tehnička škola', 'Marijin Dvor', 'Sutjeska', 'Kapija', 'Ulaz', 'Hodnik', 'Stepenice', 'Učionica'];
-// Takt je 1,5 s (160 otkucaja u minuti), pa rezovi padaju na muziku.
-var B = 3, C = 10.5, D = 15, E = 17.25, KRAJ = 21;
-var P1 = B + 1.35, R = B + 3.15, P2 = B + 4.5; // prvi odgovor, nazad, drugi odgovor
-var PRAVILO = C - 0.9;
-var ZVUK = []; // [vrijeme, naziv, broj]
-function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-function dio(t, a, b) { return clamp((t - a) / (b - a)); }
-function glatko(f) { return f * f * (3 - 2 * f); }
-function koraci(f, n) { return Math.floor(f * n) / n; }
-function pokazi(id, da) { $(id).hidden = !da; }
-function udar(el, t, od, jako) { var f = koraci(dio(t, od, od + 0.2), 5); el.style.transform = 'scale(' + ((jako || 1.5) + (1 - (jako || 1.5)) * f) + ')'; el.style.opacity = t < od ? 0 : 1; }
-
-for (var i = 0; i < 21; i++) { var e = document.createElement('i'); e.className = i === 10 ? 'kasno' : i === 15 ? 'casu' : i === 20 ? 'cilj' : ''; $('put').appendChild(e); }
-var taj = document.querySelector('.tajmer'); for (i = 0; i < 30; i++) taj.appendChild(document.createElement('i')); taj.appendChild(document.createElement('b'));
-
-var w1, w2;
-function pozicija(t) {
-	if (t < P1 + 0.45) return 0;
-	if (t < R) return glatko(dio(t, P1 + 0.45, P1 + 1.25));
-	if (t < P2 + 0.4) return 1 - glatko(dio(t, R, R + 0.5));
-	if (t < C) return 4 * glatko(dio(t, P2 + 0.4, P2 + 1.9));
-	if (t < D) return 4 + 10 * (function (f) { return f < 0.12 ? f * f / 0.24 : f - 0.06; })(dio(t, C, D)) / 0.94;
-	return 15 + 4.25 * dio(t, D, E);
-}
-var proslo = 0;
-function scena(t) {
-	var kraj = t >= E;
-	pokazi('c1', !kraj); pokazi('c2', kraj); pokazi('hud', !kraj); pokazi('kraj', kraj); if (kraj) pokazi('tekst', false);
-	$('bljesak').style.opacity = t >= E - 1 / 60 ? 1 - koraci(dio(t, E, E + 0.35), 5) : 0;
-	if (kraj) {
-		var A2 = w2.A, f = dio(t, E, E + 1.5); f = 1 - Math.pow(1 - f, 3);
-		A2.tramX = w2.x(0) - 110 * (1 - f); A2.tramSpeed = f < 0.97 ? 1 - f : 0;
-		udar(document.querySelector('#kraj h1'), t, E, 2);
-		$('kraj1').style.opacity = t >= E + 0.75 ? 1 : 0; $('kraj2').style.opacity = t >= E + 1.5 ? 1 : 0;
-		return;
-	}
-	var A = w1.A, p = pozicija(t), v = Math.abs(p - proslo) * FPS; proslo = p;
-	A.pos = p; A.mode = t < D ? 'tram' : 'walk';
-	if (t < D) A.tramX = w1.x(p); else A.tramX = w1.x(14);
-	A.tramSpeed = t < D ? Math.min(1, v * 0.5) : 0; A.moving = t >= D;
-	A.step = t >= D ? (t - D) * 14 : 0;
-	A.shake = t > P2 + 0.8 && t < P2 + 1.5 ? 1 : 0;
-	// Kontrola: od polovine vožnje.
-	var k = dio(t, C + 1.5, D - 0.1);
-	A.inspector = t > C + 1.5 && t < D ? 0.2 + k * 0.78 : -1; A.bubbleAt = t < D ? 'i' : 'ja'; A.bubble = t >= D ? 'Trk!' : t > C + 2.25 ? 'Karte!' : '';
-	// Doba dana i sat.
-	var min = t < P1 + 0.45 ? 35 : t < R ? 39 : t < P2 + 0.4 ? 35 : t < C ? 39 : t < D ? 40 + Math.floor(19 * dio(t, C, D - 0.3)) : 59;
-	A.time = t < C ? (min - 35) / 25 * 0.5 + 0.02 * (t < R ? p : p / 4) : t < D ? 0.1 + 0.78 * dio(t, C, D) : 0.96;
-	$('mjesto').textContent = STANICE[Math.min(20, Math.round(p))]; $('sat').textContent = '7:' + min;
-	$('sat').style.color = t >= D && Math.floor(t * 8) % 2 ? '#ff6a5c' : '';
-	Array.prototype.forEach.call($('put').children, function (el, n) { el.classList.toggle('da', n < Math.round(p)); el.classList.toggle('ja', n === Math.round(p)); });
-
-	// Pitanje.
-	var drugi = t >= R, pit = (t >= B && t < P1) || (t >= R && t < P2);
-	pokazi('panel', pit);
-	if (pit) {
-		var od = drugi ? R + 0.35 : B + 0.45, rij = drugi ? 'ciklama' : 'plava';
-		$('slova').textContent = rij.slice(0, Math.max(0, Math.floor((t - od) / 0.1) + 1));
-		document.querySelector('.kursor').style.visibility = t < od ? 'visible' : 'hidden';
-		var ost = Math.ceil(30 - (t - (drugi ? R : B)) * 1);
-		Array.prototype.forEach.call(taj.querySelectorAll('i'), function (el, n) { el.className = n < ost ? '' : 'ne'; }); taj.querySelector('b').textContent = ost;
-		$('panel').style.translate = '0 ' + (drugi ? 0 : Math.round((1 - koraci(dio(t, B, B + 0.2), 6)) * -60)) + 'px';
-	}
-	// Dokle te odgovor nosi.
-	var odg = (t >= P1 && t < R) || (t >= P2 && t < PRAVILO);
-	pokazi('odgovor', odg);
-	if (odg) {
-		var t0 = drugi ? P2 : P1, n = drugi ? Math.min(4, 1 + Math.floor((t - t0 - 0.3) / 0.28)) : 1;
-		if (t < t0 + 0.3) n = 0;
-		$('rijec').textContent = drugi ? 'Ciklama' : 'Plava'; udar($('rijec'), t, t0, 1.8);
-		Array.prototype.forEach.call(document.querySelectorAll('.koraci b'), function (el, j) { el.className = j < n ? 'da' : ''; });
-		$('sud').textContent = n === 0 ? '…' : drugi ? ['', 'Čest?', 'Rijedak?', 'Baš rijedak?', 'Jako rijedak, +4'][n] : t < t0 + 0.75 ? 'Čest?' : 'Čest, +1';
-		$('sud').className = n === 4 ? 't4' : '';
-	}
-	// Tekst.
-	var x = $('tekst'), html = '';
-	x.className = t >= B ? 'u-ploci' : '';
-	if (t < B) html = '<p>Prvi čas je<br>u 8:00.</p>' + (t >= 1.125 ? '<p class="zuto">Ti si na Ilidži.</p>' : '');
-	else if (t >= PRAVILO && t < C + 1.75) html = '<p>Što rjeđi odgovor,<br><span class="zuto">to dalje odeš.</span></p>';
-	else if (t >= C + 1.75 && t < D) html = '<p>Razmišljaš predugo?<br>Stiže kontrola.</p>';
-	if (x.innerHTML !== html) x.innerHTML = html;
-	x.hidden = !html;
-}
+var w;
 function kadar(n) {
-	T = n / FPS + 0.0001; scena(n / FPS);
-	var sad = red; red = [];
-	sad.forEach(function (f) { f(T * 1000 + 1); });
+	var t = n / FPS, f = Math.min(1, t / 2); f = 1 - Math.pow(1 - f, 3);
+	T = t + 0.0001;
+	w.A.tramX = w.x(0) - 118 * (1 - f); w.A.tramSpeed = f < 0.98 ? 1 - f : 0;
+	// Stiker iskoči kad tramvaj stane.
+	var s = Math.min(1, Math.max(0, (t - 1.2) / 0.2));
+	document.getElementById('stiker').style.cssText = 'opacity:' + (t < 1.2 ? 0 : 1) + ';scale:' + (1.15 - Math.floor(s * 3) / 20);
+	var sad = red; red = []; sad.forEach(function (g) { g(T * 1000 + 1); });
+	if (!n) w.draw(); // prvi kadar svijet inače preskoči
 }
-
-/* ---------- zvuk: isti mali sintisajzer kao u igri ---------- */
-function zvuk() {
-	var rate = 44100, ctx = new OfflineAudioContext(2, rate * KRAJ, rate), glavni = ctx.createGain(), komp = ctx.createDynamicsCompressor();
-	glavni.gain.value = 3; glavni.connect(komp); komp.connect(ctx.destination);
-	function ton(t, freq, dur, o) {
-		o = o || {}; if (t >= KRAJ) return;
-		var os = ctx.createOscillator(), g = ctx.createGain();
-		os.type = o.type || 'square'; os.frequency.setValueAtTime(freq, t); if (o.to) os.frequency.exponentialRampToValueAtTime(o.to, t + dur);
-		g.gain.setValueAtTime(o.vol || 0.04, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-		os.connect(g); g.connect(glavni); os.start(t); os.stop(t + dur + 0.02);
-	}
-	var buf = ctx.createBuffer(1, rate, rate), d = buf.getChannelData(0); for (var i = 0; i < rate; i++) d[i] = Math.random() * 2 - 1;
-	function sum(t, dur, vol, hp) {
-		var s = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter(); s.buffer = buf; f.type = 'highpass'; f.frequency.value = hp || 6000;
-		g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(glavni); s.start(t); s.stop(t + dur);
-	}
-	function bub(t) { ton(t, 150, 0.16, { to: 42, type: 'sine', vol: 0.13 }); }
-	// Muzika. Takt = 1,5 s = 8 osmina.
-	var Am = [220, 261.63, 329.63], F = [174.61, 220, 261.63], Cd = [261.63, 329.63, 392], G = [196, 246.94, 293.66];
-	var O = 0.1875;
-	[Am, Am, Am, F, Cd, G, F, F, G, G].forEach(function (a, takt) {
-		var t0 = takt * 1.5;
-		for (var k = 0; k < 8; k++) {
-			var t = t0 + k * O;
-			if (t < C + 4.5) ton(t, a[0] / (k % 2 ? 1 : 2), 0.16, { type: 'triangle', vol: takt < 2 ? 0.045 : 0.06 });
-			if (takt >= 2) ton(t, a[[0, 1, 2, 1, 0, 2, 1, 2][k]] * 2, 0.13, { vol: 0.011 });
-			if (takt >= 2 && k % 2) sum(t, 0.04, 0.018);
-			if (takt >= 7) { ton(t + O / 2, a[(k + 1) % 3] * 4, 0.07, { vol: 0.007 }); if (k % 4 === 2) sum(t, 0.1, 0.035, 1800); }
-			if (takt >= 2 && k % 4 === 0) bub(t);
-		}
-	});
-	// Prvi kadar: sat otkucava.
-	for (i = 0; i < 4; i++) ton(i * 0.75, i % 2 ? 700 : 980, 0.04, { vol: 0.05 });
-	ton(1.125, 160, 0.2, { vol: 0.05 }); ton(1.125, 110, 0.3, { to: 45, vol: 0.09 });
-	ton(B - 0.45, 880, 0.12, { type: 'triangle', vol: 0.07 }); ton(B - 0.32, 660, 0.16, { type: 'triangle', vol: 0.07 });
-	// Tipkanje i odgovori.
-	for (i = 0; i < 5; i++) ton(B + 0.45 + i * 0.1, 420 + i * 12, 0.04, { vol: 0.035 });
-	for (i = 0; i < 7; i++) ton(R + 0.35 + i * 0.1, 420 + i * 12, 0.04, { vol: 0.035 });
-	ton(P1, 523, 0.08); ton(P1 + 0.08, 784, 0.14); ton(P1 + 0.3, 392, 0.16, { vol: 0.05 });
-	ton(R, 900, 0.45, { to: 180, type: 'sawtooth', vol: 0.03 });
-	ton(P2, 523, 0.08); ton(P2 + 0.08, 784, 0.14);
-	[392, 494, 587, 784].forEach(function (f, n) { ton(P2 + 0.3 + n * 0.28, f, 0.16, { vol: 0.05 }); ton(P2 + 0.3 + n * 0.28, f / 2, 0.2, { type: 'triangle', vol: 0.07 }); });
-	ton(P2 + 0.4, 220, 1.2, { to: 1400, type: 'sawtooth', vol: 0.016 });
-	[523, 659, 784, 1047].forEach(function (f, n) { ton(P2 + 1.5 + n * 0.09, f, 0.16); });
-	ton(C + 1.75, 160, 0.12, { vol: 0.05 }); ton(C + 1.84, 120, 0.16, { vol: 0.05 });
-	// Trk: samo koraci i sat.
-	for (i = 0; i < 12; i++) { var tt = D + i * O; sum(tt, 0.05, 0.05, 900); if (i % 2 === 0) ton(tt, i % 4 ? 700 : 980, 0.04, { vol: 0.06 }); ton(tt, 90 + i * 12, 0.18, { type: 'sawtooth', vol: 0.02 }); }
-	// Zvono, pa naslov.
-	for (i = 0; i < 12; i++) ton(E - 0.1 + i * 0.055, i % 2 ? 1250 : 1560, 0.06, { vol: 0.045 });
-	ton(E, 110, 0.3, { to: 45, vol: 0.12 }); bub(E);
-	[[0.75, 523], [0.9375, 659], [1.125, 784], [1.5, 1047], [1.6875, 784], [1.875, 1047], [2.25, 1319]].forEach(function (m, n, l) { ton(E + m[0], m[1], n === l.length - 1 ? 1.1 : 0.2, { vol: 0.035 }); });
-	[0.75, 1.5, 2.25].forEach(function (a, n) { bub(E + a); ton(E + a, [130.81, 98, 130.81][n], n === 2 ? 1.2 : 0.5, { type: 'triangle', vol: 0.08 }); });
-	return ctx.startRendering().then(function (b) {
-		var L = b.getChannelData(0), Q = b.getChannelData(1), out = new Int16Array(L.length * 2);
-		for (var i = 0; i < L.length; i++) { out[i * 2] = Math.max(-1, Math.min(1, L[i])) * 32767; out[i * 2 + 1] = Math.max(-1, Math.min(1, Q[i])) * 32767; }
-		var u = new Uint8Array(out.buffer), s = ''; for (i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
-		return btoa(s);
-	});
-}
-
-window.spremno = Promise.all(['18px "Jersey 10"', '18px "Jersey 15"'].map(function (f) { return document.fonts.load(f, 'Aašđ'); })).then(function () {
-	w1 = DPIG_SVIJET($('c1'), { stops: STANICE, snow: true, scale: 8 }); w2 = DPIG_SVIJET($('c2'), { stops: [], snow: true, scale: 8 });
-	[w1, w2].forEach(function (w) { w.start(); w.cover(216, true); w.resize(1080, 1920); });
-	w2.A.camX = w2.x(0) + 4; w2.A.time = 0.36; w2.A.mode = 'tram';
+window.spremno = Promise.all(['18px "Jersey 10"', '18px "Jersey 15"'].map(function (f) { return document.fonts.load(f); })).then(function () {
+	w = DPIG_SVIJET(document.getElementById('c'), { stops: [], snow: true, scale: 8 });
+	w.start(); w.cover(216, true); w.resize(1080, 1920);
+	w.A.camX = w.x(0) + 4; w.A.time = 0.36; w.A.mode = 'tram';
 	kadar(0);
-	if (PUSTI) { var n = 0; setInterval(function () { kadar(n++ % (KRAJ * FPS)); }, 1000 / FPS); }
+	if (/pusti/.test(location.search)) { var n = 0; setInterval(function () { kadar(n++ % (KRAJ * FPS)); }, 1000 / FPS); }
 });
 </script>
