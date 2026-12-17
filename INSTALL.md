@@ -100,6 +100,16 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 
 Nakon ažuriranja dodatka (`dp-igre.zip`, **Zamijeni postojeći**) u administraciji pod **Riječ dana → Statistika** piše koliko je ljudi danas i zadnjih 14 dana igralo Riječ dana i Neopravdane, i prijavljenih i onih bez prijave (počelo / završilo). Isti brojevi za danas su i u kutiji **Igre: igrači danas** na Nadzornoj ploči. Brojanje počinje od dana ažuriranja. Gost koji obriše podatke preglednika ili igra na drugom uređaju broji se ponovo, pa su brojevi za goste približni.
 
+**Neopravdani 3.0.0: igra preko cijelog ekrana i nova pitanja**
+
+1. **Dodaci → Dodaj novi → Otpremi dodatak**, odaberite `dp-igre.zip`, pa **Zamijeni postojeći**.
+2. Ako sajt koristi keširanje (LiteSpeed i sl.), ispraznite keš.
+3. Otvorite igru. Od tog trenutka teče novih 14 dana pitanja; poslije toga se ponavljaju, pa igra nikad nije prazna.
+
+Ko je taj dan već igrao staru verziju, može odigrati i novu. Nizovi i ljestvice ostaju.
+
+Pod **Riječ dana → Neopravdani** piše šta su igrači upisali, a nije na listi. Tačan odgovor se dodaje jednim klikom. Vrijedi pogledati svaki dan prvih sedmica.
+
 **Neopravdani (od verzije 2.0.0 dodatka DP igre): Kontekst i Ljestve su izbačeni**
 
 1. Ažurirajte dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**. Dodatak je sada mnogo manji (oko 0,5 MB), jer više nema rječnika za Kontekst.
@@ -110,7 +120,7 @@ Nakon ažuriranja dodatka (`dp-igre.zip`, **Zamijeni postojeći**) u administrac
 |---|---|---|
 | Neopravdani | `[dp_neopravdani]` | Tramvajem 3 od Ilidže do Druge gimnazije, prije zvona u 8:00. |
 
-Roditeljska stranica je **Igre**, šablon **Igre: jedna igra**. Igra #1 je dan kad ste ažurirali dodatak. Pitanja ima za 7 dana; kad ih ostane manje od sedam, na stranici **Riječ dana** u administraciji se pojavi upozorenje. Nova pitanja stižu kao nova verzija dodatka (`data/neopravdani/pitanja.json`, pravi ih `tools/neopravdani/build.py`). Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi.
+Roditeljska stranica je **Igre**, šablon **Igre: jedna igra**. Igra #1 je dan kad ste ažurirali dodatak. Pitanja se pišu u `tools/neopravdani/pitanja/`, a `tools/neopravdani/build.py` ih pripremi za dodatak. Prijava školskim mailom, ljestvice i nizovi rade isto kao u Riječi.
 
 Ažurirajte i temu (`druga-perspektiva.zip`, verzija 3.5.3): naslov od pločica sada stane i kad je naziv igre dug kao „Neopravdani“.
 

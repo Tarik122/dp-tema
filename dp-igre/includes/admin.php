@@ -13,6 +13,7 @@ add_action( 'admin_post_dpig_delete_day', 'dpig_admin_delete_day' );
 add_action( 'admin_post_dpig_save_words', 'dpig_admin_save_words' );
 add_action( 'admin_post_dpig_save_settings', 'dpig_admin_save_settings' );
 add_action( 'admin_post_dpig_player_action', 'dpig_admin_player_action' );
+add_action( 'admin_post_dpig_np_answers', 'dpig_admin_np_answers' );
 
 function dpig_admin_menu() {
 	add_menu_page( 'Riječ dana', 'Riječ dana', 'manage_options', 'dpig', 'dpig_admin_page', 'dashicons-games', 26 );
@@ -39,6 +40,7 @@ function dpig_admin_page() {
 	}
 	$tabs = array(
 		'stats'    => 'Statistika',
+		'neo'      => 'Neopravdani',
 		'schedule' => 'Raspored riječi',
 		'words'    => 'Liste riječi',
 		'players'  => 'Igrači',
@@ -51,8 +53,8 @@ function dpig_admin_page() {
 		echo '<div class="notice notice-warning"><p>Google prijava nije podešena. Otvori <a href="' . esc_url( dpig_admin_url( 'settings' ) ) . '">Postavke</a>. Do tada se može igrati samo anonimno.</p></div>';
 	}
 	$np_left = dpig_np_days_left();
-	if ( $np_left < 7 ) {
-		echo '<div class="notice notice-warning"><p><strong>Neopravdani:</strong> ' . ( $np_left ? 'pitanja ima još za ' . (int) $np_left . ' ' . ( 1 === $np_left ? 'dan' : 'dana' ) : 'pitanja su potrošena, igra danas pokazuje poruku „Danas nema vožnje“' ) . '. Nova pitanja dolaze s novom verzijom dodatka (datoteka <code>data/neopravdani/pitanja.json</code>).</p></div>';
+	if ( $np_left < 4 ) {
+		echo '<div class="notice notice-warning"><p><strong>Neopravdani:</strong> ' . ( $np_left ? 'novih pitanja ima još za ' . (int) $np_left . ' ' . ( 1 === $np_left ? 'dan' : 'dana' ) . ', poslije toga se ponavljaju' : 'nova pitanja su potrošena, pa se ponavljaju od početka' ) . '. Nova dolaze s novom verzijom dodatka.</p></div>';
 	}
 	if ( ! empty( $_GET['dpig_msg'] ) ) {
 		echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( wp_unslash( $_GET['dpig_msg'] ) ) . '</p></div>';
@@ -120,6 +122,86 @@ function dpig_admin_tab_stats() {
 	}
 	echo '</tr></tfoot></table>';
 	echo '<p class="description">Brojanje je počelo s verzijom 2.2.0 dodatka, pa za ranije dane nema podataka.</p>';
+}
+
+/* ---------- Neopravdani: odgovori kojih nema na listi ---------- */
+
+/** Sva pitanja kompleta: id => tekst. */
+function dpig_admin_np_questions() {
+	$out = array();
+	for ( $n = 1; $n <= (int) dpig_np_set()['dana']; $n++ ) {
+		foreach ( (array) dpig_np_day_file( $n ) as $q ) {
+			$out[ $q['id'] ] = $q['tekst'];
+		}
+	}
+	return $out;
+}
+
+function dpig_admin_tab_neo() {
+	$questions = dpig_admin_np_questions();
+	$miss      = (array) get_option( 'dpig_np_miss', array() );
+	$extra     = (array) get_option( 'dpig_np_extra', array() );
+	$left      = dpig_np_days_left();
+	echo '<p>Danas je igra #' . (int) dpig_np_number( dpig_today() ) . '. ' . ( $left ? 'Novih pitanja ima još za ' . (int) $left . ' dana (računajući danas), poslije se ponavljaju.' : 'Nova pitanja su potrošena, pa se ponavljaju.' ) . '</p>';
+	echo '<h2>Šta su igrači upisali, a nije na listi</h2>';
+	echo '<p>Ako je odgovor tačan, odaberi koliko stanica vrijedi i klikni <strong>Prihvati</strong>. Od tada ga igra priznaje. <strong>Sakrij</strong> ga trajno sklanja s ovog spiska. Ne pamti se ko je šta upisao.</p>';
+	$shown = 0;
+	foreach ( $questions as $qid => $text ) {
+		$rows = array_filter( (array) ( $miss[ $qid ] ?? array() ), function ( $r ) { return $r[1] > 0; } );
+		if ( ! $rows ) {
+			continue;
+		}
+		uasort( $rows, function ( $a, $b ) { return $b[1] <=> $a[1]; } );
+		$shown++;
+		echo '<h3>' . esc_html( $text ) . '</h3><table class="widefat striped" style="max-width:720px"><thead><tr><th>Upisano</th><th>Puta</th><th>Vrijedi</th><th></th></tr></thead><tbody>';
+		foreach ( array_slice( $rows, 0, 25, true ) as $key => $r ) {
+			$form = 'np-' . md5( $qid . $key );
+			echo '<tr><td><form id="' . esc_attr( $form ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="dpig_np_answers"><input type="hidden" name="q" value="' . esc_attr( $qid ) . '"><input type="hidden" name="key" value="' . esc_attr( $key ) . '">';
+			wp_nonce_field( 'dpig_np_answers', '_wpnonce', false );
+			echo '<input type="text" name="name" value="' . esc_attr( $r[0] ) . '" maxlength="60" aria-label="Kako će pisati u igri"></form></td><td>' . (int) $r[1] . '</td>';
+			echo '<td><select name="tier" form="' . esc_attr( $form ) . '" aria-label="Koliko stanica"><option value="1">1, čest</option><option value="2">2, manje čest</option><option value="3" selected>3, rijedak</option><option value="4">4, jako rijedak</option></select></td>';
+			echo '<td><button class="button button-primary" form="' . esc_attr( $form ) . '" name="do" value="accept">Prihvati</button> <button class="button" form="' . esc_attr( $form ) . '" name="do" value="hide">Sakrij</button></td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+	if ( ! $shown ) {
+		echo '<p><em>Još nema ništa. Spisak se puni čim neko upiše odgovor kojeg nema na listi.</em></p>';
+	}
+	$added = array_filter( $extra );
+	if ( $added ) {
+		echo '<h2>Naknadno prihvaćeno</h2><ul>';
+		foreach ( $added as $qid => $list ) {
+			echo '<li>' . esc_html( $questions[ $qid ] ?? $qid ) . ' <strong>' . esc_html( implode( ', ', array_column( $list, 0 ) ) ) . '</strong></li>';
+		}
+		echo '</ul>';
+	}
+}
+
+function dpig_admin_np_answers() {
+	dpig_admin_check( 'dpig_np_answers' );
+	$qid  = sanitize_text_field( wp_unslash( $_POST['q'] ?? '' ) );
+	$key  = sanitize_text_field( wp_unslash( $_POST['key'] ?? '' ) );
+	$name = trim( sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ) );
+	$tier = min( 4, max( 1, (int) ( $_POST['tier'] ?? 3 ) ) );
+	$miss = (array) get_option( 'dpig_np_miss', array() );
+	if ( ! isset( $miss[ $qid ][ $key ] ) ) {
+		wp_safe_redirect( dpig_admin_url( 'neo', 'Taj odgovor je već sređen.' ) );
+		exit;
+	}
+	if ( 'accept' === ( $_POST['do'] ?? '' ) && '' !== dpig_np_key( $name ) ) {
+		// Samo na kraj liste: započete igre pamte redni broj odgovora.
+		$extra           = (array) get_option( 'dpig_np_extra', array() );
+		$extra[ $qid ][] = array( $name, $tier );
+		update_option( 'dpig_np_extra', $extra, false );
+		unset( $miss[ $qid ][ $key ] );
+		$message = '„' . $name . '“ je sada tačan odgovor.';
+	} else {
+		$miss[ $qid ][ $key ][1] = -1;
+		$message                 = 'Sakriveno.';
+	}
+	update_option( 'dpig_np_miss', $miss, false );
+	wp_safe_redirect( dpig_admin_url( 'neo', $message ) );
+	exit;
 }
 
 /* Kutija na Nadzornoj ploči (prva stranica administracije). */
@@ -398,7 +480,7 @@ function dpig_admin_tab_settings() {
 		<?php submit_button(); ?>
 	</form>
 	<h2>Kako dodati igru na stranicu</h2>
-	<p>Napravi novu stranicu (npr. „Riječ dana” ili „Neopravdani” kao podstranicu stranice „Igre”) i u nju ubaci kratki kod <code>[dp_wordle]</code> ili <code>[dp_neopravdani]</code>. Neopravdani: danas je igra #<?php echo (int) dpig_np_number( dpig_today() ); ?>, a pitanja ima još za <?php echo (int) dpig_np_days_left(); ?> dana. Vrijeme promjene riječi se ravna po vremenskoj zoni iz <a href="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>">Postavke → Općenito</a> (trenutno: <?php echo esc_html( wp_timezone_string() ); ?>).</p>
+	<p>Napravi novu stranicu (npr. „Riječ dana” ili „Neopravdani” kao podstranicu stranice „Igre”) i u nju ubaci kratki kod <code>[dp_wordle]</code> ili <code>[dp_neopravdani]</code>. Neopravdani: danas je igra #<?php echo (int) dpig_np_number( dpig_today() ); ?>, a novih pitanja ima još za <?php echo (int) dpig_np_days_left(); ?> dana, poslije se ponavljaju. Vrijeme promjene riječi se ravna po vremenskoj zoni iz <a href="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>">Postavke → Općenito</a> (trenutno: <?php echo esc_html( wp_timezone_string() ); ?>).</p>
 	<?php
 }
 

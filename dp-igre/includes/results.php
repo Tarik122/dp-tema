@@ -253,7 +253,12 @@ function dpig_enqueue_game( $game, array $extra = array() ) {
 		wp_enqueue_script( 'dpig-google', 'https://accounts.google.com/gsi/client', array(), null, true );
 	}
 	wp_enqueue_script( 'dpig-core', DPIG_URL . 'assets/core.js', $deps, DPIG_VERSION, true );
-	wp_enqueue_script( 'dpig-' . $game, DPIG_URL . 'assets/' . $game . '.js', array( 'dpig-core' ), DPIG_VERSION, true );
+	$game_deps = array( 'dpig-core' );
+	if ( is_readable( DPIG_DIR . 'assets/' . $game . '-svijet.js' ) ) {
+		wp_enqueue_script( 'dpig-' . $game . '-svijet', DPIG_URL . 'assets/' . $game . '-svijet.js', array(), DPIG_VERSION, true );
+		$game_deps[] = 'dpig-' . $game . '-svijet';
+	}
+	wp_enqueue_script( 'dpig-' . $game, DPIG_URL . 'assets/' . $game . '.js', $game_deps, DPIG_VERSION, true );
 	wp_localize_script(
 		'dpig-core',
 		'DPIG_CONFIG',

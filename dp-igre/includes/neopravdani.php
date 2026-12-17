@@ -5,8 +5,10 @@
  * Drugoj gimnaziji. Bez odgovora te izbaci kontrola, pa sljedeći odgovor
  * vrijedi stanicu manje.
  *
- * Pitanja su u data/neopravdani/pitanja.json (tools/neopravdani/build.py).
+ * Pitanja su u data/neopravdani/dan-XX.json (pravi ih tools/neopravdani/build.py).
  * Odgovori nikad ne idu u preglednik prije kraja igre, a vrijeme mjeri server.
+ * Komplet pitanja kreće od prvog dana na dan kad ga neko prvi put otvori, a kad
+ * se potroši, počinje ispočetka. Igra zato nikad ne ostane bez pitanja.
  *
  * Prijavljeni igrač: stanje igre je u tabeli dpig_results.
  * Gost: stanje je u potpisanom tokenu koji čuva preglednik.
@@ -45,13 +47,25 @@ function dpig_np_stops_at() {
 
 /* ---------- Pitanja ---------- */
 
-function dpig_np_data() {
-	static $data = null;
-	if ( null === $data ) {
-		$data = json_decode( (string) file_get_contents( DPIG_DIR . 'data/neopravdani/pitanja.json' ), true );
-		$data = is_array( $data ) ? $data : array( 'dani' => array() );
+/** Koji je komplet pitanja u dodatku i koliko dana ima. */
+function dpig_np_set() {
+	static $set = null;
+	if ( null === $set ) {
+		$set = json_decode( (string) file_get_contents( DPIG_DIR . 'data/neopravdani/komplet.json' ), true );
+		$set = is_array( $set ) ? $set : array( 'komplet' => '', 'dana' => 0 );
 	}
-	return $data;
+	return $set;
+}
+
+/** Datum od kojeg teče trenutni komplet. Novi komplet kreće od danas. */
+function dpig_np_set_start() {
+	$set  = dpig_np_set();
+	$seen = get_option( 'dpig_np_set' );
+	if ( ! is_array( $seen ) || ( $seen['komplet'] ?? '' ) !== $set['komplet'] ) {
+		$seen = array( 'komplet' => $set['komplet'], 'od' => dpig_today() );
+		update_option( 'dpig_np_set', $seen );
+	}
+	return $seen['od'];
 }
 
 /** Broj igre za datum (#1 je prvi dan kad je igra postavljena). */
@@ -59,16 +73,42 @@ function dpig_np_number( $date ) {
 	return dpig_day_number( 'dpig_np_start', $date );
 }
 
-/** Pet pitanja za datum, ili null kad su pitanja potrošena. */
-function dpig_np_day( $date ) {
-	$days = dpig_np_data()['dani'];
-	$n    = dpig_np_number( $date );
-	return ( $n >= 1 && isset( $days[ $n - 1 ] ) ) ? $days[ $n - 1 ]['pitanja'] : null;
+/** Koji je dan kompleta na redu, od 0. Poslije zadnjeg opet prvi. */
+function dpig_np_day_index( $date ) {
+	$count = (int) dpig_np_set()['dana'];
+	$diff  = (int) ( new DateTimeImmutable( dpig_np_set_start() ) )->diff( new DateTimeImmutable( $date ) )->format( '%r%a' );
+	return $count > 0 ? ( ( $diff % $count ) + $count ) % $count : 0;
 }
 
-/** Koliko dana s pitanjima je ostalo, računajući i današnji. */
+/** Pet pitanja za datum, s odgovorima koje je urednik naknadno prihvatio. */
+function dpig_np_day( $date ) {
+	if ( ! dpig_np_set()['dana'] ) {
+		return null;
+	}
+	$day = dpig_np_day_file( dpig_np_day_index( $date ) + 1 );
+	if ( ! $day ) {
+		return null;
+	}
+	$extra = get_option( 'dpig_np_extra', array() );
+	foreach ( $day as &$q ) {
+		foreach ( (array) ( $extra[ $q['id'] ] ?? array() ) as $a ) {
+			$q['odgovori'][] = array( 'n' => $a[0], 'b' => (int) $a[1], 'k' => array( dpig_np_key( $a[0] ) ) );
+		}
+	}
+	unset( $q );
+	return $day;
+}
+
+function dpig_np_day_file( $n ) {
+	$file = DPIG_DIR . sprintf( 'data/neopravdani/dan-%02d.json', $n );
+	$day  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
+	return is_array( $day ) ? $day : null;
+}
+
+/** Koliko je dana s novim pitanjima ostalo, računajući i današnji. Poslije toga se ponavljaju. */
 function dpig_np_days_left() {
-	return max( 0, count( dpig_np_data()['dani'] ) - dpig_np_number( dpig_today() ) + 1 );
+	$diff = (int) ( new DateTimeImmutable( dpig_np_set_start() ) )->diff( new DateTimeImmutable( dpig_today() ) )->format( '%r%a' );
+	return max( 0, (int) dpig_np_set()['dana'] - $diff );
 }
 
 /* ---------- Poređenje odgovora ---------- */
@@ -76,20 +116,19 @@ function dpig_np_days_left() {
 /** Mala slova, bez interpunkcije i razmaka, č/ć = c, š = s, ž = z, đ = dj = d. Isto kao key() u build.py. */
 function dpig_np_key( $text ) {
 	$t = mb_strtolower( (string) $text, 'UTF-8' );
-	$t = str_replace( array( '’', "'", '`' ), '', $t );
-	$t = preg_replace( '/[^\p{L}\p{N}]+/u', '', $t );
 	$t = str_replace( 'dj', 'd', $t );
+	// Prije remove_accents(): ona na nekim jezicima sajta đ pretvara u dj.
+	$t = strtr( $t, array( 'đ' => 'd', 'ö' => 'o', 'ü' => 'u', 'ä' => 'a', 'ø' => 'o', 'ı' => 'i', 'ß' => '' ) );
 	$t = remove_accents( $t );
-	return strtolower( preg_replace( '/[^a-z0-9]/i', '', $t ) );
+	return preg_replace( '/[^a-z0-9]/', '', strtolower( $t ) );
 }
 
 /** Ključ => indeks odgovora, za jedno pitanje. */
 function dpig_np_index( array $q ) {
 	$map = array();
 	foreach ( $q['odgovori'] as $i => $a ) {
-		foreach ( array_merge( array( $a['naziv'] ), $a['oblici'] ) as $form ) {
-			$k = dpig_np_key( $form );
-			if ( '' !== $k && ! isset( $map[ $k ] ) ) {
+		foreach ( $a['k'] as $k ) {
+			if ( ! isset( $map[ $k ] ) ) {
 				$map[ $k ] = $i;
 			}
 		}
@@ -97,48 +136,112 @@ function dpig_np_index( array $q ) {
 	return $map;
 }
 
+/** Koliko se dvije riječi razlikuju; dva zamijenjena susjedna slova su jedna greška. */
+function dpig_np_distance( $a, $b ) {
+	$d = levenshtein( $a, $b );
+	if ( 2 === $d && strlen( $a ) === strlen( $b ) ) {
+		$i = strspn( $a ^ $b, "\0" );
+		if ( substr( $a, 0, $i ) . $a[ $i + 1 ] . $a[ $i ] . substr( $a, $i + 2 ) === $b ) {
+			return 1;
+		}
+	}
+	return $d;
+}
+
 /**
- * Provjeri unos.
+ * Provjeri unos. Sitna greška u kucanju se priznaje kad je jasno na šta se
+ * misli (jedno slovo, ili dva u riječima od bar deset slova).
  *
- * @return array [ 'ok', indeks ] | [ 'no', poruka ]
+ * @return array [ 'ok', indeks ] | [ 'no', poruka, promašaj ]
  */
 function dpig_np_check( array $q, $text ) {
 	$k = dpig_np_key( $text );
 	if ( '' === $k ) {
-		return array( 'no', 'Upiši odgovor.' );
+		return array( 'no', 'Upiši odgovor.', false );
 	}
 	$map = dpig_np_index( $q );
 	if ( isset( $map[ $k ] ) ) {
 		return array( 'ok', $map[ $k ] );
 	}
-	foreach ( $q['ne_prihvata_se'] ?? array() as $r ) {
-		foreach ( array_merge( array( $r['unos'] ), $r['oblici'] ?? array() ) as $form ) {
-			if ( dpig_np_key( $form ) === $k ) {
-				return array( 'no', $r['razlog'] );
+	if ( empty( $q['rjecnik'] ) ) {
+		// „FK Sarajevo“, „Crnu Goru“: skraćenica ispred kluba i akuzativ.
+		$plain = preg_replace( '/^(fk|fc|nk|afc|hsk|the)\s+/iu', '', trim( $text ) );
+		foreach ( array( $plain, preg_replace( '/u(?=\s|$)/u', 'a', mb_strtolower( $plain, 'UTF-8' ) ) ) as $try ) {
+			if ( isset( $map[ dpig_np_key( $try ) ] ) ) {
+				return array( 'ok', $map[ dpig_np_key( $try ) ] );
 			}
 		}
+	}
+	foreach ( $q['ne'] as $r ) {
+		if ( in_array( $k, $r['k'], true ) ) {
+			return array( 'no', $r['razlog'], false );
+		}
+	}
+	// Kad pitanje traži određena slova, svako slovo je bitno.
+	if ( ! empty( $q['rjecnik'] ) ) {
+		return array( 'no', 'Nema te riječi u rječniku ili ne odgovara pitanju.', true );
 	}
 	$len = strlen( $k );
 	if ( $len >= 5 ) {
-		$max = $len >= 9 ? 2 : 1;
-		foreach ( array_keys( $map ) as $answer ) {
-			if ( abs( strlen( $answer ) - $len ) <= $max && levenshtein( $k, (string) $answer ) <= $max ) {
-				return array( 'no', 'Blizu si. Provjeri pravopis.' );
+		$max  = $len >= 10 ? 2 : 1;
+		$best = $max + 1;
+		$hits = array();
+		foreach ( $map as $answer => $i ) {
+			$answer = (string) $answer;
+			if ( $answer[0] !== $k[0] || strlen( $answer ) < 4 || abs( strlen( $answer ) - $len ) > 1 ) {
+				continue;
+			}
+			$d = dpig_np_distance( $k, $answer );
+			if ( $d < $best ) {
+				$best = $d;
+				$hits = array( $i => true );
+			} elseif ( $d === $best && $d <= $max ) {
+				$hits[ $i ] = true;
 			}
 		}
+		if ( 1 === count( $hits ) ) {
+			return array( 'ok', array_key_first( $hits ) );
+		}
+		if ( $hits ) {
+			return array( 'no', 'Blizu si. Provjeri pravopis.', false );
+		}
 	}
-	return array( 'no', 'Nije na listi.' );
+	return array( 'no', 'Nije na listi. Probaj drugi.', true );
+}
+
+/**
+ * Zapamti odgovor koji nije na listi, da ga urednik može naknadno prihvatiti
+ * (Riječ dana → Neopravdani). Pamti se samo tekst i broj, ne i ko ga je upisao.
+ */
+function dpig_np_log_miss( $qid, $text ) {
+	$all = get_option( 'dpig_np_miss', array() );
+	$all = is_array( $all ) ? $all : array();
+	$key = dpig_np_key( $text );
+	$row = $all[ $qid ][ $key ] ?? null;
+	if ( $row && $row[1] < 0 ) {
+		return; // Urednik ga je sakrio.
+	}
+	if ( ! $row && count( $all[ $qid ] ?? array() ) >= 300 ) {
+		return;
+	}
+	$all[ $qid ][ $key ] = array( $row ? $row[0] : mb_substr( trim( $text ), 0, 60 ), ( $row ? $row[1] : 0 ) + 1 );
+	update_option( 'dpig_np_miss', $all, false );
 }
 
 /* ---------- Stanje igre ---------- */
 
 /**
- * Stanje: d datum, i broj zatvorenih pitanja, o otvoreno pitanje (0/1),
+ * Stanje: v komplet pitanja, d datum, i broj zatvorenih pitanja, o otvoreno pitanje (0/1),
  * t kad je otvoreno, a [[indeks odgovora ili -1, koraci, kazna], …],
  * k izbačen iz tramvaja (0/1), p stanica, s potrošene sekunde.
  */
 function dpig_np_new_state( $date ) {
-	return array( 'd' => $date, 'i' => 0, 'o' => 0, 't' => 0, 'a' => array(), 'k' => 0, 'p' => 0, 's' => 0 );
+	return array( 'v' => dpig_np_set()['komplet'], 'd' => $date, 'i' => 0, 'o' => 0, 't' => 0, 'a' => array(), 'k' => 0, 'p' => 0, 's' => 0 );
+}
+
+/** Igra započeta na starim pitanjima (dan kad je dodatak ažuriran) počinje ispočetka. */
+function dpig_np_current( $st ) {
+	return is_array( $st ) && isset( $st['i'] ) && ( $st['v'] ?? '' ) === dpig_np_set()['komplet'];
 }
 
 function dpig_np_finished( array $st ) {
@@ -168,14 +271,14 @@ function dpig_np_from_token( $token, $date ) {
 		return null;
 	}
 	$st = json_decode( (string) base64_decode( strtr( $parts[0], '-_', '+/' ) ), true );
-	return ( is_array( $st ) && ( $st['d'] ?? '' ) === $date ) ? $st : null;
+	return ( dpig_np_current( $st ) && ( $st['d'] ?? '' ) === $date ) ? $st : null;
 }
 
 /** Stanje za današnji dan: iz baze (prijavljeni) ili iz tokena (gost). */
 function dpig_np_load( $player, $date, $token ) {
 	if ( $player ) {
 		$row = dpig_result_get( $player['id'], DPIG_NP_GAME, $date );
-		if ( $row && isset( $row['data']['i'] ) ) {
+		if ( $row && dpig_np_current( $row['data'] ) ) {
 			return $row['data'];
 		}
 		// Igrao kao gost pa se prijavio: današnja igra ide na račun.
@@ -207,7 +310,7 @@ function dpig_np_close( array $st, array $q, $index ) {
 		$steps   = 0;
 		$st['k'] = 1;
 	} else {
-		$steps = (int) $q['odgovori'][ $index ]['bodovi'];
+		$steps = (int) $q['odgovori'][ $index ]['b'];
 		if ( $st['k'] ) {
 			$penalty = 1;
 			$steps   = max( 0, $steps - 1 );
@@ -222,13 +325,37 @@ function dpig_np_close( array $st, array $q, $index ) {
 	$st['o'] = 0;
 	if ( dpig_np_finished( $st ) ) {
 		dpig_count_play( DPIG_NP_GAME, $st['d'], 'finished' );
+		dpig_np_count_ending( $st );
 	}
 	return $st;
 }
 
+/** Brojači za dan. Novi komplet pitanja ima svoje, da se stari brojevi ne pomiješaju. */
+function dpig_np_counts_key( $date ) {
+	return 'dpig_np_cnt_' . $date . '_' . dpig_np_set()['komplet'];
+}
+
+/** Gdje su današnje vožnje završile: stanica => broj igrača (u istoj opciji, ključ „s:stanica“). */
+function dpig_np_count_ending( array $st ) {
+	dpig_np_count( $st['d'], 's', (int) $st['p'] );
+}
+
+/** Koliki postotak današnjih igrača je stigao manje daleko, ili null dok ih nema bar pet. */
+function dpig_np_better_than( $date, $position ) {
+	$all  = 0;
+	$less = 0;
+	foreach ( (array) get_option( dpig_np_counts_key( $date ), array() ) as $slot => $n ) {
+		if ( 0 === strpos( (string) $slot, 's:' ) ) {
+			$all  += $n;
+			$less += (int) substr( $slot, 2 ) < $position ? $n : 0;
+		}
+	}
+	return $all > 5 ? (int) round( 100 * $less / ( $all - 1 ) ) : null;
+}
+
 /** Koliko je igrača dalo koji odgovor (svi igrači, i gosti). */
 function dpig_np_count( $date, $q, $index ) {
-	$key            = 'dpig_np_cnt_' . $date;
+	$key            = dpig_np_counts_key( $date );
 	$counts         = get_option( $key, array() );
 	$counts         = is_array( $counts ) ? $counts : array();
 	$slot           = $q . ':' . $index;
@@ -238,12 +365,14 @@ function dpig_np_count( $date, $q, $index ) {
 
 /* ---------- Odgovori serveru ---------- */
 
-function dpig_np_public_answer( array $q, array $a ) {
+function dpig_np_public_answer( array $q, array $a, $same ) {
+	$hit = $a[0] >= 0 ? ( $q['odgovori'][ $a[0] ] ?? null ) : null;
 	return array(
-		'name'    => $a[0] >= 0 ? $q['odgovori'][ $a[0] ]['naziv'] : null,
-		'tier'    => $a[0] >= 0 ? (int) $q['odgovori'][ $a[0] ]['bodovi'] : 0,
+		'name'    => $hit ? $hit['n'] : null,
+		'tier'    => $hit ? (int) $hit['b'] : 0,
 		'steps'   => (int) $a[1],
 		'penalty' => (bool) $a[2],
+		'same'    => $hit ? max( 0, (int) $same - 1 ) : 0, // Koliko je drugih dalo isti odgovor.
 	);
 }
 
@@ -257,17 +386,19 @@ function dpig_np_payload( array $st, array $day, $player ) {
 		'answers'  => array(),
 		'finished' => dpig_np_finished( $st ),
 	);
+	$counts = $st['a'] ? get_option( dpig_np_counts_key( $st['d'] ), array() ) : array();
 	foreach ( $st['a'] as $i => $a ) {
-		$out['answers'][] = array( 'question' => $day[ $i ]['tekst'] ) + dpig_np_public_answer( $day[ $i ], $a );
+		$out['answers'][] = array( 'question' => $day[ $i ]['tekst'] ) + dpig_np_public_answer( $day[ $i ], $a, $counts[ $i . ':' . $a[0] ] ?? 1 );
 	}
 	if ( $st['o'] && ! $out['finished'] ) {
 		$q                 = $day[ $st['i'] ];
-		$out['question']   = array( 'text' => $q['tekst'], 'note' => $q['pojasnjenje'] );
+		$out['question']   = array( 'text' => $q['tekst'], 'note' => $q['napomena'] );
 		$out['remaining']  = max( 0, (int) $st['t'] + DPIG_NP_SECONDS - time() );
 	}
 	if ( $out['finished'] ) {
 		$out['ending'] = dpig_np_ending( $st['p'] );
 		$out['review'] = dpig_np_review( $st['d'], $day );
+		$out['better'] = dpig_np_better_than( $st['d'], $st['p'] );
 	}
 	if ( ! $player ) {
 		$out['token'] = dpig_np_token( $st );
@@ -275,19 +406,26 @@ function dpig_np_payload( array $st, array $day, $player ) {
 	return $out;
 }
 
-/** Svi odgovori za svako pitanje, po rijetkosti, s brojem igrača. */
+/**
+ * Odgovori za svako pitanje, po rijetkosti: [ ukupno, [ [naziv, broj igrača], … ] ].
+ * Najviše 80 po nivou: prvo oni koje je danas neko dao, pa poznatiji.
+ */
 function dpig_np_review( $date, array $day ) {
-	$counts = get_option( 'dpig_np_cnt_' . $date, array() );
+	$counts = get_option( dpig_np_counts_key( $date ), array() );
 	$review = array();
 	foreach ( $day as $qi => $q ) {
 		$tiers = array( 1 => array(), 2 => array(), 3 => array(), 4 => array() );
 		foreach ( $q['odgovori'] as $ai => $a ) {
-			$tiers[ (int) $a['bodovi'] ][] = array( $a['naziv'], (int) ( $counts[ $qi . ':' . $ai ] ?? 0 ) );
+			$tiers[ (int) $a['b'] ][] = array( $a['n'], (int) ( $counts[ $qi . ':' . $ai ] ?? 0 ) );
 		}
-		$review[] = array(
-			'text'  => $q['tekst'],
-			'tiers' => array_values( $tiers ),
-		);
+		$out = array();
+		foreach ( $tiers as $list ) {
+			$given = array_filter( $list, function ( $x ) { return $x[1] > 0; } );
+			$rest  = array_filter( $list, function ( $x ) { return 0 === $x[1]; } );
+			usort( $given, function ( $a, $b ) { return $b[1] <=> $a[1]; } );
+			$out[] = array( count( $list ), array_slice( array_merge( $given, $rest ), 0, 80 ) );
+		}
+		$review[] = array( 'text' => $q['tekst'], 'tiers' => $out );
 	}
 	return $review;
 }
@@ -425,8 +563,13 @@ function dpig_rest_np_answer( WP_REST_Request $request ) {
 		dpig_np_save( $player, $st );
 		return dpig_response( array( 'result' => 'late', 'game' => dpig_np_payload( $st, $day, $player ), 'player' => dpig_np_player_payload( $player ) ) );
 	}
-	list( $verdict, $value ) = dpig_np_check( $q, mb_substr( (string) $request->get_param( 'text' ), 0, 80 ) );
-	if ( 'no' === $verdict ) {
+	$text   = mb_substr( sanitize_text_field( (string) $request->get_param( 'text' ) ), 0, 80 );
+	$check  = dpig_np_check( $q, $text );
+	$value  = $check[1];
+	if ( 'no' === $check[0] ) {
+		if ( $check[2] ) {
+			dpig_np_log_miss( $q['id'], $text );
+		}
 		return dpig_response( array( 'result' => 'no', 'message' => $value ) );
 	}
 	$st = dpig_np_close( $st, $q, $value );
@@ -462,6 +605,12 @@ add_action(
 	}
 );
 
+/** Kuda vodi izlaz iz igre: na roditeljsku stranicu („Igre“), ili na početnu. */
+function dpig_np_home_url() {
+	$parent = wp_get_post_parent_id( get_the_ID() );
+	return $parent ? get_permalink( $parent ) : home_url( '/' );
+}
+
 add_shortcode(
 	'dp_neopravdani',
 	function () {
@@ -475,6 +624,7 @@ add_shortcode(
 				'goal'     => DPIG_NP_GOAL,
 				'late'     => DPIG_NP_LATE,
 				'question' => DPIG_NP_QUESTIONS,
+				'home'     => dpig_np_home_url(),
 			)
 		);
 		return '<div class="dpig dpig-np" id="dpig-root"><noscript>Za igru je potreban JavaScript.</noscript></div>';
