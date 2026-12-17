@@ -1,6 +1,6 @@
 <?php
 /**
- * Neopravdani: pet pitanja dnevno, 25 sekundi za svako. Što rjeđi tačan
+ * Neopravdani: pet pitanja dnevno, 30 sekundi za svako. Što rjeđi tačan
  * odgovor, to dalje stigneš na putu od Ilidže (tramvaj 3) do učionice u
  * Drugoj gimnaziji. Bez odgovora te izbaci kontrola, pa sljedeći odgovor
  * vrijedi stanicu manje.
@@ -22,10 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const DPIG_NP_GAME      = 'neopravdani';
 const DPIG_NP_QUESTIONS = 5;
-const DPIG_NP_SECONDS   = 25;
+const DPIG_NP_SECONDS   = 30;
 const DPIG_NP_GRACE     = 4; // Sporiji telefoni i mreža.
 const DPIG_NP_GOAL      = 20;
-const DPIG_NP_LATE      = 15; // Stanica Sutjeska.
+const DPIG_NP_ONTIME    = 15; // Sutjeska: odatle se stigne trkom, sa zvonom. To je 75% bodova.
+const DPIG_NP_LATE      = 10; // Od Socijalnog je kašnjenje, prije toga neopravdani.
 
 /** Stanice od Ilidže do učionice. Indeks je broj koraka. */
 function dpig_np_stops() {
@@ -249,7 +250,7 @@ function dpig_np_finished( array $st ) {
 }
 
 function dpig_np_ending( $position ) {
-	if ( $position >= DPIG_NP_GOAL ) {
+	if ( $position >= DPIG_NP_ONTIME ) {
 		return 'na-casu';
 	}
 	return $position >= DPIG_NP_LATE ? 'kasnjenje' : 'neopravdani';
@@ -298,7 +299,7 @@ function dpig_np_save( $player, array $st ) {
 		return;
 	}
 	$done   = dpig_np_finished( $st );
-	$status = $done ? ( $st['p'] >= DPIG_NP_LATE ? 'won' : 'lost' ) : 'playing';
+	$status = $done ? ( $st['p'] >= DPIG_NP_ONTIME ? 'won' : 'lost' ) : 'playing';
 	dpig_result_save( $player['id'], DPIG_NP_GAME, $st['d'], $st, $status, $done ? dpig_np_score( $st ) : 0 );
 }
 
@@ -456,8 +457,14 @@ function dpig_np_stats( $player_id ) {
 	$lost    = array();
 	$endings = array( 'na-casu' => 0, 'kasnjenje' => 0, 'neopravdani' => 0 );
 	$best    = 0;
+	$golden  = 0;  // Vožnje sa svih 20 bodova.
+	$last    = ''; // Zadnja takva: dan poslije nje tramvaj je zlatan.
 	foreach ( $rows as $r ) {
 		$pos = intdiv( (int) $r['score'], 1000 );
+		if ( $pos >= DPIG_NP_GOAL ) {
+			$golden++;
+			$last = $r['puzzle_date'];
+		}
 		$endings[ dpig_np_ending( $pos ) ]++;
 		$best = max( $best, $pos );
 		if ( 'won' === $r['status'] ) {
@@ -473,6 +480,8 @@ function dpig_np_stats( $player_id ) {
 		'maxStreak'     => $streaks['best'],
 		'best'          => $best,
 		'endings'       => $endings,
+		'golden'        => $golden,
+		'lastGolden'    => $last,
 	);
 }
 
@@ -622,6 +631,7 @@ add_shortcode(
 				'stops'    => dpig_np_stops(),
 				'stopsAt'  => dpig_np_stops_at(),
 				'goal'     => DPIG_NP_GOAL,
+				'ontime'   => DPIG_NP_ONTIME,
 				'late'     => DPIG_NP_LATE,
 				'question' => DPIG_NP_QUESTIONS,
 				'home'     => dpig_np_home_url(),

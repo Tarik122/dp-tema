@@ -100,7 +100,7 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 
 Nakon ažuriranja dodatka (`dp-igre.zip`, **Zamijeni postojeći**) u administraciji pod **Riječ dana → Statistika** piše koliko je ljudi danas i zadnjih 14 dana igralo Riječ dana i Neopravdane, i prijavljenih i onih bez prijave (počelo / završilo). Isti brojevi za danas su i u kutiji **Igre: igrači danas** na Nadzornoj ploči. Brojanje počinje od dana ažuriranja. Gost koji obriše podatke preglednika ili igra na drugom uređaju broji se ponovo, pa su brojevi za goste približni.
 
-**Neopravdani 3.0.0: igra preko cijelog ekrana i nova pitanja**
+**Neopravdani 3.1.0: igra preko cijelog ekrana i nova pitanja**
 
 1. **Dodaci → Dodaj novi → Otpremi dodatak**, odaberite `dp-igre.zip`, pa **Zamijeni postojeći**.
 2. Ako sajt koristi keširanje (LiteSpeed i sl.), ispraznite keš.

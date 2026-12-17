@@ -26,17 +26,18 @@ It runs on your existing WordPress hosting, so nothing else needs to be hosted.
 
 ## Neopravdani
 
-- **Five questions a day, 25 seconds each, the same for everyone.** Each question has a list of correct answers in four rarity tiers. A rarer answer moves you further along the morning ride to school: common 1 stop, less common 2, rare 3, very rare 4 (on a scooter).
+- **Five questions a day, 30 seconds each, the same for everyone.** Each question has a list of correct answers in four rarity tiers. A rarer answer moves you further along the morning ride to school: common 1 stop, less common 2, rare 3, very rare 4 (on a scooter).
 - **The ride:** tram 3 from Ilidža to Marijin Dvor (15 real stops), on foot to the Sutjeska bus stop in front of the school, then the gate, entrance, hallway, stairs and classroom: 20 steps in all.
-- **Endings:** 20 is **Na času**, 15–19 is **Kašnjenje** (late), under 15 is **Neopravdani**.
+- **Endings:** 15 or more (75% of the points) is **Na času** (on time): from Sutjeska you sprint to your desk while the bell rings. 10–14 is **Kašnjenje** (late), under 10 is **Neopravdani**.
+- **Golden ticket:** all 20 points give a numbered **Zlatna karta**, and the next day's tram is golden. Answering all five questions shows "5 od 5 tačno" on the result.
 - **Look:** full screen, pixel art, drawn on a canvas by `assets/neopravdani-svijet.js` (no image files). The sky goes from night to morning as the clock moves from 7:35 to 8:00. There is snow in December, January and February.
-- **Suspense:** before each question the game says what is at stake. While you think, the ticket inspector walks through the tram towards you and reaches you at zero. After an answer the ride goes one stop at a time, with the same pause at every stop, so you don't know if it goes further. At the end the clock goes from 7:59 to 8:00. A tap speeds up the animations. "Reduce motion" on the phone turns them off.
+- **Suspense:** before each question the game says what is at stake. While you think, the ticket inspector walks through the tram towards you and reaches you at zero. After an answer the ride goes one stop at a time, with the same pause at every stop, so you don't know if it goes further. The card before each question stays long enough to read; a tap skips it. At the end the clock goes from 7:59 to 8:00. A tap speeds up the animations. "Reduce motion" on the phone turns them off.
 - **Sound** is made in the browser (no files) and has a button at the top. The choice is remembered.
 - **No answer in time:** the inspector throws you off the tram, and your next answer is worth one stop less.
 - **Typing:** case, punctuation, spaces and č/ć/š/ž/đ do not matter. Plurals, cases, ekavian forms (mleko) and small typos are accepted when it is clear what was meant. In questions about letters every letter counts. Some wrong answers have their own explanation ("Dubai je grad.").
 - **Fair play:** the answers never reach the browser before the game is over, and the server keeps the time (with 4 seconds of grace for slow phones). Guests keep their game in a signed token; signed-in players get one ride a day.
 - **Results:** how far you got, how many of today's players you passed (once at least six have finished), your five answers, a share text, and the accepted answers with how many players gave each today.
-- **Leaderboards:** today (furthest, then fastest), streak (days in a row reaching Sutjeska or further), this month.
+- **Leaderboards:** today (furthest, then fastest), streak (days in a row on time), this month.
 - **Missing answers:** whatever players type that is not on a list is counted in WP admin → **Riječ dana → Neopravdani** (only the text and the number, never who typed it). One click adds it to the game.
 
 ### Questions

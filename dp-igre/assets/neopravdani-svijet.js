@@ -101,7 +101,7 @@ window.DPIG_SVIJET = (function () {
 			walk: LEGS.map(function (l) { return sprite(HEAD.concat(BODY, l)); }),
 			head: sprite(HEAD.slice(0, 8).concat(['.PBBBBBB..', '.PBBBBBB..'])),
 			inspector: sprite(INSPECTOR),
-			inspectorTop: sprite(INSPECTOR.slice(0, 11)),
+			inspectorTop: sprite(INSPECTOR.slice(0, 12)),
 			teacher: sprite(TEACHER)
 		};
 		return SPR;
@@ -402,7 +402,7 @@ window.DPIG_SVIJET = (function () {
 		var stars = [], flakes = [], puffs = [], sparks = [];
 		var A = {
 			pos: 0, mode: 'tram', tramX: PX[0], tram: true, tramSpeed: 0, hop: 0, hopX: 0, inspector: -1, bubble: '', bubbleAt: 'i',
-			time: 0, shift: null, ring: false, flash: 0, sitting: false, camX: null, wheel: 0, step: 0, moving: false, shake: 0, door: 0
+			time: 0, shift: null, ring: false, flash: 0, sitting: false, camX: null, wheel: 0, step: 0, moving: false, shake: 0, door: 0, gold: false
 		};
 		var bottom = 0; // koliko piksela ekrana odozdo pokriva tabla
 		var bottomNow = 0;
@@ -410,7 +410,7 @@ window.DPIG_SVIJET = (function () {
 
 		var r0 = rng(77);
 		for (var i = 0; i < 70; i++) stars.push([r0(), r0() * 0.62, r0()]);
-		for (i = 0; i < 70; i++) flakes.push([r0(), r0(), 0.5 + r0(), r0() * 6]);
+		for (i = 0; i < 105; i++) flakes.push([r0(), r0(), 0.5 + r0(), r0() * 6]);
 
 		function build() {
 			near = city(opts.stops, snow);
@@ -460,26 +460,31 @@ window.DPIG_SVIJET = (function () {
 			// Pantograf.
 			q(40, -9, 1, 5, '#2a3158'); q(46, -5, 1, 5, '#2a3158'); q(41, -9, 5, 1, '#2a3158'); q(36, -10, 14, 1, '#141a3c'); q(38, -2, 12, 2, '#39406a');
 			// Karoserija.
-			q(3, 0, L - 6, 2, '#39406a'); q(1, 2, L - 2, 30, '#f6efdc'); q(0, 5, L, 24, '#f6efdc');
-			q(0, 20, L, 8, '#ee7f2d'); q(0, 27, L, 2, '#c95f17'); q(0, 29, L, 3, '#39406a');
+			q(3, 0, L - 6, 2, '#39406a'); q(1, 2, L - 2, 30, A.gold ? '#fff0b0' : '#f6efdc'); q(0, 5, L, 24, A.gold ? '#fff0b0' : '#f6efdc');
+			q(0, 20, L, 8, A.gold ? '#ffd035' : '#ee7f2d'); q(0, 27, L, 2, A.gold ? '#c98f10' : '#c95f17');
+			if (A.gold) { lc.globalAlpha = 0.8; g(0, 18, L, 2, '#fff0b0'); g(0, 20, L, 8, '#ffd035'); g(0, 27, L, 2, '#c98f10'); lc.globalAlpha = 1; }
+			if (A.gold) for (k = 0; k < 6; k++) { var tw = (Math.floor(clock * 3) + k * 5) % 9; if (tw < 2 && !still) g(8 + k * 14, 21 + (k % 3) * 2, 1 + tw, 1, '#ffffff'); } q(0, 29, L, 3, '#39406a');
 			if (snow) q(6, -1, 26, 1, '#f4f7ff');
 			// Prozori i ljudi iza stakla.
 			g(4, 5, L - 8, 13, '#2a2f52');
 			g(5, 6, L - 10, 12, '#ffe7ae');
+			// Vrata su iza ljudi: kad neko prođe pored njih, ostaje vidljiv.
+			if (A.gold && !A.door) g(16, 18, 14, 11, '#ffe58a'); else q(16, 18, 14, 11, A.door ? '#141a3c' : '#e6dcc4');
+			if (A.door) g(17, 6, 12, 22, '#ffd98a'); else q(22, 18, 1, 11, '#39406a');
 			var S1 = sprites();
-			[[22, '#7a5a8f', '#3b2418'], [33, '#2f9e5b', '#1a1a1a'], [51, '#8a93b8', '#b98b57']].forEach(function (m) {
-				if (A.inspector >= 0 && Math.abs(m[0] - inspectorAt()) < 7) return;
-				g(m[0], 9, 6, 5, '#e0ad86'); g(m[0], 8, 6, 2, m[2]); g(m[0] - 1, 14, 8, 4, m[1]);
+			// Putnici sjede, a kontrola stoji i prolazi ispred njih.
+			[[21, '#7a5a8f', '#3b2418'], [35, '#2f9e5b', '#1a1a1a'], [50, '#8a93b8', '#b98b57']].forEach(function (m) {
+				g(m[0], 10, 6, 4, '#e0ad86'); g(m[0], 9, 6, 2, m[2]); g(m[0] - 1, 14, 8, 4, m[1]);
 			});
-			if (A.mode === 'tram') {
-				var up = A.hop > 0 ? 1 : 0;
-				clip(S1.head, X + 63, y + 6 - up, 12);
+			if (A.mode === 'tram') clip(S1.head, X + 64, y + 6, 12);
+			[30, 45, 61, 76].forEach(function (a) { g(a, 5, 1, 13, '#39406a'); });
+			if (!A.door) g(16, 5, 1, 13, '#39406a');
+			if (A.inspector >= 0) {
+				var ix = inspectorAt();
+				// Korak prati pomak, pa nema treperenja dok stoji.
+				clip(S1.inspectorTop, X + Math.round(ix), y + 6 + (A.inspectorStep && Math.round(ix) % 2 ? 1 : 0), A.inspectorStep && Math.round(ix) % 2 ? 11 : 12);
 			}
-			if (A.inspector >= 0) clip(S1.inspectorTop, X + Math.round(inspectorAt()), y + 7 - (Math.floor(clock * 4) % 2 && !still ? 1 : 0), 11);
-			// Stubovi, vrata, svjetla.
-			[16, 30, 45, 60, 76].forEach(function (a) { g(a, 5, 1, 13, '#39406a'); });
-			q(16, 5, 14, 24, A.door ? '#141a3c' : '#e6dcc4'); q(60, 5, 1, 24, '#39406a');
-			if (!A.door) { g(18, 7, 4, 11, '#ffe7ae'); g(24, 7, 4, 11, '#ffe7ae'); q(22, 5, 1, 24, '#39406a'); } else g(17, 6, 12, 22, '#ffd98a');
+			q(61, 18, 1, 11, '#39406a');
 			g(L - 2, 22, 2, 3, '#fff6cf'); g(0, 22, 1, 3, '#ff4a3c');
 			// Displej linije.
 			g(L - 15, 1, 11, 4, '#141414'); g(L - 10, 1, 1, 4, '#ff9a3c'); g(L - 12, 1, 3, 1, '#ff9a3c'); g(L - 11, 3, 2, 1, '#ff9a3c'); g(L - 12, 4, 3, 1, '#ff9a3c');
@@ -492,7 +497,19 @@ window.DPIG_SVIJET = (function () {
 			lc.fillStyle = 'rgba(255,240,180,.4)';
 			for (k = 2; k < 34; k += 2) for (var j = 0; j < 2 + k * 0.35; j += 2) if (((k + j) / 2) % 2 < 1) lc.fillRect(X + L + k, y + 23 - Math.round(k * 0.08) + j, 1, 1);
 		}
-		function inspectorAt() { return lerp(2, 53, clamp(A.inspector, 0, 1)); }
+		// Kontrola zastane kod svakog putnika, pa krene dalje. Na kraju dolazi pravo po tebe.
+		var WALK = [[0, 4], [0.14, 11], [0.3, 11], [0.4, 25], [0.55, 25], [0.65, 40], [0.8, 40], [1, 53]];
+		function inspectorAt() {
+			var f = clamp(A.inspector, 0, 1);
+			for (var k = 1; k < WALK.length; k++) {
+				if (f <= WALK[k][0]) {
+					var p0 = WALK[k - 1], p1 = WALK[k];
+					A.inspectorStep = p1[1] !== p0[1] && f < 1;
+					return lerp(p0[1], p1[1], (f - p0[0]) / (p1[0] - p0[0]));
+				}
+			}
+			return 53;
+		}
 		function clip(img, x, y, h) {
 			[sc, lc].forEach(function (c) { c.drawImage(img, 0, 0, img.width, h, x, y, img.width, h); });
 		}
@@ -580,6 +597,7 @@ window.DPIG_SVIJET = (function () {
 			sc.restore(); lc.restore();
 			tint(night * 0.55, t);
 
+			if (snow) snowfall(cx, false);
 			view.drawImage(scene, 0, 0);
 			view.globalAlpha = clamp(0.25 + night * 0.95, 0, 1);
 			view.drawImage(lights, 0, 0);
@@ -591,14 +609,18 @@ window.DPIG_SVIJET = (function () {
 				view.drawImage(scene, 0, 0);
 			}
 			if (A.ring) ringLines(gy, cx);
-			if (snow) {
-				view.fillStyle = '#ffffff';
-				flakes.forEach(function (f) {
-					var fx = (f[0] * W * 1.4 + Math.sin(clock * 0.7 + f[3]) * 6 - cx * 0.6 * f[2]) % W, fy = (f[1] * H + (still ? 0 : clock * 14 * f[2])) % H;
-					view.fillRect(Math.floor(fx < 0 ? fx + W : fx), Math.floor(fy), f[2] > 1.2 ? 2 : 1, f[2] > 1.2 ? 2 : 1);
-				});
-			}
+			if (snow) snowfall(cx, true);
 			if (A.flash > 0) { view.globalAlpha = A.flash; view.fillStyle = A.flashColor || '#ffffff'; view.fillRect(0, 0, W, H); view.globalAlpha = 1; }
+		}
+
+		/* Većina pahulja pada iza grada. One ispred su prigušene, da ne kvare bijela slova na tablama. */
+		function snowfall(cx, front) {
+			view.fillStyle = front ? '#a9b8ea' : '#ffffff';
+			flakes.forEach(function (f, k) {
+				if ((k % 3 === 0) !== front) return;
+				var fx = (f[0] * W * 1.4 + Math.sin(clock * 0.7 + f[3]) * 6 - cx * 0.6 * f[2]) % W, fy = (f[1] * H + (still ? 0 : clock * 14 * f[2])) % H;
+				view.fillRect(Math.floor(fx < 0 ? fx + W : fx), Math.floor(fy), !front && f[2] > 1.2 ? 2 : 1, !front && f[2] > 1.2 ? 2 : 1);
+			});
 		}
 
 		function disc(c, x, y, r, col) {
@@ -699,6 +721,10 @@ window.DPIG_SVIJET = (function () {
 			confetti: function () {
 				var c = ['#ffd35c', '#ee7f2d', '#4f6bff', '#39d98a', '#ffffff'];
 				for (var k = 0; k < (still ? 0 : 46); k++) puffs.push({ x: playerX(), y: groundY() - 18 - playerY(), vx: (Math.random() - 0.5) * 130, vy: -40 - Math.random() * 90, g: 170, life: 0.8 + Math.random() * 0.7, s: 2, c: c[k % 5], glow: true });
+			},
+			/* Zlatna kiša za svih 20 bodova. */
+			goldRain: function () {
+				for (var k = 0; k < (still ? 0 : 90); k++) puffs.push({ x: playerX() - W / 2 + Math.random() * W, y: groundY() - playerY() - 90 - Math.random() * 120, vx: (Math.random() - 0.5) * 16, vy: 18 + Math.random() * 30, g: 26, life: 2 + Math.random() * 1.6, s: 2, c: ['#ffd35c', '#fff0b0', '#ffb72e'][k % 3], glow: true });
 			},
 			dust: function () {
 				for (var k = 0; k < (still ? 0 : 8); k++) puffs.push({ x: playerX() - 4 + Math.random() * 8, y: groundY() - 2 - playerY(), vx: (Math.random() - 0.5) * 40, vy: -18 - Math.random() * 16, g: 60, life: 0.4, s: 2, c: '#ffffff' });

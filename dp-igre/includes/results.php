@@ -127,7 +127,7 @@ function dpig_result_leaderboard( $game, $type ) {
 				'id'    => (int) $r['id'],
 				'name'  => dpig_display_name( $r ),
 				'value' => $pos . '/' . DPIG_NP_GOAL,
-				'extra' => $stops[ $pos ] ?? '',
+				'extra' => $pos >= DPIG_NP_GOAL ? 'zlatna karta' : ( $stops[ $pos ] ?? '' ),
 			);
 		}
 	} elseif ( 'streak' === $type ) {

@@ -1,4 +1,4 @@
-/* Neopravdani: pet pitanja, 25 sekundi, put od Ilidže do učionice.
+/* Neopravdani: pet pitanja, 30 sekundi, put od Ilidže do učionice.
    Svijet crta neopravdani-svijet.js; ovdje su tok igre, tekst i napetost. */
 (function () {
 	'use strict';
@@ -13,8 +13,9 @@
 	var STOPS_AT = CFG.stopsAt || [];
 	function AT(i) { return STOPS_AT[i] || STOPS[i] || ''; }
 	var GOAL = parseInt(CFG.goal, 10) || 20;
-	var LATE = parseInt(CFG.late, 10) || 15;
-	var SECONDS = parseInt(CFG.seconds, 10) || 25;
+	var ONTIME = parseInt(CFG.ontime, 10) || 15; // Sutjeska: odatle se stigne na čas
+	var LATE = parseInt(CFG.late, 10) || 10; // do tada je neopravdani, odatle kašnjenje
+	var SECONDS = parseInt(CFG.seconds, 10) || 30;
 	var QUESTIONS = parseInt(CFG.question, 10) || 5;
 	var TRAM_END = 14; // Marijin Dvor: dalje se ide pješke.
 	var GUEST_KEY = 'dpig_np_v1';
@@ -68,7 +69,8 @@
 		st.endings = st.endings || { 'na-casu': 0, kasnjenje: 0, neopravdani: 0 };
 		st.endings[ending(position)]++;
 		st.best = Math.max(st.best || 0, position);
-		if (position >= LATE) {
+		if (position >= GOAL) { st.golden = (st.golden || 0) + 1; st.lastGolden = S.date; }
+		if (position >= ONTIME) {
 			st.currentStreak = st.lastWon === dayBefore(S.date) ? (st.currentStreak || 0) + 1 : 1;
 			st.maxStreak = Math.max(st.maxStreak || 0, st.currentStreak);
 			st.lastWon = S.date;
@@ -87,12 +89,17 @@
 			currentStreak: alive ? st.currentStreak || 0 : 0,
 			maxStreak: st.maxStreak || 0,
 			best: st.best || 0,
-			endings: st.endings || { 'na-casu': 0, kasnjenje: 0, neopravdani: 0 }
+			endings: st.endings || { 'na-casu': 0, kasnjenje: 0, neopravdani: 0 },
+			golden: st.golden || 0,
+			lastGolden: st.lastGolden || ''
 		};
 	}
 
+	/* Dan poslije zlatne karte vozi zlatni tramvaj. */
+	function paintTram() { A.gold = !!S.date && stats().lastGolden === dayBefore(S.date); }
+
 	function ending(position) {
-		return position >= GOAL ? 'na-casu' : position >= LATE ? 'kasnjenje' : 'neopravdani';
+		return position >= ONTIME ? 'na-casu' : position >= LATE ? 'kasnjenje' : 'neopravdani';
 	}
 
 	function stationWord(n) {
@@ -155,6 +162,17 @@
 			})();
 		});
 	}
+	/* Čekanje koje dodir odmah prekida, i kad su animacije isključene. */
+	function hold(ms) {
+		var mine = run;
+		return new Promise(function (ok) {
+			var end = performance.now() + ms;
+			(function step() {
+				if (mine !== run) return;
+				if (S.speed > 1 || performance.now() >= end) ok(); else setTimeout(step, 40);
+			})();
+		});
+	}
 	function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 	function tween(ms, fn) {
 		var mine = run;
@@ -182,8 +200,8 @@
 			getPlayer: function () { return S.player; },
 			boardHints: {
 				today: 'Ko je danas stigao najdalje (pa najbrže).',
-				streak: 'Dani zaredom bez neopravdanog (do Sutjeske ili dalje).',
-				month: 'Dani ovog mjeseca bez neopravdanog.'
+				streak: 'Dani zaredom na času (do Sutjeske ili dalje).',
+				month: 'Koliko dana ovog mjeseca na času.'
 			}
 		});
 		// Preko cijele stranice, izvan teme sajta.
@@ -204,7 +222,7 @@
 		el.route = h('div', { class: 'np-route', 'aria-hidden': 'true' });
 		el.ticks = [];
 		for (var i = 0; i <= GOAL; i++) {
-			var t = h('i', { class: i === LATE ? 'is-late' : i === GOAL ? 'is-goal' : '' });
+			var t = h('i', { class: i === LATE ? 'is-late' : i === ONTIME ? 'is-ontime' : i === GOAL ? 'is-goal' : '' });
 			el.ticks.push(t);
 			el.route.appendChild(t);
 		}
@@ -226,7 +244,7 @@
 		paintSound();
 
 		var month = new Date().getMonth();
-		world = window.DPIG_SVIJET(el.canvas, { stops: STOPS.slice(0, LATE + 1), snow: month === 11 || month < 2, still: still });
+		world = window.DPIG_SVIJET(el.canvas, { stops: STOPS.slice(0, TRAM_END + 2), snow: month === 11 || month < 2, still: still });
 		A = world.A;
 		fit();
 		window.addEventListener('resize', fit);
@@ -394,7 +412,7 @@
 			h('div', { class: 'np-title' }, [h('h2', { class: 'np-logo', text: 'Neopravdani' })]),
 			h('div', { class: 'np-dock', 'data-dno': '1' }, [
 				h('p', { class: 'np-lead', text: 'Prvi čas je u 8:00, a ti si tek na Ilidži.' }),
-				h('p', { class: 'np-sub', text: 'Pet pitanja, 25 sekundi za svako. Što rjeđi odgovor daš, to dalje odeš.' }),
+				h('p', { class: 'np-sub', text: 'Pet pitanja, ' + SECONDS + ' sekundi za svako. Što rjeđi odgovor, to dalje odeš.' }),
 				button('Uđi u tramvaj', function () { SFX.doors(); ready(); }, 'np-btn-big'),
 				h('div', { class: 'np-dock-row' }, [
 					h('span', { class: 'np-dim', text: 'Vožnja #' + S.number + (st ? ', niz ' + st : '') }),
@@ -429,19 +447,21 @@
 	/* ---------- najava: šta je na kocki ---------- */
 
 	function stakes(position, left) {
-		var toLate = LATE - position, toGoal = GOAL - position;
+		var toTime = ONTIME - position, toLate = LATE - position, toGoal = GOAL - position;
 		var best = left * 4;
-		if (left === 1) {
-			if (toLate > 4) return 'Do Sutjeske ti fali ' + toLate + '. Dokle ćeš stići?';
-			if (toLate === 4) return 'Samo jako rijedak odgovor te spašava od neopravdanog.';
-			if (toLate > 1) return 'Treba ti bar +' + toLate + ' da ne bude neopravdani.';
-			if (toLate === 1) return 'Bilo koji tačan odgovor te spašava od neopravdanog.';
-			if (toGoal > 4) return 'Neopravdani te ne čeka. Koliko blizu klupe možeš?';
-			return toGoal > 0 ? 'Treba ti +' + toGoal + ' do klupe.' : 'Već sjediš u klupi. Ovo je za čast.';
+		if (toTime <= 0) {
+			if (toGoal <= 0) return 'Zlatna karta je tvoja.';
+			if (toGoal > best) return 'Već stižeš na čas. Dokle još možeš?';
+			return left === 1 ? 'Već stižeš na čas. Treba ti +' + toGoal + ' za zlatnu kartu.' : 'Već stižeš na čas. Do zlatne karte još ' + toGoal + '.';
 		}
-		if (toLate > best) return 'Teško ćeš do Sutjeske. Dokle možeš stići?';
-		if (toLate > 0) return 'Do Sutjeske još ' + toLate + ' ' + stationWord(toLate) + ', a imaš ' + left + ' odgovora.';
-		return toGoal > 0 ? 'Do klupe još ' + toGoal + '.' : 'U klupi. Ostatak je za čast.';
+		if (toTime > best) {
+			if (toLate <= 0) return 'Na čas više ne stižeš, ali barem nije neopravdani.';
+			if (toLate > best) return 'Ovo će biti neopravdani. Dokle ipak možeš stići?';
+			return 'Na čas više ne stižeš. Treba ti još ' + toLate + ' da bude samo kašnjenje.';
+		}
+		if (left === 1) return toTime === 4 ? 'Samo jako rijedak odgovor te vodi na čas.' : toTime === 1 ? 'Bilo koji tačan odgovor te vodi na čas.' : 'Treba ti bar +' + toTime + ' da stigneš na čas.';
+		if (left === QUESTIONS) return 'Stigni do Sutjeske i na času si. To je ' + toTime + ' stanica, a imaš ' + left + ' odgovora.';
+		return 'Do Sutjeske još ' + toTime + ' ' + stationWord(toTime) + ', a imaš ' + left + ' odgovora.';
 	}
 
 	function ready() {
@@ -453,15 +473,19 @@
 		A.camX = null;
 		A.bubble = '';
 		setClock(g.index * 5);
-		stageSet('ready', [h('div', { class: 'np-ready' + (last ? ' is-last' : '') }, [
+		var text = g.kicked ? 'Još pješačiš do stanice, pa ovaj odgovor vrijedi stanicu manje.' : stakes(g.position, QUESTIONS - g.index);
+		stageSet('ready', [h('div', { class: 'np-ready' + (last ? ' is-last' : ''), 'aria-live': 'polite' }, [
 			h('p', { class: 'np-ready-n', text: last ? 'Zadnje pitanje' : 'Pitanje ' + n }),
-			h('p', { class: 'np-ready-s', text: g.kicked ? 'Još pješačiš do stanice, pa ovaj odgovor vrijedi stanicu manje.' : stakes(g.position, QUESTIONS - g.index) })
+			h('p', { class: 'np-ready-s', text: text }),
+			h('p', { class: 'np-ready-tap', text: 'Dodirni za dalje' })
 		])]);
 		SFX.ready();
 		buzz(20);
 		var board = Promise.resolve();
 		if (g.position <= TRAM_END && !g.kicked && A.mode !== 'tram') board = tramArrives();
-		Promise.all([board, wait(last || g.kicked ? 2100 : 1600)]).then(openQuestion);
+		// Dovoljno dugo da se pročita: duži tekst stoji duže. Ko je pročitao, dodirne.
+		var read = 1600 + text.length * 50;
+		Promise.all([board, hold(read)]).then(openQuestion);
 	}
 
 	function openQuestion() {
@@ -530,7 +554,7 @@
 		var secs = Math.ceil(left / 1000);
 		setClock(S.game.index * 5 + Math.min(4.9, (1 - frac) * 5));
 		// Kontrola prolazi kroz tramvaj dok vrijeme teče i stigne do tebe na nuli.
-		if (A.inspector >= 0) A.inspector = 1 - frac;
+		if (A.inspector >= 0) glide();
 		if (S.second !== secs) {
 			S.second = secs;
 			el.timerNum.textContent = String(secs);
@@ -547,6 +571,18 @@
 			clearInterval(timerId);
 			timeUp();
 		}
+	}
+
+	/* Kontrola se pomjera na svakoj sličici, ne samo na otkucaj sata. */
+	var gliding = false;
+	function glide() {
+		if (gliding) return;
+		gliding = true;
+		(function step() {
+			if (S.phase !== 'question' || A.inspector < 0) { gliding = false; return; }
+			A.inspector = Math.max(0, Math.min(1, 1 - (S.deadline - Date.now()) / (SECONDS * 1000)));
+			requestAnimationFrame(step);
+		})();
 	}
 
 	function calm() {
@@ -645,7 +681,7 @@
 					// Prvo pješke do stanice, pa na tramvaj.
 					el.word.textContent = 'Prvo do stanice…';
 					A.moving = true;
-					go = wait(650).then(function () { A.moving = false; return wasOut && a.tier > 1 && a.tier < 4 ? tramArrives() : null; });
+					go = wait(1000).then(function () { A.moving = false; return wasOut && a.tier > 1 && a.tier < 4 ? tramArrives() : null; });
 				} else {
 					if (k === 4 && target > A.pos) go = scooter();
 					go = go.then(function () { return travel(target, k === 4); });
@@ -668,7 +704,7 @@
 
 	function scooter() {
 		var wasTram = A.mode === 'tram';
-		if (A.pos >= LATE) return Promise.resolve(); // Kroz školu se ne vozi.
+		if (A.pos > TRAM_END) return Promise.resolve(); // Kroz školu se ne vozi.
 		SFX.zoom();
 		el.word.textContent = 'BinBin!';
 		el.word.className = 'np-rev-tier np-t4';
@@ -682,7 +718,7 @@
 		var from = A.pos;
 		if (target <= from) return wait(400);
 		if (A.mode === 'tram' && from >= TRAM_END) { A.door = 1; A.mode = 'walk'; SFX.doors(); world.dust(); setTimeout(function () { A.door = 0; tramAway(); }, 350); }
-		if (A.mode === 'scooter' && from >= LATE) A.mode = 'walk';
+		if (A.mode === 'scooter' && from > TRAM_END) A.mode = 'walk';
 		A.moving = true;
 		var ms = fast ? 620 : A.mode === 'tram' ? 900 : 820;
 		return tween(ms, function (t) {
@@ -693,7 +729,7 @@
 			A.pos = target; A.moving = false; A.tramSpeed = 0;
 			if (A.mode === 'tram') A.tramX = world.x(target);
 			if (A.mode !== 'tram') world.dust();
-			if (target > LATE && A.mode === 'scooter') A.mode = 'walk';
+			if (target > TRAM_END + 1 && A.mode === 'scooter') A.mode = 'walk';
 			if (target >= GOAL) A.sitting = true;
 		});
 	}
@@ -748,8 +784,7 @@
 		SFX.kick();
 		buzz([60, 40, 90]);
 		A.flash = 0.6; A.flashColor = '#d8342c';
-		A.shake = 3;
-		tween(450, function (t) { A.flash = 0.6 * (1 - t); A.shake = Math.round(3 * (1 - t)); });
+		tween(450, function (t) { A.flash = 0.6 * (1 - t); });
 		var scene = wait(900);
 		if (inTram) {
 			A.inspector = 1; A.bubbleAt = 'i'; A.bubble = 'Karta?';
@@ -787,31 +822,50 @@
 		stageSet('ready', [h('div', { class: 'np-ready' }, [h('p', { class: 'np-ready-n', text: '7:59' })])]);
 		var num = el.stage.querySelector('.np-ready-n');
 		var beat = function () { SFX.tick(true); num.classList.remove('is-pop'); void num.offsetWidth; num.classList.add('is-pop'); return wait(620); };
-		// Kamera skoči do škole da se vidi koliko je falilo, pa se vrati po tebe.
 		var from = world.x(g.position) + 4, school = world.schoolX;
 		beat().then(beat).then(beat).then(function () {
 			num.textContent = '8:00';
 			num.classList.add('is-ring');
 			setClock(25);
-			A.ring = true; A.shake = 2;
+			A.ring = true;
 			SFX.bell();
 			buzz([80, 50, 80, 50, 160]);
-			if (g.position < LATE && !still) { A.camX = school; return wait(900).then(function () { return tween(1100, function (t) { A.camX = school + (from - school) * ease(t); }); }); }
+			if (g.position >= GOAL) { world.goldRain(); return wait(1700); }
+			if (g.position >= ONTIME) return dash();
+			// Kamera skoči do škole da se vidi koliko je falilo, pa se vrati po tebe.
+			if (!still) { A.camX = school; return wait(900).then(function () { return tween(1100, function (t) { A.camX = school + (from - school) * ease(t); }); }); }
 			return wait(1400);
 		}).then(function () {
 			A.ring = false; A.shake = 0; A.camX = null;
 			showResults(true);
 		});
+
+		/* Od Sutjeske dalje stižeš: trkom kroz kapiju i uz stepenice, dok zvoni. */
+		function dash() {
+			num.classList.remove('is-ring');
+			num.textContent = 'Trk!';
+			A.mode = 'walk'; A.sitting = false; A.moving = true;
+			world.dust();
+			return tween(700 + (GOAL - g.position) * 480, function (t) {
+				A.pos = g.position + (GOAL - g.position) * t;
+				el.where.textContent = STOPS[Math.floor(A.pos)];
+			}).then(function () {
+				A.moving = false; A.sitting = true;
+				num.textContent = 'U klupi!';
+				world.confetti(); SFX.win();
+				return wait(1100);
+			});
+		}
 	}
 
 	/* ---------- kraj ---------- */
 
-	var LATE_NOTE = {
-		15: 'Škola je preko puta, ali zvono je bilo brže.',
-		16: 'Kapija je još otvorena. Upisano kašnjenje.',
-		17: 'Dežurni učenik upisuje tvoje ime.',
-		18: 'Hodnik je već prazan.',
-		19: 'Još jedan sprat. Upisano kašnjenje.'
+	var ONTIME_NOTE = {
+		15: 'Sa Sutjeske trkom, i u klupu tačno sa zvonom.',
+		16: 'Kapija, hodnik, stepenice, klupa. Sve dok je zvonilo.',
+		17: 'Na ulazu kad je zazvonilo, u klupi kad je prestalo.',
+		18: 'Iz hodnika do klupe, taman na vrijeme.',
+		19: 'Još jedan sprat, i stižeš sa zvonom.'
 	};
 
 	function shareText() {
@@ -822,7 +876,7 @@
 			for (var i = 1; i <= 4; i++) out += i <= a.tier ? on : '⬜';
 			return out;
 		});
-		var line = g.position >= GOAL ? 'U klupi prije zvona!' : 'Zvono me zateklo ' + AT(g.position);
+		var line = g.position >= GOAL ? 'Zlatna karta! 🎟️' : g.position >= ONTIME ? 'Na času, sa zvonom' : 'Zvono me zateklo ' + AT(g.position);
 		return 'Neopravdani #' + S.number + ', ' + g.position + '/' + GOAL + '\n' + line + '\n' + rows.join('\n') + '\n' + (CFG.pageUrl || location.href);
 	}
 
@@ -832,25 +886,28 @@
 		S.speed = 1;
 		S.phase = 'results';
 		calm();
-		place(g.position, g.kicked);
+		var golden = g.position >= GOAL, onTime = g.position >= ONTIME;
+		var allRight = g.answers.every(function (a) { return a.name; });
+		place(onTime ? GOAL : g.position, g.kicked && !onTime);
 		setClock(25);
-		led(g.position);
+		led(g.position, onTime ? 'Učionica' : '');
 
 		var title, stamp, note;
-		if (g.ending === 'na-casu') {
+		if (golden) {
 			title = 'U klupi prije zvona';
+			stamp = 'Zlatna karta';
+			note = 'Svih 20 bodova, bolje ne može.';
+		} else if (onTime) {
+			title = 'Na času!';
 			stamp = 'Na času';
-			note = 'Danas bez izostanka.';
+			note = ONTIME_NOTE[g.position] || 'Danas bez izostanka.';
 		} else {
 			title = 'Zvono te zateklo ' + AT(g.position);
-			if (g.ending === 'kasnjenje') {
-				stamp = 'Kašnjenje';
-				note = LATE_NOTE[g.position] || 'Upisano kašnjenje.';
-			} else {
-				stamp = 'Neopravdani';
-				var miss = LATE - g.position;
-				note = 'Do Sutjeske je falilo još ' + miss + ' ' + stationWord(miss) + '.';
-			}
+			var miss = (g.ending === 'kasnjenje' ? ONTIME : LATE) - g.position;
+			stamp = g.ending === 'kasnjenje' ? 'Kašnjenje' : 'Neopravdani';
+			note = g.ending === 'kasnjenje'
+				? 'Ulaziš usred časa. Do Sutjeske je falilo još ' + miss + ' ' + stationWord(miss) + '.'
+				: 'Za kašnjenje je falilo još ' + miss + ' ' + stationWord(miss) + ', za čas ' + (ONTIME - g.position) + '.';
 		}
 		if (g.better !== null && g.better !== undefined && g.better > 0) note += ' Dalje od ' + g.better + '% današnjih igrača.';
 
@@ -867,11 +924,12 @@
 		var countdown = h('b', {});
 		var st = stats().currentStreak;
 		stageSet('results', [
-			h('div', { class: 'np-sheet np-end-' + g.ending + (animate ? ' np-in' : ''), 'data-dno': '1' }, [
+			h('div', { class: 'np-sheet np-end-' + (golden ? 'zlatna' : g.ending) + (animate ? ' np-in' : ''), 'data-dno': '1' }, [
 				h('p', { class: 'np-stamp' + (animate ? ' is-slam' : ''), text: stamp }),
 				h('h2', { class: 'np-sheet-title', text: title }),
 				h('p', { class: 'np-sheet-note', text: note }),
-				h('p', { class: 'np-score' }, [h('b', { text: String(g.position) }), '/' + GOAL, st ? h('span', { text: 'niz ' + st }) : null]),
+				h('p', { class: 'np-score' }, [h('b', { text: String(g.position) }), '/' + GOAL, allRight ? h('span', { class: 'is-all', text: '5 od 5 tačno' }) : null, st ? h('span', { text: 'niz ' + st }) : null]),
+				golden ? ticket() : null,
 				h('div', { class: 'np-row' }, [
 					button('Podijeli', function () { SFX.tap(); D.share(shell, shareText()); }),
 					button('Svi odgovori', showReview, 'is-plain')
@@ -885,8 +943,22 @@
 		D.countdown(countdown, Math.max(0, S.nextIn - Math.round((Date.now() - S.loadedAt) / 1000)));
 		if (animate) {
 			setTimeout(function () { SFX.stamp(); buzz(60); }, 520);
-			if (g.ending !== 'neopravdani') setTimeout(function () { world.confetti(); SFX.win(); }, 800);
+			if (golden) setTimeout(function () { world.goldRain(); SFX.win(); }, 800);
+			else if (allRight) setTimeout(function () { world.confetti(); }, 800);
 		}
+	}
+
+	/* Nagrada za svih 20 bodova: karta s rednim brojem i zlatni tramvaj sutradan. */
+	function ticket() {
+		var n = stats().golden || 1, d = S.date.split('-');
+		return h('div', { class: 'np-ticket' }, [
+			h('div', {}, [
+				h('b', { text: 'Zlatna karta' }),
+				h('span', { text: 'Vožnja #' + S.number + ', ' + parseInt(d[2], 10) + '. ' + parseInt(d[1], 10) + '. ' + d[0] + '.' }),
+				h('span', { text: 'Sutra po tebe dolazi zlatni tramvaj.' })
+			]),
+			h('strong', { 'aria-label': 'Tvoja zlatna karta broj ' + n, text: 'br. ' + n })
+		]);
 	}
 
 	function showReview() {
@@ -916,16 +988,17 @@
 
 	function showHelp() {
 		shell.open('Kako se igra', h('div', { class: 'np-help' }, [
-			h('p', { text: 'Dobiješ pet pitanja i 25 sekundi za svako. Upiši bilo koji tačan odgovor. Ako ga nema na listi, probaj drugi dok ima vremena.' }),
+			h('p', { text: 'Dobiješ pet pitanja i ' + SECONDS + ' sekundi za svako. Upiši bilo koji tačan odgovor. Ako ga nema na listi, probaj drugi dok ima vremena.' }),
 			h('ul', { class: 'np-scale' }, [1, 2, 3, 4].map(function (t) {
 				return h('li', {}, [meter(t), h('strong', { text: TIERS[t] }), h('span', { text: ['', '1 stanica', '2 stanice', '3 stanice', '4 stanice, BinBinom'][t] })]);
 			})),
 			h('p', { text: 'Dok razmišljaš, kontrola ide kroz tramvaj. Ako stigne do tebe prije odgovora, izlaziš, a sljedeći odgovor vrijedi stanicu manje.' }),
 			h('h3', { text: 'Gdje te zatekne zvono u 8:00' }),
 			h('ul', { class: 'np-help-list' }, [
-				h('li', {}, [h('strong', { text: 'U klupi: ' }), 'na času. Za to treba pet jako rijetkih odgovora.']),
-				h('li', {}, [h('strong', { text: 'Od Sutjeske do stepenica: ' }), 'kašnjenje.']),
-				h('li', {}, [h('strong', { text: 'Prije Sutjeske: ' }), 'neopravdani.'])
+				h('li', {}, [h('strong', { text: 'Od Sutjeske dalje (15 i više): ' }), 'na času. Utrčiš u klupu dok zvoni.']),
+				h('li', {}, [h('strong', { text: 'Od Socijalnog do Marijin Dvora (10 do 14): ' }), 'kašnjenje.']),
+				h('li', {}, [h('strong', { text: 'Prije Socijalnog: ' }), 'neopravdani.']),
+				h('li', {}, [h('strong', { text: 'Svih 20: ' }), 'zlatna karta, a sutradan po tebe dolazi zlatni tramvaj.'])
 			]),
 			h('p', { class: 'dpig-label', text: 'Kvačice, množina i sitne greške u kucanju nisu bitne (cevapi = ćevap). Nova pitanja stižu u ponoć.' })
 		]));
@@ -944,7 +1017,8 @@
 			]);
 		}));
 		var body = h('div', {}, [
-			D.nums([[st.played, 'vožnji'], [st.currentStreak, 'niz bez izostanka'], [st.maxStreak, 'najduži niz'], [st.best + '/' + GOAL, 'najdalje']]),
+			D.nums([[st.played, 'vožnji'], [st.currentStreak, 'niz na času'], [st.maxStreak, 'najduži niz'], [st.best + '/' + GOAL, 'najdalje']]),
+			st.golden ? h('p', { class: 'np-gold-count', text: 'Zlatnih karata: ' + st.golden }) : null,
 			h('h3', { text: 'Kako su završile' }),
 			bars
 		]);
@@ -977,6 +1051,7 @@
 			S.player = data.player;
 			S.game = data.game;
 			shell.renderAccount(S.player);
+			paintTram();
 			if (!S.game) { showNone(); return; }
 			saveToken(S.game.token);
 			if (S.game.finished && !S.player) guestFinished(S.game.position);
