@@ -10,9 +10,7 @@
 ## Objava
 
 1. Objavite video kao story.
-2. Dodajte naljepnicu **Link** sa `https://drugaperspektiva.org/igre/neopravdani/` i stavite je preko žute adrese ili odmah ispod nje.
-
-Naljepnica stoji cijelo vrijeme, pa za prvih 17 sekundi prekriva dio table s pitanjem ako je previsoko. Najmanje smeta odmah ispod žute adrese, iznad tramvaja.
+2. Dodajte naljepnicu **Link** sa `https://drugaperspektiva.org/igre/neopravdani/` i stavite je na cestu, odmah ispod tramvaja. Naljepnica stoji cijelo vrijeme, a tu ništa važno ne prekriva.
 
 Pitanje „Navedi boju.“ je izmišljeno za video i nije u igri, da se ne otkrije nijedan odgovor.
 
