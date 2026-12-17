@@ -10,7 +10,7 @@
 ## Objava
 
 1. Objavite video ili sliku kao story. Pjesmu dodajte u Instagramu.
-2. Dodajte naljepnicu **Link** sa `https://drugaperspektiva.org/igre/neopravdani/` i stavite je preko plavog stikera. Nacrtani stiker se ne može dodirnuti.
+2. Dodajte naljepnicu **Link** sa `https://drugaperspektiva.org/igre/neopravdani/` u prazan prostor između teksta i tramvaja.
 
 ## Izmjena
 
