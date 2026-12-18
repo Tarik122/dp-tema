@@ -100,7 +100,7 @@ Isto kao koraci 1 do 5: nova stranica, roditelj **Igre**, izvod, objavi. Tema je
 
 Nakon ažuriranja dodatka (`dp-igre.zip`, **Zamijeni postojeći**) u administraciji pod **Riječ dana → Statistika** piše koliko je ljudi danas i zadnjih 14 dana igralo Riječ dana i Neopravdane, i prijavljenih i onih bez prijave (počelo / završilo). Isti brojevi za danas su i u kutiji **Igre: igrači danas** na Nadzornoj ploči. Brojanje počinje od dana ažuriranja. Gost koji obriše podatke preglednika ili igra na drugom uređaju broji se ponovo, pa su brojevi za goste približni.
 
-**Neopravdani 3.2.2: manje teksta, manje „jako rijetkih“ odgovora, bodovi svih igrača**
+**Neopravdani 3.2.3: manje teksta, manje „jako rijetkih“ odgovora, bodovi svih igrača**
 
 Samo dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` → **Zamijeni postojeći**, pa ispraznite keš. Tema ostaje ista.
 
@@ -109,7 +109,7 @@ Samo dodatak: **Dodaci → Dodaj novi → Otpremi dodatak** → `dp-igre.zip` �
 - Na kraju igre je grafikon: koliko je današnjih igrača osvojilo koliko bodova, i gdje si ti.
 - Na kraju igre stoje Riječ dana i najnoviji tekst sa sajta. Riječ dana se nađe sama (stranica s kratkim kodom `[dp_wordle]`).
 
-Najbolje je otpremiti kasno uveče: današnja pitanja dobiju nove bodove čim se dodatak zamijeni, pa je ljestvica tako poštena za cijeli dan.
+Može se otpremiti odmah. Pitanja od 18. decembra 2026. zadržavaju stare bodove do ponoći, a nove vrijede od 19. decembra (stari su u `data/neopravdani/stari/`; poslije tog dana se ne koriste).
 
 **Neopravdani u pikselima: dodatak DP igre 3.1.1 i tema 3.6.0**
 

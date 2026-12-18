@@ -86,9 +86,22 @@ function dpig_np_day( $date ) {
 	if ( ! dpig_np_set()['dana'] ) {
 		return null;
 	}
-	$day = dpig_np_day_file( dpig_np_day_index( $date ) + 1 );
+	$n   = dpig_np_day_index( $date ) + 1;
+	$day = dpig_np_day_file( $n );
 	if ( ! $day ) {
 		return null;
+	}
+	// Do kraja 18. 12. 2026 vrijede stari bodovi, da igrači tog dana igraju pod istim pravilima.
+	// Pojašnjenja ispod pitanja su već nova.
+	if ( $date < '2026-12-19' ) {
+		$old = dpig_np_day_file( $n, 'stari/' );
+		if ( $old && count( $old ) === count( $day ) ) {
+			foreach ( $old as $i => &$q ) {
+				$q['napomena'] = $day[ $i ]['napomena'] ?? '';
+			}
+			unset( $q );
+			$day = $old;
+		}
 	}
 	$extra = get_option( 'dpig_np_extra', array() );
 	foreach ( $day as &$q ) {
@@ -100,8 +113,8 @@ function dpig_np_day( $date ) {
 	return $day;
 }
 
-function dpig_np_day_file( $n ) {
-	$file = DPIG_DIR . sprintf( 'data/neopravdani/dan-%02d.json', $n );
+function dpig_np_day_file( $n, $dir = '' ) {
+	$file = DPIG_DIR . sprintf( 'data/neopravdani/%sdan-%02d.json', $dir, $n );
 	$day  = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
 	return is_array( $day ) ? $day : null;
 }
