@@ -870,6 +870,7 @@
 				h('h2', { class: 'np-sheet-title', text: title }),
 				note ? h('p', { class: 'np-sheet-note', text: note }) : null,
 				h('p', { class: 'np-score' }, [h('b', { text: String(g.position) }), '/' + GOAL, allRight ? h('span', { class: 'is-all', text: '5 od 5 tačno' }) : null, st ? h('span', { text: 'niz ' + st }) : null]),
+				spread(g),
 				golden ? ticket() : null,
 				h('div', { class: 'np-row' }, [
 					button('Podijeli', function () { SFX.tap(); D.share(shell, shareText()); }),
@@ -887,6 +888,30 @@
 			if (golden) setTimeout(function () { world.goldRain(); SFX.win(); }, 800);
 			else if (allRight) setTimeout(function () { world.confetti(); }, 800);
 		}
+	}
+
+	/* Kako su danas prošli svi: stupac za svaki broj bodova, tvoj je bijeli. */
+	function spread(g) {
+		var c = g.spread, all = 0, top = 1;
+		if (!c || !c.length) return null;
+		c.forEach(function (n) { all += n; top = Math.max(top, n); });
+		if (all < 2) return null;
+		var bars = c.map(function (n, i) {
+			var zone = i >= GOAL ? 'z' : i >= ONTIME ? 'c' : i >= LATE ? 'k' : 'n';
+			var me = i === g.position;
+			return h('span', { class: 'np-bar np-bar-' + zone + (me ? ' is-me' : ''), title: i + ' bodova: ' + n }, [
+				h('i', { style: 'height:' + (n ? Math.max(8, Math.round(100 * n / top)) : 0) + '%' }),
+				me ? h('b', { text: 'ti' }) : null
+			]);
+		});
+		return h('figure', { class: 'np-spread' }, [
+			h('figcaption', {}, [h('span', { text: 'Današnji igrači' }), h('span', { text: 'ukupno ' + all })]),
+			h('div', { class: 'np-bars', 'aria-hidden': 'true' }, bars),
+			h('div', { class: 'np-bars-axis', 'aria-hidden': 'true' }, [
+				h('span', { text: '0' }), h('span', { text: String(LATE), style: 'left:' + (100 * (LATE + 0.5) / (GOAL + 1)) + '%' }),
+				h('span', { text: String(ONTIME), style: 'left:' + (100 * (ONTIME + 0.5) / (GOAL + 1)) + '%' }), h('span', { text: String(GOAL), class: 'is-end' })
+			])
+		]);
 	}
 
 	/* Šta još ima: Riječ dana i najnoviji tekst u Drugoj perspektivi. */

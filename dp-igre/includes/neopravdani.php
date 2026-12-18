@@ -354,6 +354,17 @@ function dpig_np_better_than( $date, $position ) {
 	return $all > 5 ? (int) round( 100 * $less / ( $all - 1 ) ) : null;
 }
 
+/** Koliko je današnjih igrača stiglo do koje stanice: niz od 0 do cilja. */
+function dpig_np_spread( $date ) {
+	$out = array_fill( 0, DPIG_NP_GOAL + 1, 0 );
+	foreach ( (array) get_option( dpig_np_counts_key( $date ), array() ) as $slot => $n ) {
+		if ( 0 === strpos( (string) $slot, 's:' ) ) {
+			$out[ min( DPIG_NP_GOAL, max( 0, (int) substr( $slot, 2 ) ) ) ] += (int) $n;
+		}
+	}
+	return $out;
+}
+
 /** Koliko je igrača dalo koji odgovor (svi igrači, i gosti). */
 function dpig_np_count( $date, $q, $index ) {
 	$key            = dpig_np_counts_key( $date );
@@ -400,6 +411,7 @@ function dpig_np_payload( array $st, array $day, $player ) {
 		$out['ending'] = dpig_np_ending( $st['p'] );
 		$out['review'] = dpig_np_review( $st['d'], $day );
 		$out['better'] = dpig_np_better_than( $st['d'], $st['p'] );
+		$out['spread'] = dpig_np_spread( $st['d'] );
 	}
 	if ( ! $player ) {
 		$out['token'] = dpig_np_token( $st );

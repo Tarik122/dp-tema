@@ -235,6 +235,23 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 .np-log-v { width: 1.4em; color: var(--sun); font-size: 26px; text-align: right; }
 .np-sheet .dpig-account { margin-top: 12px; }
 
+/* Raspodjela današnjih bodova. */
+.np-spread { margin: 14px 0 4px; }
+.np-spread figcaption { display: flex; justify-content: space-between; color: var(--dim); font-size: 22px; }
+.np-bars { display: flex; align-items: flex-end; gap: 3px; height: 74px; margin-top: 22px; }
+.np-bar { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; box-shadow: inset 0 -3px 0 #2c3466; }
+.np-bar i { display: block; width: 100%; background: #565d86; }
+.np-bar-k i { background: #a35a22; }
+.np-bar-c i { background: #2f8f55; }
+.np-bar-z i { background: #c99a1f; }
+.np-bar.is-me i { background: #fff; }
+.np-bar b { position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0; color: #fff; font-size: 20px; font-weight: 400; line-height: 1; }
+.np-bars-axis { position: relative; height: 22px; margin-top: 4px; color: var(--dim); font-size: 19px; }
+.np-bars-axis span { position: absolute; top: 0; translate: -50% 0; }
+.np-bars-axis span:first-child, .np-bars-axis span.is-end { translate: none; }
+.np-bars-axis span:first-child { left: 0; }
+.np-bars-axis span.is-end { right: 0; }
+
 /* Šta još ima: Riječ dana i najnoviji tekst. */
 .np-more { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; }
 .dpig-np .np-more-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px 14px; background: var(--navy2); box-shadow: inset 0 0 0 3px var(--line); color: #fff; text-decoration: none; }
