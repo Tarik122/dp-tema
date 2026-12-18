@@ -1141,9 +1141,26 @@ function dp_fullscreen_game( $post ) {
 	return '';
 }
 
+/**
+ * Igre koje imaju svoju sliku za kartice: kratki kod => naziv slike u assets/images.
+ * Igre preko cijelog ekrana su tu same po sebi.
+ */
+function dp_game_covers() {
+	return apply_filters( 'dp_game_covers', array_merge( array( 'dp_wordle' => 'rijecle' ), dp_fullscreen_games() ) );
+}
+
 /** Slika igre za kartice. Od decembra do februara je snijeg, kao i u igri. */
 function dp_game_cover( $post_id ) {
-	$name = dp_fullscreen_game( $post_id );
+	$post = get_post( $post_id );
+	$name = '';
+	if ( $post instanceof WP_Post && 'page' === $post->post_type ) {
+		foreach ( dp_game_covers() as $shortcode => $image ) {
+			if ( has_shortcode( $post->post_content, $shortcode ) ) {
+				$name = $image;
+				break;
+			}
+		}
+	}
 	if ( '' === $name ) {
 		return '';
 	}

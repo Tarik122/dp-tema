@@ -923,7 +923,7 @@
 			cards.push(h('a', { class: 'np-more-card', href: m.rijec }, [
 				h('span', { class: 'np-more-icon', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function (i) { return h('i', { class: 'c' + [2, 0, 1, 2, 0][i] }); })),
 				h('span', { class: 'np-more-txt' }, [
-					h('b', { text: 'Riječ dana' }),
+					h('b', { text: m.rijecName || 'Riječ dana' }),
 					h('span', { text: done ? 'Danas već odigrano. Pogledaj kako drugi stoje.' : 'Još jedna igra za danas: pogodi riječ od pet slova.' })
 				])
 			]));

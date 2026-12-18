@@ -674,6 +674,8 @@ function dpig_np_more() {
 	}
 	if ( $rijec ) {
 		$more['rijec'] = $rijec;
+		$id            = url_to_postid( $rijec );
+		$more['rijecName'] = $id ? html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) : 'Riječ dana';
 	}
 
 	$post = get_posts( array( 'numberposts' => 1, 'post_status' => 'publish', 'ignore_sticky_posts' => true ) );

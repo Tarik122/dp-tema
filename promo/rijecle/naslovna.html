@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Slika igre Riječle za kartice, u istom stilu kao Neopravdani: pikseli, Druga gimnazija.
+     Svijet crta dp-igre/assets/neopravdani-svijet.js. Slike pravi promo/neopravdani/render.mjs.
+     ?zima = snijeg, ?t=0.9 = doba dana (0 noć, 1 jutro) -->
+<style>
+@font-face { font-family: "Jersey 10"; src: url(../../dp-igre/assets/fonts/jersey-10-latin-400-normal.woff2); }
+@font-face { font-family: "Jersey 10"; src: url(../../dp-igre/assets/fonts/jersey-10-latin-ext-400-normal.woff2); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Jersey 15"; src: url(../../dp-igre/assets/fonts/jersey-15-latin-400-normal.woff2); }
+@font-face { font-family: "Jersey 15"; src: url(../../dp-igre/assets/fonts/jersey-15-latin-ext-400-normal.woff2); unicode-range: U+0100-02BA; }
+body { margin: 0; overflow: hidden; background: #141a4a; }
+canvas { display: block; image-rendering: pixelated; }
+.plocice { position: absolute; inset: 0 0 auto; display: flex; justify-content: center; gap: 15px; padding-top: 14vh; }
+.plocice b { display: grid; place-items: center; width: 120px; height: 125px; padding-bottom: 5px; box-sizing: border-box; background: #fff; box-shadow: inset 0 -10px 0 rgba(0,0,0,.18), 10px 10px 0 #141a3c; color: #141414; font: 400 118px/1 "Jersey 15"; }
+.plocice b.p { background: #3b57e8; color: #fff; }
+.plocice b.n { background: #ee8031; color: #fff; }
+.plocice b.m { background: #77776f; color: #fff; }
+@media (max-height: 700px) { .plocice { padding-top: 10vh; } }
+</style>
+<canvas id="c"></canvas>
+<div class="plocice"><b class="n">R</b><b>I</b><b class="p">J</b><b>E</b><b class="m">Č</b><b class="p">L</b><b class="n">E</b></div>
+<script src="../../dp-igre/assets/neopravdani-svijet.js"></script>
+<script>
+var q = new URLSearchParams(location.search);
+Promise.all(['18px "Jersey 10"', '18px "Jersey 15"'].map(function (f) { return document.fonts.load(f, 'AaČ'); })).then(function () {
+	var w = DPIG_SVIJET(document.getElementById('c'), { stops: [], snow: q.has('zima'), still: true, scale: q.has('s') ? +q.get('s') : 3 }), A = w.A;
+	w.start();
+	A.tram = false; A.mode = 'walk'; A.pos = 15; A.time = q.has('t') ? +q.get('t') : 0.9;
+	A.camX = q.has('x') ? +q.get('x') : w.schoolX - 55;
+	w.resize(innerWidth, innerHeight);
+	setTimeout(function () { document.title = 'gotovo'; }, 400);
+});
+</script>

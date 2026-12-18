@@ -460,8 +460,7 @@ p {
 	inset: 0;
 }
 
-.dp-igre-tile:hover .dp-igre-cta,
-.dp-igre-tile:focus-within /* Igre nabrojane na traci: iznad linka cijele trake, da se mogu kliknuti. */
+/* Igre nabrojane na traci: iznad linka cijele trake, da se mogu kliknuti. */
 .dp-igre-links {
 	position: relative;
 	z-index: 2;
