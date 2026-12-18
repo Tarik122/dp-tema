@@ -620,6 +620,47 @@ function dpig_np_home_url() {
 	return $parent ? get_permalink( $parent ) : home_url( '/' );
 }
 
+/**
+ * Šta igra nudi na kraju: Riječ dana i najnoviji tekst na sajtu.
+ * Stranica s Riječi dana se traži po kratkom kodu [dp_wordle].
+ */
+function dpig_np_more() {
+	$more = array( 'site' => home_url( '/' ), 'logo' => DPIG_URL . 'assets/dp-logo.png' );
+
+	$rijec = get_transient( 'dpig_np_rijec' );
+	if ( false === $rijec ) {
+		$ids   = get_posts(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				's'           => '[dp_wordle',
+				'fields'      => 'ids',
+				'numberposts' => 5,
+			)
+		);
+		$rijec = '';
+		foreach ( $ids as $id ) {
+			if ( has_shortcode( get_post_field( 'post_content', $id ), 'dp_wordle' ) ) {
+				$rijec = get_permalink( $id );
+				break;
+			}
+		}
+		set_transient( 'dpig_np_rijec', $rijec, HOUR_IN_SECONDS );
+	}
+	if ( $rijec ) {
+		$more['rijec'] = $rijec;
+	}
+
+	$post = get_posts( array( 'numberposts' => 1, 'post_status' => 'publish', 'ignore_sticky_posts' => true ) );
+	if ( $post ) {
+		$more['post'] = array(
+			'title' => html_entity_decode( get_the_title( $post[0] ), ENT_QUOTES, 'UTF-8' ),
+			'url'   => get_permalink( $post[0] ),
+		);
+	}
+	return $more;
+}
+
 add_shortcode(
 	'dp_neopravdani',
 	function () {
@@ -635,6 +676,7 @@ add_shortcode(
 				'late'     => DPIG_NP_LATE,
 				'question' => DPIG_NP_QUESTIONS,
 				'home'     => dpig_np_home_url(),
+				'more'     => dpig_np_more(),
 			)
 		);
 		// Dok se igra učita, već stoji preko cijelog ekrana, da stranica ispod ne bljesne.

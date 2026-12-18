@@ -4,7 +4,7 @@ Pitanja se pišu u tools/neopravdani/pitanja/*.txt:
 
     == 1                              novi dan
     ? Navedi voće.                    pitanje
-    ~ Svježe voće i bobice.           pojašnjenje ispod pitanja
+    ~ LJ, NJ i DŽ su jedno slovo.     pojašnjenje, samo kad je stvarno potrebno
     1: jabuka, banana                 čest odgovor (1 stanica)
     2: lubenica                       manje čest (2)
     3: kivi|aktinidija                rijedak (3); iza | su drugi nazivi istog odgovora
@@ -107,7 +107,8 @@ def rule_answers(spec):
         if hits:
             found.append((rank, hits))
     n = len(found)
-    cut = [max(5, round(n * 0.03)), max(16, round(n * 0.13)), max(40, round(n * 0.42))]
+    # Jako rijedak je samo zadnjih 40 % riječi po učestalosti.
+    cut = [max(5, round(n * 0.04)), max(16, round(n * 0.18)), max(40, round(n * 0.60))]
     out = []
     for pos, (_, hits) in enumerate(found):
         tier = 1 + sum(pos >= c for c in cut)

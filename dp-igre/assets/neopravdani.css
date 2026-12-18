@@ -128,8 +128,6 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 .np-ready p { margin: 0; text-shadow: 3px 3px 0 var(--navy); }
 .np-ready .np-ready-n { font-size: clamp(60px, 17vw, 104px); line-height: 0.9; animation: np-slam 0.3s steps(5); text-shadow: 4px 4px 0 var(--navy); }
 .np-ready.is-last .np-ready-n { color: var(--sun); }
-.np-ready .np-ready-s { max-width: 13em; margin: 16px auto 0; font-size: 31px; line-height: 1.08; }
-.np-ready .np-ready-tap { margin-top: 16px; color: var(--dim); font-size: 22px; animation: np-tap 1.2s steps(1) infinite; }
 @keyframes np-tap { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.35; } }
 .np-ready-n.is-pop { animation: np-pop 0.25s steps(4); }
 .np-ready-n.is-ring { color: var(--sun); animation: np-shake 0.12s steps(2) infinite; }
@@ -148,7 +146,6 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 .np-timer i.is-off { background: #2c3466; }
 .np-timer-num { width: 1.5em; font-size: 34px; line-height: 1; text-align: right; }
 .np-timer.is-low .np-timer-num { color: #ff6a5c; animation: np-pop 0.25s steps(4); }
-.np-q-count { margin: 8px 0 2px; color: var(--dim); font-size: 23px; }
 .dpig-np .np-q-text { margin: 0; color: #fff; font-size: clamp(34px, 9.6vw, 44px); line-height: 1; text-wrap: balance; }
 .np-q-note { margin: 8px 0 0; color: var(--dim); font-size: 23px; line-height: 1.1; }
 .np-form { display: flex; gap: 8px; margin-top: 14px; }
@@ -162,8 +159,6 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 .np-input::placeholder { color: #6d7597; opacity: 1; }
 .dpig .np-btn-send { min-height: 54px; }
 .np-msg { min-height: 1.1em; margin: 10px 0 0; color: #ffb3a8; font-size: 25px; line-height: 1.1; }
-.np-tries { margin: 2px 0 0; color: var(--dim); font-size: 22px; overflow-wrap: anywhere; }
-.np-tries:empty { display: none; }
 
 /* Otvorena tastatura na telefonu: stisni sve da se vidi i tramvaj. */
 .is-short .np-route { display: none; }
@@ -172,14 +167,12 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 .dpig.is-short .np-ico { width: 38px; }
 .is-short .np-stage { padding-top: 52px; }
 .is-short .np-q { padding: 6px 12px 8px; }
-.is-short .np-q-count, .is-short .np-tries { display: none; }
 .is-short .np-q-text { font-size: 30px; }
 .is-short .np-q-note { margin-top: 3px; font-size: 21px; line-height: 1; }
 .is-short .np-form { margin-top: 8px; }
 .is-short .np-input, .dpig.is-short .np-btn-send { height: 46px; min-height: 46px; }
 .is-short .np-msg { margin-top: 5px; font-size: 22px; }
 .is-short .np-ready { margin-top: 0; }
-.is-short .np-ready .np-ready-tap { margin-top: 8px; }
 .is-short .np-ready .np-ready-n { font-size: 56px; }
 .is-short .np-title { padding-top: 0; }
 .is-short .np-sub { display: none; }
@@ -241,7 +234,21 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 .np-log .is-miss { color: #ff8a7e; }
 .np-log-v { width: 1.4em; color: var(--sun); font-size: 26px; text-align: right; }
 .np-sheet .dpig-account { margin-top: 12px; }
-.np-sheet > .np-dim:last-child { margin-top: 12px; }
+
+/* Šta još ima: Riječ dana i najnoviji tekst. */
+.np-more { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; }
+.dpig-np .np-more-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px 14px; background: var(--navy2); box-shadow: inset 0 0 0 3px var(--line); color: #fff; text-decoration: none; }
+.dpig-np .np-more-card:hover, .dpig-np .np-more-card:focus-visible { box-shadow: inset 0 0 0 3px var(--sun); }
+.np-more-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 22px; line-height: 1.05; color: var(--dim); }
+.np-more-txt b { color: #fff; font-size: 30px; font-weight: 400; line-height: 1; overflow-wrap: anywhere; }
+.np-more-k { color: var(--sun); }
+.np-more-icon { flex: none; display: grid; grid-template-columns: repeat(5, 11px); gap: 3px; }
+.np-more-icon i { width: 11px; height: 11px; background: #565d86; }
+.np-more-icon i.c1 { background: #ffd35c; }
+.np-more-icon i.c2 { background: #39d98a; }
+.np-more-logo { flex: none; width: 67px; height: auto; object-fit: contain; }
+.np-more-icon { width: 67px; }
+.dpig-np .np-more-site { align-self: flex-start; color: var(--dim); font-size: 22px; }
 
 /* ---------- prozori ---------- */
 
@@ -298,7 +305,6 @@ html.np-open, html.np-open body { overflow: hidden; overscroll-behavior: none; }
 	.np-stage { padding-top: 100px; }
 	.np-q { padding: 18px 22px 16px; }
 	.np-ready { padding: 16px 36px 26px; }
-	.np-ready .np-ready-s { max-width: none; font-size: 34px; }
 	.np-sub { font-size: 27px; }
 	.np-lead { font-size: 34px; }
 	.np-dock { padding: 20px 22px; }
