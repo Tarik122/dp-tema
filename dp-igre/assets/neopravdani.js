@@ -905,7 +905,7 @@
 			]);
 		});
 		return h('figure', { class: 'np-spread' }, [
-			h('figcaption', {}, [h('span', { text: 'Današnji igrači' }), h('span', { text: 'ukupno ' + all })]),
+			h('figcaption', { text: 'Današnji igrači' }),
 			h('div', { class: 'np-bars', 'aria-hidden': 'true' }, bars),
 			h('div', { class: 'np-bars-axis', 'aria-hidden': 'true' }, [
 				h('span', { text: '0' }), h('span', { text: String(LATE), style: 'left:' + (100 * (LATE + 0.5) / (GOAL + 1)) + '%' }),
