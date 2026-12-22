@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Odbojka: intervjui</title>
+<!--
+	Karusel: intervjui s humanitarnog odbojkaškog turnira (post 1080×1440).
+	Ljubičasti slajdovi: organizatori. Svijetli slajdovi: učesnici.
+	Tri slajda (22 ekipe, Podrška, Pomozi.ba) imaju i verziju s fotografijom: na <section> dodati klasu "sa-fotografijom".
+	Fotografije prvo proći kroz film.py.
+-->
+<style>
+@font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-style: italic; src: url("../../dp-objave/assets/fonts/lato-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("../../dp-objave/assets/fonts/lato-900.woff2") format("woff2"); }
+
+:root {
+	/* Boje DP moderni (tačne vrijednosti, ne mijenjati). */
+	--plava: #5271fe;       /* oznaka: vijesti */
+	--plava-igre: #3b57e8;  /* samo za igre (pogođeno slovo) */
+	--narandza: #ee8031;    /* oznaka: kultura, sport; naglasak */
+	--zelena: #1f6b4f;      /* oznaka: nauka */
+	--tinta: #141414;       /* oznaka: mišljenje; tamne površine */
+	--ljubicasta: #402f65;  /* glavna pozadina bez fotografije */
+	--svijetla: #ebebee;    /* svijetla pozadina */
+	--mekano: rgba(255, 255, 255, 0.72);
+	--linija: rgba(255, 255, 255, 0.24);
+
+	--m: 64px;              /* margina na slajdu s fotografijom (96px na tekstu) */
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
+
+.slide { position: relative; overflow: hidden; background: var(--ljubicasta); }
+.post { width: 1080px; height: 1440px; }
+.story { width: 1080px; height: 1920px; }
+.ekran { width: 1920px; height: 1080px; }
+
+/* Fotografija preko cijelog slajda + crni prelaz odozdo (jedini dozvoljeni gradijent). */
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.prelaz {
+	position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+	background: linear-gradient(to bottom,
+		rgba(0,0,0,0) 0%, rgba(0,0,0,.02) 8%, rgba(0,0,0,.08) 17%, rgba(0,0,0,.17) 25%,
+		rgba(0,0,0,.29) 33%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.66) 58%,
+		rgba(0,0,0,.74) 67%, rgba(0,0,0,.79) 75%, rgba(0,0,0,.8) 100%);
+}
+
+/* Oznaka (chip): puna boja, oštri uglovi, bijeli tekst. */
+.oznaka {
+	display: inline-block; padding: 0 0.45em; height: 1.45em; line-height: 1.45em;
+	font-size: 38px; font-weight: 700; color: #fff; background: var(--plava); white-space: nowrap;
+}
+.oznaka.narandza { background: var(--narandza); }
+.oznaka.zelena { background: var(--zelena); }
+.oznaka.tinta { background: var(--tinta); }
+
+/* Naslov: Lato Bold, zbijen. */
+.naslov { font-size: 90px; font-weight: 700; line-height: 1.03; letter-spacing: -0.022em; text-wrap: balance; }
+.izjava { font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
+.tekst { font-size: 40px; line-height: 1.38; color: rgba(255, 255, 255, .84); text-wrap: pretty; }
+.autor { font-size: 28px; color: rgba(255, 255, 255, .86); }
+
+/* Logo dolje desno (bijeli na tamnom, crni na svijetlom). */
+.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+.story .logo { bottom: 300px; }
+
+/* Potpis fotografije uspravno uz desnu ivicu. */
+.potpis {
+	position: absolute; right: 26px; bottom: 200px;
+	writing-mode: vertical-rl; transform: rotate(180deg);
+	font-size: 20px; color: rgba(255, 255, 255, .66); white-space: nowrap;
+}
+
+
+/* Svijetli slajd: govore učesnici. */
+.svijetli { background: var(--svijetla); color: var(--tinta); }
+.svijetli .tekst { color: rgba(20, 20, 20, .84); }
+.svijetli .ko { color: rgba(20, 20, 20, .7); }
+.svijetli .ko b { color: var(--tinta); }
+
+/* Ko govori: dolje lijevo, u liniji s logom. */
+.ko { position: absolute; left: 96px; bottom: 76px; font-size: 30px; line-height: 1.2; color: rgba(255, 255, 255, .72); }
+.ko b { color: #fff; }
+
+/* Pitanje i odgovor. */
+.razgovor .sadrzaj { position: absolute; left: 96px; right: 96px; top: 210px; }
+.pitanje { font-size: 72px; font-weight: 700; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.razgovor .tekst { margin-top: 40px; font-size: 44px; }
+.razgovor .tekst + .tekst { margin-top: 26px; }
+
+/* Citat s narandžastom linijom. */
+.citat { position: absolute; left: 96px; right: 80px; top: 50%; transform: translateY(-54%); padding-left: 48px; border-left: 12px solid var(--narandza); }
+.citat p { font-size: 100px; font-weight: 700; line-height: 1.05; letter-spacing: -0.024em; text-wrap: balance; }
+
+/* Naslovna: fotografija gore, crna sjena, tekst ispod igrača. */
+.naslovna { background: #0b0b0b; }
+.naslovna .foto { height: 1120px; }
+.naslovna .prelaz { top: 730px; bottom: auto; height: 391px;
+	background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, rgba(11,11,11,.03) 14%, rgba(11,11,11,.12) 28%, rgba(11,11,11,.28) 42%, rgba(11,11,11,.5) 56%, rgba(11,11,11,.73) 70%, rgba(11,11,11,.91) 85%, #0b0b0b 100%); }
+.naslovna .dno { position: absolute; left: 64px; right: 64px; bottom: 76px; }
+.naslovna .naslov { margin-top: 24px; font-size: 86px; }
+.naslovna .autor { margin-top: 40px; font-size: 30px; line-height: 1.2; }
+
+/* 22 ekipe. */
+.broj .sadrzaj { position: absolute; left: 96px; right: 96px; top: 190px; }
+.broj .cifra { font-size: 620px; font-weight: 900; line-height: .74; letter-spacing: -0.05em; margin-left: -0.035em; }
+.broj .ispod { margin-top: 56px; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.025em; }
+.broj .tekst { margin-top: 48px; font-size: 42px; }
+
+/* Izjava. */
+.puna { background: var(--plava); }
+.puna .izjava { position: absolute; left: 96px; right: 80px; top: 50%; transform: translateY(-54%); font-size: 138px; }
+
+/* Kraj: poziv na stranicu. */
+.kraj .sadrzaj { position: absolute; left: 96px; right: 96px; top: 210px; }
+.kraj .naslov { font-size: 98px; }
+.kraj .adresa { display: inline-block; margin-top: 34px; padding: 0 0.3em; height: 1.45em; line-height: 1.4em; font-size: 82px; font-weight: 700; letter-spacing: -0.02em; background: var(--narandza); }
+.kraj .jos { margin-top: 100px; font-size: 42px; color: var(--mekano); }
+.kraj ul { list-style: none; padding: 0; margin-top: 26px; border-bottom: 2px solid var(--linija); }
+.kraj li { padding: 26px 0; border-top: 2px solid var(--linija); font-size: 42px; font-weight: 700; line-height: 1.2; }
+
+/* Verzije s fotografijom. */
+.samo-foto { display: none; }
+.sa-fotografijom .samo-foto { display: block; }
+.sa-fotografijom .bez-foto { display: none; }
+.ploca .samo-foto.foto { height: 800px; }
+.broj.sa-fotografijom .sadrzaj { top: 850px; }
+.broj.sa-fotografijom .ispod { margin-top: 0; font-size: 170px; }
+.broj.sa-fotografijom .tekst { margin-top: 28px; font-size: 40px; }
+.citatni.sa-fotografijom .citat { top: 870px; transform: none; }
+.citatni.sa-fotografijom .citat p { font-size: 74px; }
+.puna.sa-fotografijom { background: #0b0b0b; }
+.puna.sa-fotografijom .izjava { left: 64px; top: auto; bottom: 72px; right: 190px; transform: none; font-size: 104px; }
+</style>
+</head>
+<body>
+
+<section class="slide post naslovna">
+	<img class="foto" src="foto-naslovna.jpg" alt="">
+	<div class="prelaz"></div>
+	<div class="dno">
+		<span class="oznaka narandza">Sport</span>
+		<h1 class="naslov">„Nije toliko važno<br>ko je osvojio prvo mjesto“</h1>
+		<p class="autor">Intervjui s humanitarnog odbojkaškog turnira</p>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis">Foto: Danin Osmanović</div>
+</section>
+
+<section class="slide post razgovor">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Kako je nastala ideja za turnir?</h2>
+		<p class="tekst">Željeli smo organizovati nešto što bi okupilo što veći broj učenika naše škole, a istovremeno imalo i humanitarni karakter. Odbojka nam se činila kao odličan izbor jer je veliki broj učenika voli igrati.</p>
+		<p class="tekst">Odlučili smo spojiti nešto zabavno i sportsko s nečim korisnim, kako bismo kroz zajedničku aktivnost mogli pomoći drugima.</p>
+	</div>
+	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<section class="slide post broj ploca" data-foto>
+	<img class="foto samo-foto" data-src="foto-DSC4689.jpg" alt="">
+	<div class="sadrzaj">
+		<p class="cifra bez-foto">22</p>
+		<p class="ispod bez-foto">ekipe</p>
+		<p class="ispod samo-foto">22 ekipe</p>
+		<p class="tekst">„Nismo očekivali ovoliki odaziv učenika, a posebno nam je drago što su i oni koji nisu učestvovali u igri došli kako bi podržali svoje prijatelje.“</p>
+	</div>
+	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis samo-foto">Foto: Danin Osmanović</div>
+</section>
+
+<section class="slide post razgovor">
+	<div class="sadrzaj">
+		<h2 class="pitanje">S kojim ste se najvećim izazovima susreli?</h2>
+		<p class="tekst">Mislim da nam je najveći izazov bio uskladiti sve ekipe, napraviti raspored utakmica i pobrinuti se da cijeli turnir funkcioniše kako treba. S obzirom na veliki broj učesnika, bilo je potrebno voditi računa o mnogim detaljima.</p>
+		<p class="tekst">Naravno, pojavile su se i neke nepredviđene situacije, ali smo ih zajednički rješavali u hodu, što nam je dodatno pomoglo da steknemo iskustvo u organizaciji ovakvih događaja.</p>
+	</div>
+	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Kakva je atmosfera među ekipama?</h2>
+		<p class="tekst">Atmosfera među ekipama je zaista dobra. Do sada nam je bilo veoma zabavno, a turnir je odlična prilika za druženje, upoznavanje drugih učenika i razvijanje sportskog duha.</p>
+		<p class="tekst">Iako se svi takmičimo i želimo ostvariti što bolji rezultat, međusobno poštovanje i pozitivna atmosfera su ono što ovaj turnir čini posebnim.</p>
+	</div>
+	<p class="ko"><b>Ibrahim Zubčević,</b> učesnik turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Koji vam je trenutak na terenu bio najizazovniji?</h2>
+		<p class="tekst">Iskreno, teško mi je izdvojiti neki posebno izazovan trenutak. Naša ekipa je poprilično jaka i do sada nismo imali značajnijih poteškoća tokom utakmica.</p>
+		<p class="tekst">Uspjeli smo se dobro organizovati na terenu, što nam je olakšalo igru i omogućilo da uživamo u takmičenju.</p>
+	</div>
+	<p class="ko"><b>Ibrahim Zubčević,</b> učesnik turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post svijetli">
+	<div class="citat"><p>Svi međusobno podržavamo jedni druge, bez obzira na to kojoj ekipi pripadamo.</p></div>
+	<p class="ko"><b>Iman Kljuno,</b> učesnica turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Šta ti znači učešće na ovom turniru?</h2>
+		<p class="tekst">Učešće mi je mnogo značilo jer sam vidjela koliko se učenika odazvalo i učestvovalo u ovakvoj inicijativi. (…) Posebno mi se sviđa činjenica da sve ovo radimo s ciljem prikupljanja novca za one kojima je pomoć potrebna.</p>
+		<p class="tekst">Učenici Druge gimnazije su veoma povezani i ujedinjeni, tako da nam nikada nije teško organizovati nešto ovako lijepo i korisno za druge.</p>
+	</div>
+	<p class="ko"><b>Iman Kljuno,</b> učesnica turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Jeste li očekivali da ćete ovako daleko dogurati?</h2>
+		<p class="tekst">Iskreno, nisam očekivala, prvenstveno zato što na početku nismo znale kako ćemo funkcionisati kao ekipa niti kakve su ostale ekipe. Čak nismo ni znale protiv koga ćemo tačno igrati. Zbog toga nismo očekivale da ćemo ostvariti ovako dobar rezultat i dogurati ovoliko daleko.</p>
+		<p class="tekst">Ipak, od samog početka smo imale veliko povjerenje u svoju igru i timski rad, što se na kraju pokazalo veoma važnim.</p>
+	</div>
+	<p class="ko"><b>Iman Kljuno,</b> učesnica turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post citatni ploca" data-foto>
+	<img class="foto samo-foto" data-src="foto-DSC4546.jpg" alt="">
+	<div class="citat"><p>Podrška učenika, njihovo zadovoljstvo i zajedništvo bili su nam najveća motivacija.</p></div>
+	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis samo-foto">Foto: Danin Osmanović</div>
+</section>
+
+<section class="slide post svijetli">
+	<div class="citat"><p>Rekle bismo da nam je najteže bilo pobijediti same sebe.</p></div>
+	<p class="ko"><b>Asja Sarajlić i Lana Begović,</b> učesnice turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Šta je važnije: dobra strategija ili međusobno povjerenje?</h2>
+		<p class="tekst">Smatramo da su i dobra strategija i međusobno povjerenje podjednako važni. Ipak, kada bismo morale izdvojiti jedno, prednost bismo dale povjerenju.</p>
+		<p class="tekst">Bez njega je teško ostvariti dobru komunikaciju i funkcionisati kao tim, bez obzira na to koliko je strategija kvalitetna.</p>
+	</div>
+	<p class="ko"><b>Asja Sarajlić i Lana Begović,</b> učesnice turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Koja ti je utakmica na ovom turniru bila najdraža?</h2>
+		<p class="tekst">Definitivno posljednja utakmica koju smo odigrali. (…) Iako smo na kraju izgubili, taj meč mi je bio najzanimljiviji i pružio nam je mnogo zabave.</p>
+		<p class="tekst">Mislim da upravo takvi trenuci pokazuju koliko je važno uživati u igri, bez obzira na konačan rezultat.</p>
+	</div>
+	<p class="ko"><b>Kan Merzić,</b> učesnik turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor svijetli">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Koja je najvažnija lekcija koju si naučio?</h2>
+		<p class="tekst">Najvažnija lekcija koju sam naučio jeste da trebamo vjerovati svom timu i svojim prijateljima, ali i da ne smijemo zaboraviti uživati u životu.</p>
+		<p class="tekst">Mislim da je važno da se svi družimo, međusobno podržavamo i stvaramo lijepe uspomene, jer upravo to daje posebnu vrijednost ovakvim događajima.</p>
+	</div>
+	<p class="ko"><b>Kan Merzić,</b> učesnik turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+
+<section class="slide post razgovor">
+	<div class="sadrzaj">
+		<h2 class="pitanje">Koju poruku želite poslati mladima?</h2>
+		<p class="tekst">Naš prvenstveni cilj bio je pomoći drugima, ali i pokazati da mi kao učenici možemo samostalno pokrenuti inicijativu i napraviti nešto lijepo za svoju zajednicu.</p>
+		<p class="tekst">Željeli smo poslati poruku da za činjenje dobrih djela nisu potrebni veliki resursi, već prvenstveno volja, zajedništvo i spremnost da se uloži trud.</p>
+	</div>
+	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<section class="slide post puna" data-foto>
+	<img class="foto samo-foto" data-src="foto-DSC4707.jpg" alt="">
+	<div class="prelaz samo-foto"></div>
+	<p class="izjava">Sav prikupljeni novac ide organizaciji Pomozi.ba.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis samo-foto">Foto: Danin Osmanović</div>
+</section>
+
+<section class="slide post kraj">
+	<div class="sadrzaj">
+		<h2 class="naslov">Cijele intervjue pročitajte na</h2>
+		<p class="adresa">drugaperspektiva.org</p>
+		<p class="jos">Tamo pročitajte i:</p>
+		<ul>
+			<li>Zašto je turnir trajao dva dana?</li>
+			<li>Šta ekipe rade između utakmica?</li>
+			<li>Hoće li se turnir ponoviti?</li>
+		</ul>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<script>
+/* Bosanska tipografija za sve tekstove: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
+/* dizajn.html?pregled prikazuje verzije s fotografijom. */
+if (/pregled/.test(location.search)) {
+	document.querySelectorAll('[data-foto]').forEach(function (s) { s.classList.add('sa-fotografijom'); });
+}
+document.querySelectorAll('.sa-fotografijom img[data-src]').forEach(function (i) { i.src = i.dataset.src; });
+(function () {
+	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	var n;
+	while ((n = walker.nextNode())) {
+		if (n.parentNode.closest('script, style')) continue;
+		n.nodeValue = n.nodeValue
+			.replace(/\.\.\./g, '…')
+			.replace(/(^|[\s(\[ ])["“”″˝]/g, '$1„')
+			.replace(/["“”″˝]/g, '“')
+			.replace(/ - /g, ' – ')
+			.replace(/(?<=^|[\s („])([aiouskvzAIOUSKVZ]) +/g, '$1 ');
+	}
+})();
+</script>
+</body>
+</html>
