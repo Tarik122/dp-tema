@@ -1,6 +1,7 @@
 """Blagi filmski izgled za fotografije s turnira: posvijetli, toplija svjetla, mekše sjene, sitno zrno.
 
 python3 promo/odbojka-intervjui/film.py ULAZ IZLAZ SIRINA VISINA [cx cy zum] [svjetlina]
+ULAZ: .NEF (treba pip install rawpy) ili .jpg. Originali su u Drive folderu s turnira, nisu u repozitoriju.
 SIRINA i VISINA su u pikselima gotovog slajda (2x). cx, cy: središte kadra (0-1). zum: 1 = najširi kadar.
 """
 import sys
@@ -22,39 +23,46 @@ def blur(a, r):
     return a
 
 
+def ucitaj(put):
+    """Fotografija kao linearne vrijednosti 0-1, uspravno okrenuta."""
+    if put.lower().endswith(".nef"):
+        import rawpy
+        with rawpy.imread(put) as r:
+            a = r.postprocess(use_camera_wb=True, no_auto_bright=True, output_bps=16, gamma=(1, 1))
+        return a.astype(np.float32) / 65535
+    im = ImageOps.exif_transpose(Image.open(put)).convert("RGB")
+    return (np.asarray(im).astype(np.float32) / 255) ** 2.2
+
+
 def film(ulaz, izlaz, w, h, cx=0.5, cy=0.5, zum=1.0, cilj=0.50):
-    im = ImageOps.exif_transpose(Image.open(ulaz)).convert("RGB")
-    iw, ih = im.size
+    lin = ucitaj(ulaz)
+    ih, iw = lin.shape[:2]
     k = min(iw / w, ih / h) / zum
     kw, kh = w * k, h * k
     x = min(max(cx * iw - kw / 2, 0), iw - kw)
     y = min(max(cy * ih - kh / 2, 0), ih - kh)
-    im = im.resize((w, h), Image.LANCZOS, box=(x, y, x + kw, y + kh))
-    a = np.asarray(im).astype(np.float64) / 255
-
-    # Ekspozicija: srednji ton na isto mjesto, svjetla se meko savijaju umjesto da izgore.
-    lin = a ** 2.2
+    lin = np.stack([np.asarray(Image.fromarray(lin[..., c]).resize((w, h), Image.LANCZOS, box=(x, y, x + kw, y + kh))) for c in range(3)], -1)
+    lin = np.clip(lin, 0, None).astype(np.float64)
 
     # Bijela: zidovi i svjetla u sali vuku na zeleno ili plavo, pa se djelimično vraćaju na neutralno.
     y_ = lin @ LUM
     svijetlo = lin[(y_ > np.percentile(y_, 75)) & (y_ < np.percentile(y_, 97))].mean(0)
-    lin = lin * (svijetlo @ LUM / np.maximum(svijetlo, 1e-4)) ** 0.6
+    lin = lin * (svijetlo @ LUM / np.maximum(svijetlo, 1e-4)) ** 0.8
 
     med = np.median(lin @ LUM)
-    ev = np.clip((cilj ** 2.2) / max(med, 1e-4), 0.8, 5.0)
+    ev = np.clip((cilj ** 2.2) / max(med, 1e-4), 0.8, 16.0)
     lin = lin * ev
     prag = 0.55
     lin = np.where(lin > prag, prag + (1 - prag) * (1 - np.exp(-(lin - prag) / (1 - prag))), lin)
     a = np.clip(lin, 0, 1) ** (1 / 2.2)
 
-    # Blagi kontrast (S-krivulja), pa podignuta crna i spuštena bijela.
+    # Kontrast (S-krivulja), pa podignuta crna i spuštena bijela.
     s = a * a * (3 - 2 * a)
-    a = a * 0.65 + s * 0.35
-    a = 0.040 + a * 0.925
+    a = a * 0.35 + s * 0.65
+    a = 0.034 + a * 0.940
 
-    # Malo manje boje; tople svijetle zone, hladnije sjene.
+    # Tople svijetle zone, hladnije sjene.
     y_ = (a @ LUM)[..., None]
-    a = y_ + (a - y_) * 0.88
     a += (1 - y_) ** 2 * np.array([-0.010, 0.004, 0.012]) + y_ ** 2 * np.array([0.026, 0.008, -0.028])
 
     # Crvenkasti sjaj oko jakih svjetala, kao na pravom filmu.
@@ -66,7 +74,7 @@ def film(ulaz, izlaz, w, h, cx=0.5, cy=0.5, zum=1.0, cilj=0.50):
     z = blur(r.normal(0, 1, (h, w, 1)), 0.9)
     z /= z.std()
     y_ = (a @ LUM)[..., None]
-    a += z * 0.017 * (0.45 + 2.2 * np.clip(y_ * (1 - y_), 0, 0.25))
+    a += z * 0.014 * (0.45 + 2.2 * np.clip(y_ * (1 - y_), 0, 0.25))
 
     Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8)).save(izlaz, quality=90, subsampling=0)
 

@@ -6,7 +6,6 @@
 <!--
 	Karusel: intervjui s humanitarnog odbojkaškog turnira (post 1080×1440).
 	Ljubičasti slajdovi: organizatori. Svijetli slajdovi: učesnici.
-	Tri slajda (22 ekipe, Podrška, Pomozi.ba) imaju i verziju s fotografijom: na <section> dodati klasu "sa-fotografijom".
 	Fotografije prvo proći kroz film.py.
 -->
 <style>
@@ -95,20 +94,18 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .citat { position: absolute; left: 96px; right: 80px; top: 50%; transform: translateY(-54%); padding-left: 48px; border-left: 12px solid var(--narandza); }
 .citat p { font-size: 100px; font-weight: 700; line-height: 1.05; letter-spacing: -0.024em; text-wrap: balance; }
 
-/* Naslovna: fotografija gore, crna sjena, tekst ispod igrača. */
-.naslovna { background: #0b0b0b; }
-.naslovna .foto { height: 1120px; }
-.naslovna .prelaz { top: 730px; bottom: auto; height: 391px;
-	background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, rgba(11,11,11,.03) 14%, rgba(11,11,11,.12) 28%, rgba(11,11,11,.28) 42%, rgba(11,11,11,.5) 56%, rgba(11,11,11,.73) 70%, rgba(11,11,11,.91) 85%, #0b0b0b 100%); }
+/* Naslovna. */
 .naslovna .dno { position: absolute; left: 64px; right: 64px; bottom: 76px; }
-.naslovna .naslov { margin-top: 24px; font-size: 86px; }
-.naslovna .autor { margin-top: 40px; font-size: 30px; line-height: 1.2; }
+.naslovna .naslov { margin-top: 24px; }
+.naslovna .autor { margin-top: 38px; font-size: 30px; line-height: 1.2; }
 
-/* 22 ekipe. */
-.broj .sadrzaj { position: absolute; left: 96px; right: 96px; top: 190px; }
-.broj .cifra { font-size: 620px; font-weight: 900; line-height: .74; letter-spacing: -0.05em; margin-left: -0.035em; }
-.broj .ispod { margin-top: 56px; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.025em; }
-.broj .tekst { margin-top: 48px; font-size: 42px; }
+/* Fotografija gore, tekst na ploči ispod. */
+.ploca .foto { height: 800px; }
+.broj .sadrzaj { position: absolute; left: 96px; right: 96px; top: 850px; }
+.broj .ispod { font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.025em; }
+.broj .tekst { margin-top: 28px; }
+.ploca .citat { top: 866px; transform: none; }
+.ploca .citat p { font-size: 74px; }
 
 /* Izjava. */
 .puna { background: var(--plava); }
@@ -122,18 +119,6 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .kraj ul { list-style: none; padding: 0; margin-top: 26px; border-bottom: 2px solid var(--linija); }
 .kraj li { padding: 26px 0; border-top: 2px solid var(--linija); font-size: 42px; font-weight: 700; line-height: 1.2; }
 
-/* Verzije s fotografijom. */
-.samo-foto { display: none; }
-.sa-fotografijom .samo-foto { display: block; }
-.sa-fotografijom .bez-foto { display: none; }
-.ploca .samo-foto.foto { height: 800px; }
-.broj.sa-fotografijom .sadrzaj { top: 850px; }
-.broj.sa-fotografijom .ispod { margin-top: 0; font-size: 170px; }
-.broj.sa-fotografijom .tekst { margin-top: 28px; font-size: 40px; }
-.citatni.sa-fotografijom .citat { top: 870px; transform: none; }
-.citatni.sa-fotografijom .citat p { font-size: 74px; }
-.puna.sa-fotografijom { background: #0b0b0b; }
-.puna.sa-fotografijom .izjava { left: 64px; top: auto; bottom: 72px; right: 190px; transform: none; font-size: 104px; }
 </style>
 </head>
 <body>
@@ -143,8 +128,8 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<div class="prelaz"></div>
 	<div class="dno">
 		<span class="oznaka narandza">Sport</span>
-		<h1 class="naslov">„Nije toliko važno<br>ko je osvojio prvo mjesto“</h1>
-		<p class="autor">Intervjui s humanitarnog odbojkaškog turnira</p>
+		<h1 class="naslov">Intervjuisali smo<br>učesnike i organizatore<br>odbojkaškog turnira</h1>
+		<p class="autor">Humanitarni turnir u Drugoj gimnaziji okupio je 22 ekipe</p>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 	<div class="potpis">Foto: Danin Osmanović</div>
@@ -160,17 +145,15 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<section class="slide post broj ploca" data-foto>
-	<img class="foto samo-foto" data-src="foto-DSC4689.jpg" alt="">
+<section class="slide post broj ploca">
+	<img class="foto" src="foto-DSC4689.jpg" alt="">
 	<div class="sadrzaj">
-		<p class="cifra bez-foto">22</p>
-		<p class="ispod bez-foto">ekipe</p>
-		<p class="ispod samo-foto">22 ekipe</p>
+		<p class="ispod">22 ekipe</p>
 		<p class="tekst">„Nismo očekivali ovoliki odaziv učenika, a posebno nam je drago što su i oni koji nisu učestvovali u igri došli kako bi podržali svoje prijatelje.“</p>
 	</div>
 	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
-	<div class="potpis samo-foto">Foto: Danin Osmanović</div>
+	<div class="potpis">Foto: Danin Osmanović</div>
 </section>
 
 <section class="slide post razgovor">
@@ -229,12 +212,12 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
 </section>
 
-<section class="slide post citatni ploca" data-foto>
-	<img class="foto samo-foto" data-src="foto-DSC4546.jpg" alt="">
-	<div class="citat"><p>Podrška učenika, njihovo zadovoljstvo i zajedništvo bili su nam najveća motivacija.</p></div>
+<section class="slide post ploca">
+	<img class="foto" src="foto-DSC4546.jpg" alt="">
+	<div class="citat"><p>Nije toliko važno ko je osvojio prvo mjesto, koliko je važno zbog čega smo se svi okupili.</p></div>
 	<p class="ko"><b>Džana Ćelam i Danin Osmanović,</b> organizatori turnira</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
-	<div class="potpis samo-foto">Foto: Danin Osmanović</div>
+	<div class="potpis">Foto: Danin Osmanović</div>
 </section>
 
 <section class="slide post svijetli">
@@ -283,12 +266,9 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<section class="slide post puna" data-foto>
-	<img class="foto samo-foto" data-src="foto-DSC4707.jpg" alt="">
-	<div class="prelaz samo-foto"></div>
+<section class="slide post puna">
 	<p class="izjava">Sav prikupljeni novac ide organizaciji Pomozi.ba.</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
-	<div class="potpis samo-foto">Foto: Danin Osmanović</div>
 </section>
 
 <section class="slide post kraj">
@@ -307,11 +287,6 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 
 <script>
 /* Bosanska tipografija za sve tekstove: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
-/* dizajn.html?pregled prikazuje verzije s fotografijom. */
-if (/pregled/.test(location.search)) {
-	document.querySelectorAll('[data-foto]').forEach(function (s) { s.classList.add('sa-fotografijom'); });
-}
-document.querySelectorAll('.sa-fotografijom img[data-src]').forEach(function (i) { i.src = i.dataset.src; });
 (function () {
 	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 	var n;
