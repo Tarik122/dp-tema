@@ -74,30 +74,34 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 }
 
 
-.bez { --m: 96px; background: var(--tinta); }
-/* Promo fotografija je vodoravna: puna širina gore, donja ivica prelazi u tamnu podlogu. */
-.bez .foto { inset: 0 0 auto 0; height: 894px; }
-.bez .prelaz { top: 594px; height: 301px; bottom: auto;
-	background: linear-gradient(to bottom, rgba(20,20,20,0) 0%, rgba(20,20,20,.08) 15%, rgba(20,20,20,.27) 32%, rgba(20,20,20,.55) 52%, rgba(20,20,20,.82) 72%, rgba(20,20,20,.96) 88%, #141414 100%); }
-.bez .dno { position: absolute; left: var(--m); right: 64px; bottom: 300px; }
-.bez .naslov { margin-top: 28px; font-size: 124px; }
-.bez .autor { margin-top: 36px; font-size: 38px; line-height: 1.35; }
-.bez .autor + .autor { margin-top: 22px; }
-.bez .potpis { bottom: auto; top: 640px; }
+.bez { --m: 96px; }
+/* Promo fotografija puna širina gore, ljubičasta ploča ispod, oznaka na samoj ivici. */
+.bez .foto { inset: 0 0 auto 0; height: 880px; object-position: 50% 0; }
+.bez .oznaka { position: absolute; left: var(--m); top: 852px; }
+.bez .panel { position: absolute; left: var(--m); right: var(--m); top: 948px; }
+.bez .naslov { font-size: 138px; line-height: 1; letter-spacing: -0.028em; }
+.bez .tekst { margin-top: 30px; font-size: 38px; }
+.detalji { list-style: none; padding: 0; margin-top: 44px; border-top: 2px solid var(--linija); }
+.detalji li { display: flex; justify-content: space-between; padding: 17px 0 19px; border-bottom: 2px solid var(--linija); font-size: 38px; line-height: 1.25; }
+.detalji span { color: var(--mekano); }
+.bez .potpis { bottom: auto; top: 690px; color: rgba(20, 20, 20, .8); }
+.bez .logo { right: 96px; bottom: 232px; }
 </style>
 </head>
 <body>
 
 <section class="slide story bez">
 	<img class="foto" src="foto.jpg" alt="">
-	<div class="prelaz"></div>
-	<div class="dno">
-		<span class="oznaka narandza">Umjetnost i kultura</span>
-		<h1 class="naslov">Grupa Bez<br>u četvrtak<br>svira u BKC-u</h1>
-		<p class="autor">Bubnjeve svira Alden Telalagić iz Druge gimnazije</p>
-		<p class="autor">24. decembar u 20 sati, s grupom Shizif<br><b>Ulaz je besplatan</b></p>
-	</div>
 	<div class="potpis">Foto: promo</div>
+	<span class="oznaka narandza">Umjetnost i kultura</span>
+	<div class="panel">
+		<h1 class="naslov">Grupa Bez<br>svira u BKC-u</h1>
+		<p class="tekst">Bubnjeve svira Alden Telalagić iz Druge gimnazije.</p>
+		<ul class="detalji">
+			<li><span>Četvrtak, 24. decembar</span><b>20:00</b></li>
+			<li><span>S grupom Shizif</span><b>Ulaz besplatan</b></li>
+		</ul>
+	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
