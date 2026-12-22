@@ -83,7 +83,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:image -->
-<figure class="wp-block-image"><img alt="Igrač u crnoj majici, s leđa, u skoku pruža ruku prema žuto-plavoj lopti"/><figcaption class="wp-element-caption">U skoku prema lopti. Foto: Danin Osmanović</figcaption></figure>
+<figure class="wp-block-image"><img alt="Igrač u crnoj majici, s leđa, u skoku pruža ruku prema žuto-plavoj lopti"/><figcaption class="wp-element-caption">U skoku prema lopti. Foto: Uma Veladžić</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"is-style-pitanje"} -->
