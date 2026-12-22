@@ -2,11 +2,11 @@
 <html lang="bs">
 <head>
 <meta charset="utf-8">
-<title>Ponesi svoj sapun: karusel</title>
+<title>Sapun i toalet-papir: karusel</title>
 <!--
-	Karusel uz tekst „Ponesi svoj sapun“ (decembar 2026).
+	Karusel uz tekst „Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira“ (decembar 2026).
 	Slajd 1 je naslovna: ubaciti fotografiju kao promo/sapun/foto.jpg i ponovo pokrenuti render.mjs.
-	Slajdovi 2–9 su jedna duga slika (8640×1440): zid toaleta i traka toalet-papira. Svaki slajd
+	Slajdovi 2–10 su jedna duga slika (9720×1440): zid toaleta i traka toalet-papira. Svaki slajd
 	pokazuje svojih 1080 px, pa se crtež nastavlja kad se prevuče.
 -->
 <style>
@@ -44,7 +44,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .potpis { position: absolute; right: 26px; bottom: 200px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 20px; color: rgba(255,255,255,.66); white-space: nowrap; }
 
 /* ---- Panorama ---- */
-.panorama { position: absolute; left: 0; top: 0; width: 8640px; height: 1440px; }
+.panorama { position: absolute; left: 0; top: 0; width: 9720px; height: 1440px; }
 .panorama > svg { position: absolute; inset: 0; }
 .dio { position: absolute; top: 0; width: 1080px; height: 1440px; }
 .dio > * { position: absolute; }
@@ -64,22 +64,22 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<div class="prelaz"></div>
 	<div class="dno">
 		<span class="oznaka">Vijesti o školi</span>
-		<h1 class="naslov">U Drugoj gimnaziji<br>učenici već dvije<br>godine nemaju sapun<br>ni toalet-papir</h1>
+		<h1 class="naslov">Učenici Druge gimnazije<br>već dvije godine<br>nemaju sapuna<br>ni toalet-papira</h1>
 		<p class="autor">Piše: [ime i prezime]</p>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 	<div class="potpis">Foto: [ime i prezime]</div>
 </section>
 
-<!-- 2–9. Panorama. Prvi slajd nosi original, ostali kopiju pomjerenu ulijevo. -->
+<!-- 2–10. Panorama. Prvi slajd nosi original, ostali kopiju pomjerenu ulijevo. -->
 <section class="slide" id="prvi">
 	<div class="panorama" id="panorama">
-		<svg id="crtez" width="8640" height="1440" viewBox="0 0 8640 1440" aria-hidden="true"></svg>
+		<svg id="crtez" width="9720" height="1440" viewBox="0 0 9720 1440" aria-hidden="true"></svg>
 
 		<!-- 2 -->
 		<div class="dio" style="left:0">
 			<div class="papir" style="left:504px;right:40px"><p style="font-size:62px">Dvije godine<br>provjeravamo<br>učeničke toalete<br>Druge gimnazije.</p></div>
-			<p class="tekst" style="left:504px;top:640px;width:480px">Svakog polugodišta po jednu sedmicu obilazimo svih šest i zapisujemo ima li sapuna i papira.</p>
+			<p class="tekst" style="left:504px;top:640px;width:480px">Jednu sedmicu u svakom polugodištu svaki dan obilazimo svih šest i zapisujemo ima li sapuna i papira.</p>
 		</div>
 
 		<!-- 3 -->
@@ -92,7 +92,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 		<!-- 4 -->
 		<div class="dio" style="left:2160px">
 			<div class="papir"><p>Neko od učenika je zato<br>u toaletu ostavio šampon.</p></div>
-			<p class="tekst" style="left:440px;top:650px;width:540px">Nije predviđen za pranje ruku, ali se barem pjeni.</p>
+			<p class="tekst" style="left:440px;top:650px;width:540px">To je najbliže sapunu što smo našli za dvije godine.</p>
 		</div>
 
 		<!-- 5 -->
@@ -106,7 +106,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 			<div class="papir"><p style="font-size:372px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-left:-13px">73%</p></div>
 			<p class="zid" style="left:96px;top:640px;width:560px">učenika iz naše ankete izbjegava školski toalet.</p>
 			<p class="tekst" style="left:96px;top:900px;width:540px">Najčešće zato što nema papira ni sapuna.</p>
-			<p class="sitno" style="left:96px;top:1294px">Anketa je bila dobrovoljna,<br>a popunio ju je 131 učenik.</p>
+			<p class="sitno" style="left:96px;top:1294px">Anketa Druge perspektive,<br>131 učenik.</p>
 		</div>
 
 		<!-- 7 -->
@@ -119,17 +119,23 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 
 		<!-- 8 -->
 		<div class="dio" style="left:6480px">
-			<p class="zid" style="left:96px;top:690px;width:900px">U planu nabavki škole je harmonika za 5.000 KM. Sapun i papir se ne spominju.</p>
-			<p class="tekst" style="left:96px;top:1010px;width:860px">Za čišćenje škole planirano je 15.000 KM, ali se ne vidi ima li u tome sapuna i papira.</p>
-			<p class="sitno" style="left:96px;top:1294px;width:760px">Plan nabavki za 2026. godinu, iznosi bez PDV-a.<br>Planirano ne znači i kupljeno.</p>
+			<div class="papir"><p>Prva gimnazija ima<br>i sapun i papir, iako<br>ima manje novca.</p></div>
+			<p class="tekst" style="left:708px;top:640px;width:308px">Od Kantona Druga dobija tri puta manje, ali ukupno ima dva i po puta više.</p>
+			<p class="sitno" style="left:96px;top:1294px;width:780px">Materijal i sitni inventar, Budžet Kantona za 2026.<br>Za sapun i papir: učenica Prve gimnazije.</p>
 		</div>
 
 		<!-- 9 -->
 		<div class="dio" style="left:7560px">
-			<div class="papir"><p style="font-size:84px;font-weight:900;letter-spacing:-.025em;line-height:1">Ponesi<br>svoj<br>sapun</p></div>
-			<p class="zid" style="left:96px;top:640px;width:500px">Pročitajte<br>cijeli tekst</p>
-			<p class="tekst" style="left:96px;top:816px;width:490px">Šta je tačno odgovorila uprava, ko bi trebao platiti sapun i ko je ponudio da donese svoj.</p>
-			<p class="adresa" style="left:96px;top:1116px"><span class="oznaka" style="background:var(--narandza);font-size:46px">drugaperspektiva.org</span></p>
+			<p class="zid" style="left:96px;top:690px;width:900px">U planu nabavki škole je harmonika za 5.000 KM. Sapun i papir se ne spominju.</p>
+			<p class="tekst" style="left:96px;top:1010px;width:860px">Za čišćenje škole planirano je 15.000 KM, ali se ne zna ima li u tome sapuna i papira.</p>
+			<p class="sitno" style="left:96px;top:1294px;width:760px">Plan nabavki za 2026. godinu.<br>Planirano ne znači i kupljeno.</p>
+		</div>
+
+		<!-- 10 -->
+		<div class="dio" style="left:8640px">
+			<div class="papir"><p style="font-size:84px;font-weight:900;letter-spacing:-.025em;line-height:1">Pročitajte<br>cijeli<br>tekst</p></div>
+			<p class="tekst" style="left:96px;top:640px;width:500px">Šta još piše u odgovoru Uprave, ko bi trebao platiti sapun i ko se ponudio da ga pravi za cijelu školu.</p>
+			<p class="adresa" style="left:96px;top:1030px"><span class="oznaka" style="background:var(--narandza);font-size:46px">drugaperspektiva.org</span></p>
 		</div>
 	</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
@@ -141,6 +147,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 <section class="slide" data-pomak="5"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
 <section class="slide" data-pomak="6"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
 <section class="slide" data-pomak="7"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
+<section class="slide" data-pomak="8"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
 
 <script src="crtez.js"></script>
 <script>
@@ -157,7 +164,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 			.replace(/(\d) KM/g, '$1\u00a0KM');
 	}
 })();
-/* Ista panorama na slajdovima 3–9, svaki put pomjerena za 1080 px. */
+/* Ista panorama na slajdovima 3–10, svaki put pomjerena za 1080 px. */
 var izvor = document.getElementById('panorama');
 document.querySelectorAll('[data-pomak]').forEach(function (s) {
 	var kopija = izvor.cloneNode(true);

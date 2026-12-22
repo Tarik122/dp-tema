@@ -12,13 +12,13 @@
 	function g(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ')">' + s + '</g>'; }
 
 	/* ---- Zid s pločicama i pod ---- */
-	add(r(0, 0, 8640, 1440, ZID));
+	add(r(0, 0, 9720, 1440, ZID));
 	var d = '';
-	for (var x = 0; x <= 8640; x += 180) d += 'M' + x + ' 0V' + POD;
-	for (var y = 160; y < POD; y += 180) d += 'M0 ' + y + 'H8640';
+	for (var x = 0; x <= 9720; x += 180) d += 'M' + x + ' 0V' + POD;
+	for (var y = 160; y < POD; y += 180) d += 'M0 ' + y + 'H9720';
 	add('<path d="' + d + '" stroke="' + FUGA + '" stroke-width="5" fill="none"/>');
-	add(r(0, POD, 8640, 200, TAMNO));
-	add(r(0, POD - 26, 8640, 26, PLOCA));
+	add(r(0, POD, 9720, 200, TAMNO));
+	add(r(0, POD - 26, 9720, 26, PLOCA));
 
 	/* ---- WC šolja; na kotliću stoji rolna ---- */
 	function wc() {
@@ -105,6 +105,24 @@
 			return '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="13" fill="' + SJ2 + '"/><path d="M' + (t[0] - 6) + ' ' + (t[1] - 6) + 'l12 12" stroke="' + TAMNO + '" stroke-width="4"/>';
 		}).join('')));
 
+	/* ---- Peškiri: dužina od šipke je iznos (8 px = 1.000 KM) ---- */
+	function peskir(x, naziv, iznos, boja, sjena, tekst) {
+		var w = 262, y = 640, h = iznos * 8, s = '';
+		s += r(0, y, w, h, boja) + r(w - 20, y, 20, h, sjena) + r(0, y + h - 44, w, 10, sjena) + r(0, y + h - 26, w, 10, sjena);
+		s += '<text x="22" y="' + (y + 74) + '" font-family="Lato" font-size="38" fill="' + tekst + '">' + naziv + '</text>';
+		s += '<text x="21" y="' + (y + 124) + '" font-family="Lato" font-weight="900" font-size="42" letter-spacing="-1.2" fill="' + tekst + '">' + iznos.toFixed(1) + '00 KM</text>';
+		return g(x, 0, s);
+	}
+	add(peskir(6 * S + 100, 'Prva', 25.9, B, SJ, T)); add(peskir(6 * S + 384, 'Druga', 67.3, N, N2, B));
+	add(r(6 * S + 78, 628, 590, 22, SJ2, 11) + r(6 * S + 72, 612, 24, 54, SV, 8) + r(6 * S + 650, 612, 24, 54, SV, 8));
+	/* polica Prve gimnazije: sapun i papir */
+	add(g(6 * S + 100, 0,
+		r(0, 1130, 262, 18, B, 4) + r(0, 1144, 262, 8, SJ)
+		+ r(20, 1010, 88, 120, B, 14) + r(84, 1010, 24, 120, SJ, 12) + r(20, 1052, 88, 44, PLOCA)
+		+ '<path d="M64 1008 V976 M80 976 H34 V990" fill="none" stroke="' + SJ2 + '" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+		+ p('M134 1022 V1130 H238 V1022Z', B) + r(208, 1022, 30, 108, SJ)
+		+ '<ellipse cx="186" cy="1022" rx="52" ry="16" fill="' + SV + '"/><ellipse cx="186" cy="1022" rx="18" ry="6" fill="' + N + '"/>'));
+
 	/* ---- Traka toalet-papira ---- */
 	function val(x) { return 9 * Math.sin(x / 1080 * Math.PI * 1.5); }
 	function traka(x0, x1, pomak, boja, kraj) {
@@ -114,8 +132,8 @@
 		for (x = x1; x >= x0; x -= 20) b += x + ' ' + (V2 + pomak + val(x)).toFixed(1) + ' L';
 		return p((a + b).slice(0, -2) + 'Z', boja);
 	}
-	var HL = 6 * S + 70, HD = 6 * S + 1010;      // lijeva i desna ivica harmonike
-	var KRAJ = 7 * S + 500;
+	var HL = 7 * S + 70, HD = 7 * S + 1010;      // lijeva i desna ivica harmonike
+	var KRAJ = 8 * S + 556;
 	add(traka(280, HL + 60, 16, TAMNO)); add(traka(HD - 60, KRAJ, 16, TAMNO, true));
 	add(traka(280, HL + 60, 0, B)); add(traka(HD - 60, KRAJ, 0, B, true));
 	/* perforacija uz desnu ivicu svakog slajda, da ne siječe tekst */
@@ -156,8 +174,8 @@
 	for (i = 0; i < 8; i++) for (var j = 0; j < 3; j++) add('<circle cx="' + (HD - 112 + j * 36) + '" cy="' + (152 + i * 55.5) + '" r="11" fill="#fff"/>');
 
 	/* ---- Kraj: ista WC šolja, prazna kartonska rolna ---- */
-	add(g(7 * S + 640, 0, wc()));
-	add(g(7 * S + 640 + 122, 0,
+	add(g(8 * S + 640, 0, wc()));
+	add(g(8 * S + 640 + 122, 0,
 		p('M0 226 V556 A60 18 0 0 0 120 556 V226Z', N) + p('M88 226 H120 V556 A60 18 0 0 1 88 571Z', N2)
 		+ '<ellipse cx="60" cy="226" rx="60" ry="18" fill="#f5a468"/><ellipse cx="60" cy="228" rx="49" ry="13" fill="' + TAMNO + '"/>'));
 
