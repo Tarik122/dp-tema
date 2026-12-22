@@ -75,17 +75,14 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 
 
 .bez { --m: 96px; background: var(--tinta); }
-/* Fotografija pomjerena gore da tekst ne prelazi preko lica; prelaz je na donjoj ivici fotografije potpuno taman. */
-.bez .foto { top: -380px; }
-.bez .prelaz { top: 960px; height: 580px; bottom: auto;
-	background: linear-gradient(to bottom, rgba(20,20,20,0) 0%, rgba(20,20,20,.06) 10%, rgba(20,20,20,.2) 22%, rgba(20,20,20,.42) 35%, rgba(20,20,20,.64) 48%, rgba(20,20,20,.81) 62%, rgba(20,20,20,.93) 78%, rgba(20,20,20,.985) 91%, #141414 100%); }
-.bez .dno { position: absolute; left: var(--m); right: 96px; bottom: 236px; }
-.bez .naslov { margin-top: 24px; font-size: 88px; }
-.bez .autor { margin-top: 26px; font-size: 34px; line-height: 1.35; }
-.bez .logo { bottom: 236px; }
-.bez .potpis { bottom: 370px; }
-/* Samo za pregled: gdje ide Instagram stiker s linkom. */
-.stiker { display: inline-block; vertical-align: top; margin-left: 20px; height: 55px; line-height: 55px; padding: 0 22px; border-radius: 14px; background: rgba(255,255,255,.22); font-size: 32px; }
+/* Promo fotografija je vodoravna: puna širina gore, donja ivica prelazi u tamnu podlogu. */
+.bez .foto { inset: 0 0 auto 0; height: 894px; }
+.bez .prelaz { top: 594px; height: 301px; bottom: auto;
+	background: linear-gradient(to bottom, rgba(20,20,20,0) 0%, rgba(20,20,20,.08) 15%, rgba(20,20,20,.27) 32%, rgba(20,20,20,.55) 52%, rgba(20,20,20,.82) 72%, rgba(20,20,20,.96) 88%, #141414 100%); }
+.bez .dno { position: absolute; left: var(--m); right: 64px; bottom: 300px; }
+.bez .naslov { margin-top: 32px; font-size: 136px; }
+.bez .autor { margin-top: 48px; font-size: 40px; line-height: 1.35; }
+.bez .potpis { bottom: auto; top: 640px; }
 </style>
 </head>
 <body>
@@ -95,24 +92,13 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<div class="prelaz"></div>
 	<div class="dno">
 		<span class="oznaka narandza">Umjetnost i kultura</span>
-		<h1 class="naslov">Grupa Bez u četvrtak svira u BKC-u, ulaz je besplatan</h1>
-		<p class="autor">24. decembar u 20 sati,<br>zajedno s grupom Shizif</p>
+		<h1 class="naslov">Grupa Bez<br>u četvrtak<br>svira u BKC-u</h1>
+		<p class="autor">24. decembar u 20 sati, s grupom Shizif<br><b>Ulaz je besplatan</b></p>
 	</div>
-	<div class="potpis">Foto: kadar iz spota "Panika"</div>
+	<div class="potpis">Foto: promo</div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
 
-<section class="slide story bez">
-	<img class="foto" src="foto.jpg" alt="">
-	<div class="prelaz"></div>
-	<div class="dno">
-		<span class="oznaka narandza">Umjetnost i kultura</span><span class="stiker">Pročitaj više</span>
-		<h1 class="naslov">Grupa Bez u četvrtak svira u BKC-u, ulaz je besplatan</h1>
-		<p class="autor">24. decembar u 20 sati,<br>zajedno s grupom Shizif</p>
-	</div>
-	<div class="potpis">Foto: kadar iz spota "Panika"</div>
-	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
-</section>
 
 <script>
 /* Bosanska tipografija za sve tekstove: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
