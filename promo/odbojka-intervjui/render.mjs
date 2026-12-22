@@ -1,4 +1,4 @@
-// Svaki <section class="slide"> iz dizajn.html postaje PNG u dvostrukoj rezoluciji (2160 px širine za post).
+// Svaki <section class="slide"> iz dizajn.html postaje PNG u trostrukoj rezoluciji (3240 px širine za post).
 // Pokretanje iz korijena repozitorija: node promo/<naziv>/render.mjs
 import { chromium } from 'playwright';
 import path from 'node:path';
@@ -12,20 +12,28 @@ const chrome = process.env.CHROME || ['/opt/pw-browsers'].flatMap((b) => {
 }).find((p) => fs.existsSync(p));
 
 const browser = await chromium.launch(chrome ? { executablePath: chrome } : {});
-const page = await browser.newPage({ viewport: { width: 2000, height: 2200 }, deviceScaleFactor: 2 });
-await page.goto(pathToFileURL(path.join(dir, 'dizajn.html')).href, { waitUntil: 'networkidle' });
-await page.evaluate(async () => {
-	await document.fonts.ready;
-	await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
-});
+const otvori = async () => {
+	const page = await browser.newPage({ viewport: { width: 2000, height: 2200 }, deviceScaleFactor: 3 });
+	await page.goto(pathToFileURL(path.join(dir, 'dizajn.html')).href, { waitUntil: 'networkidle' });
+	await page.evaluate(async () => {
+		await document.fonts.ready;
+		await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+	});
+	return page;
+};
 
-const broken = await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src.slice(0, 120)));
-const slides = page.locator('section.slide');
-const n = await slides.count();
-for (let i = 0; i < n; i++) {
-	const f = path.join(dir, `${name}-${String(i + 1).padStart(2, '0')}.png`);
-	await slides.nth(i).screenshot({ path: f });
-	console.log(path.relative(process.cwd(), f));
-}
+// Četiri stranice crtaju istovremeno, svaka uzima sljedeći slobodan slajd.
+const pages = await Promise.all([1, 2, 3, 4].map(otvori));
+const broken = await pages[0].evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src.slice(0, 120)));
+const n = await pages[0].locator('section.slide').count();
+let sljedeci = 0;
+await Promise.all(pages.map(async (page) => {
+	while (sljedeci < n) {
+		const i = sljedeci++;
+		const f = path.join(dir, `${name}-${String(i + 1).padStart(2, '0')}.png`);
+		await page.locator('section.slide').nth(i).screenshot({ path: f });
+		console.log(path.relative(process.cwd(), f));
+	}
+}));
 await browser.close();
 if (broken.length) console.log('\nSlike koje se nisu učitale:\n  ' + broken.join('\n  '));
