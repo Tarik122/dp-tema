@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Sapun i toalet-papir: karusel</title>
+<!-- Proba naslovne: sapun koji postaje upitnik, dvije varijante. Siva soba je zamjena za fotografiju toaleta. -->
+<style>
+@font-face { font-family: "Lato"; font-weight: 400; src: url("../../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("../../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("../../../dp-objave/assets/fonts/lato-900.woff2") format("woff2"); }
+
+:root {
+	--plava: #5271fe;
+	--narandza: #ee8031;
+	--tinta: #141414;
+	--ljubicasta: #402f65;
+	--svijetla: #ebebee;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
+.slide { position: relative; overflow: hidden; background: var(--ljubicasta); width: 1080px; height: 1440px; }
+.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+
+/* ---- Naslovna ---- */
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto-mjesto { position: absolute; inset: 0; background: #4a4a4a; }
+.foto-mjesto span { position: absolute; left: 64px; top: 120px; font-size: 30px; color: rgba(255,255,255,.6); }
+.prelaz {
+	position: absolute; left: 0; right: 0; bottom: 0; height: 68%;
+	background: linear-gradient(to bottom,
+		rgba(0,0,0,0) 0%, rgba(0,0,0,.02) 8%, rgba(0,0,0,.08) 17%, rgba(0,0,0,.17) 25%,
+		rgba(0,0,0,.29) 33%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.66) 58%,
+		rgba(0,0,0,.74) 67%, rgba(0,0,0,.79) 75%, rgba(0,0,0,.8) 100%);
+}
+.oznaka { display: inline-block; padding: 0 .45em; height: 1.45em; line-height: 1.45em; font-size: 38px; font-weight: 700; background: var(--plava); white-space: nowrap; }
+.naslovna .dno { position: absolute; left: 64px; right: 64px; bottom: 132px; }
+.naslovna .naslov { margin-top: 22px; font-size: 90px; font-weight: 700; line-height: 1.03; letter-spacing: -.022em; }
+.naslovna .autor { margin-top: 26px; font-size: 28px; color: rgba(255,255,255,.86); }
+.potpis { position: absolute; right: 26px; bottom: 200px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 20px; color: rgba(255,255,255,.66); white-space: nowrap; }
+
+/* ---- Slajdovi s tekstom ---- */
+.s { background: none; }
+.s > svg { position: absolute; left: 0; top: 0; }
+.s > .t { position: absolute; left: 96px; top: 104px; width: 888px; }
+.s h2 { margin: 0; font-size: 60px; font-weight: 700; line-height: 1.09; letter-spacing: -.022em; text-wrap: balance; }
+.s .t p { margin: 30px 0 0; font-size: 42px; line-height: 1.36; color: rgba(255,255,255,.88); text-wrap: pretty; }
+.s .t p b { font-weight: 700; color: #fff; }
+.s.kratko h2 { font-size: 80px; line-height: 1.05; }
+.s.kratko .t p { font-size: 46px; }
+.s .broj { display: block; font-size: 228px; font-weight: 900; line-height: .84; letter-spacing: -.045em; margin: -8px 0 58px -12px; white-space: nowrap; }
+.s .broj + h2 { font-size: 52px; }
+.s .broj ~ p { margin-top: 22px; font-size: 40px; }
+.s > .n { position: absolute; left: 96px; bottom: 72px; width: 720px; margin: 0; font-size: 28px; line-height: 1.36; color: rgba(255,255,255,.76); text-wrap: pretty; }
+.s .adresa { color: var(--narandza); }
+/* svijetli slajdovi */
+.s.svijetao { color: var(--tinta); }
+.s.svijetao .t p, .s.svijetao > .n { color: rgba(20,20,20,.8); }
+.s.svijetao .t p b { color: var(--tinta); }
+.s.plav .t p { color: #fff; }
+/* tekst dolje (slajd 9) i na dozatoru (slajd 6) */
+.s.dolje > .t { top: auto; bottom: 128px; }
+.s.dozator > .t { top: 214px; left: 126px; width: 840px; }
+.s.dozator h2 { font-size: 74px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Naslovna -->
+<section class="slide naslovna">
+	<svg class="soba" width="1080" height="1440" viewBox="0 0 1080 1440" style="position:absolute;inset:0"><rect width="1080" height="1440" fill="#77797c"/><path d="M0 0 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 150 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 300 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 450 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 600 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 750 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 900 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 1050 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 1200 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 1350 H1080" stroke="#696b6e" stroke-width="5"/><path d="M90 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M270 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M450 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M630 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M810 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M990 0 V1440" stroke="#696b6e" stroke-width="5"/><rect x="190" y="792" width="700" height="34" rx="17" fill="#b9bbbe"/><path d="M215 826 H865 C860 960 760 1010 690 1010 H390 C320 1010 220 960 215 826Z" fill="#a3a5a8"/><path d="M262 792 V700 C262 660 284 640 318 640 H352 C384 640 400 660 400 690 V712 H372 V692 C372 676 364 668 348 668 H322 C304 668 296 678 296 700 V792Z" fill="#8f9194"/></svg>
+	<div class="prelaz"></div>
+<svg class="znak" data-v="crtkano" width="1080" height="1440" viewBox="0 0 1080 1440" style="position:absolute;inset:0"></svg>
+	<div class="dno">
+		<span class="oznaka">Vijesti o školi</span>
+		<h1 class="naslov">Učenici Druge gimnazije<br>već dvije godine<br>nemaju sapuna<br>ni toalet-papira</h1>
+		<p class="autor">Piše: [ime i prezime]</p>
+	</div>
+	<img class="logo" src="../../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis">Foto: [ime i prezime]</div>
+</section>
+
+<!-- 1. Naslovna -->
+<section class="slide naslovna">
+	<svg class="soba" width="1080" height="1440" viewBox="0 0 1080 1440" style="position:absolute;inset:0"><rect width="1080" height="1440" fill="#77797c"/><path d="M0 0 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 150 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 300 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 450 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 600 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 750 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 900 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 1050 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 1200 H1080" stroke="#696b6e" stroke-width="5"/><path d="M0 1350 H1080" stroke="#696b6e" stroke-width="5"/><path d="M90 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M270 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M450 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M630 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M810 0 V1440" stroke="#696b6e" stroke-width="5"/><path d="M990 0 V1440" stroke="#696b6e" stroke-width="5"/><rect x="190" y="792" width="700" height="34" rx="17" fill="#b9bbbe"/><path d="M215 826 H865 C860 960 760 1010 690 1010 H390 C320 1010 220 960 215 826Z" fill="#a3a5a8"/><path d="M262 792 V700 C262 660 284 640 318 640 H352 C384 640 400 660 400 690 V712 H372 V692 C372 676 364 668 348 668 H322 C304 668 296 678 296 700 V792Z" fill="#8f9194"/></svg>
+	<div class="prelaz"></div>
+<svg class="znak" data-v="pjena" width="1080" height="1440" viewBox="0 0 1080 1440" style="position:absolute;inset:0"></svg>
+	<div class="dno">
+		<span class="oznaka">Vijesti o školi</span>
+		<h1 class="naslov">Učenici Druge gimnazije<br>već dvije godine<br>nemaju sapuna<br>ni toalet-papira</h1>
+		<p class="autor">Piše: [ime i prezime]</p>
+	</div>
+	<img class="logo" src="../../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis">Foto: [ime i prezime]</div>
+</section>
+
+<script>
+/* Bosanska tipografija: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
+(function () {
+	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	var n;
+	while ((n = walker.nextNode())) {
+		if (n.parentNode.closest('script, style')) continue;
+		n.nodeValue = n.nodeValue
+			.replace(/\.\.\./g, '…')
+			.replace(/ - /g, ' – ')
+			.replace(/(?<=^|[\s\u00a0(„])([aiouskvzAIOUSKVZ]) +/g, '$1\u00a0')
+			.replace(/(\d) KM/g, '$1\u00a0KM');
+	}
+})();
+</script><script>
+(function () {
+	var NS = 'http://www.w3.org/2000/svg', pa = document.createElementNS(NS, 'path');
+	pa.setAttribute('d', 'M404 268 C404 160 478 92 574 92 C676 92 750 160 750 258 C750 372 590 372 590 520');
+	var D = pa.getTotalLength(), i;
+	function tacka(l) { var a = pa.getPointAtLength(Math.max(0, l - 1)), b = pa.getPointAtLength(Math.min(D, l + 1)), p = pa.getPointAtLength(l), d = Math.hypot(b.x - a.x, b.y - a.y); return [p.x, p.y, -(b.y - a.y) / d, (b.x - a.x) / d]; }
+	function obris(w) {
+		var a = [], b = [], h = w / 2;
+		for (i = 0; i <= 160; i++) { var t = tacka(D * i / 160); a.push((t[0] + t[2] * h).toFixed(1) + ' ' + (t[1] + t[3] * h).toFixed(1)); b.push((t[0] - t[2] * h).toFixed(1) + ' ' + (t[1] - t[3] * h).toFixed(1)); }
+		return 'M' + a.join(' L') + ' A' + h + ' ' + h + ' 0 0 0 ' + b[b.length - 1] + ' L' + b.slice().reverse().join(' L') + ' A' + h + ' ' + h + ' 0 0 0 ' + a[0] + 'Z';
+	}
+	/* komad sapuna kao tačka upitnika; (0,0) je sredina */
+	var GORE = 'M-108 -52 H108 A46 46 0 0 1 154 -6 V2 A46 46 0 0 1 108 48 H-108 A46 46 0 0 1 -154 2 V-6 A46 46 0 0 1 -108 -52Z';
+	var STRANA = 'M-154 0 V30 A46 46 0 0 0 -108 76 H108 A46 46 0 0 0 154 30 V0';
+	document.querySelectorAll('.znak').forEach(function (s) {
+		var o = '';
+		if (s.dataset.v === 'crtkano') {
+			var st = 'fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="30 22" stroke-linecap="round" stroke-linejoin="round"';
+			o = '<path d="' + obris(96) + '" ' + st + '/><g transform="translate(590 668) rotate(-7)"><path d="' + GORE + '" ' + st + '/><path d="M-154 34 A46 46 0 0 0 -108 82 H108 A46 46 0 0 0 154 34" ' + st + '/></g>';
+		} else {
+			var seme = 7, r = function () { seme = (seme * 16807) % 2147483647; return seme / 2147483647; }, k = [];
+			for (i = 0; i < 120; i++) { var t = tacka(D * (i + r()) / 120), u = (r() - .5) * 78; k.push([t[0] + t[2] * u, t[1] + t[3] * u, 17 + r() * 25]); }
+			[[480, 590, 15], [700, 560, 20], [735, 500, 11], [455, 540, 9], [520, 560, 22], [655, 588, 24], [590, 570, 40], [560, 585, 30], [625, 580, 32]].forEach(function (q) { k.push(q); });
+			o = k.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + (q[1] + 9) + '" r="' + q[2] + '" fill="#b8b1cc"/>'; }).join('') + k.map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '" fill="#fff"/>'; }).join('')
+				+ k.filter(function (q, j) { return j % 4 === 0 && q[2] > 24; }).map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] * .62 + '" fill="none" stroke="#d5d1e0" stroke-width="4"/>'; }).join('')
+				+ '<g transform="translate(590 668) rotate(-7)"><path d="' + STRANA + 'Z" fill="#c9641c"/><path d="' + GORE + '" fill="#ee8031"/><path d="M-100 -30 H40" stroke="#f5a468" stroke-width="12" stroke-linecap="round"/><text x="0" y="28" text-anchor="middle" font-family="Lato" font-weight="900" font-size="62" letter-spacing="-1.4" fill="#c9641c">sapun</text></g>';
+		}
+		s.innerHTML = '<g transform="translate(62 72) scale(.9)">' + o + '</g>';
+	});
+})();
+</script></body></html>
