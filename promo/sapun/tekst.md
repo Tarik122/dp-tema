@@ -254,3 +254,18 @@ Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
    *Sitno:* Iznosi su za 2026. Tako kaže učenica Prve gimnazije. Od Kantona naša škola dobija tri puta manje nego njihova, a ostatak pokriva vlastitim prihodima.
 7. **Pitali smo i kada će sapuna biti.** Uprava kaže da bi „u narednom periodu trebalo razmotriti mogućnosti“. Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.
 8. **Cijeli tekst pročitajte na drugaperspektiva.org.** U njemu piše i ko bi sapun trebao platiti.
+
+## Kratka verzija: konačno (9 slajdova, promo/sapun-kratko)
+
+1. **Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira**
+2. **Dvije godine obilazimo učeničke toalete i nijednom nismo našli ni sapun ni toalet-papir.** Najbliže sapunu što smo našli bio je šampon protiv peruti.
+3. **73 posto učenika iz naše ankete izbjegava školski toalet, najčešće jer nema papira i sapuna.**
+   *Sitno:* Odgovorio je 131 učenik.
+4. **Uprava škole kaže da učenici sapun rasipaju i uništavaju.** Samo nas zbunjuje redoslijed: da bi ga neko prosuo, sapun prvo mora negdje stajati.
+5. **Protiv rasipanja je, uostalom, odavno izmišljena posuda koja se vijcima pričvrsti za zid.** Zove se dozator i u odgovoru Uprave se ne spominje.
+6. **Uprava kaže i da za sapun i papir nema dovoljno novca.** U planu nabavki se ne spominju, ali se spominje harmonika za 5.000 KM. Protiv harmonike nemamo ništa.
+   *Sitno:* Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.
+7. **Prva gimnazija ima manje novca za materijal, a u toaletima ima i sapuna i papira.**
+   *Sitno:* Iznosi su za 2026. O toaletima nam je govorila učenica Prve. Druga od Kantona dobija tri puta manje nego Prva, a ostatak pokriva vlastitim prihodima.
+8. **Pitali smo i kada će sapuna biti.** Uprava kaže da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja“. Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.
+9. **Cijeli tekst pročitajte na drugaperspektiva.org.** U njemu piše i ko bi sapun trebao platiti.

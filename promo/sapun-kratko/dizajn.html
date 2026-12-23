@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Sapun i toalet-papir: karusel</title>
+<!--
+	Karusel uz tekst „Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira“ (decembar 2026).
+	Slajd 1 je naslovna: ubaciti fotografiju kao promo/sapun-kratko/foto.jpg i ponovo pokrenuti render.mjs.
+	Kratka verzija (9 slajdova), duga je u promo/sapun. Slajdovi 2–9: jedna traka toalet-papira teče kroz sve slajdove, a svaki slajd je druga boja i jedan veliki predmet (crtez.js).
+-->
+<style>
+@font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("../../dp-objave/assets/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("../../dp-objave/assets/fonts/lato-900.woff2") format("woff2"); }
+
+:root {
+	--plava: #5271fe;
+	--narandza: #ee8031;
+	--tinta: #141414;
+	--ljubicasta: #402f65;
+	--svijetla: #ebebee;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 40px; display: flex; flex-direction: column; gap: 40px; }
+.slide { position: relative; overflow: hidden; background: var(--ljubicasta); width: 1080px; height: 1440px; }
+.logo { position: absolute; right: 64px; bottom: 72px; width: 100px; }
+
+/* ---- Naslovna ---- */
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto-mjesto { position: absolute; inset: 0; background: #4a4a4a; }
+.foto-mjesto span { position: absolute; left: 64px; top: 120px; font-size: 30px; color: rgba(255,255,255,.6); }
+.prelaz {
+	position: absolute; left: 0; right: 0; bottom: 0; height: 68%;
+	background: linear-gradient(to bottom,
+		rgba(0,0,0,0) 0%, rgba(0,0,0,.02) 8%, rgba(0,0,0,.08) 17%, rgba(0,0,0,.17) 25%,
+		rgba(0,0,0,.29) 33%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.66) 58%,
+		rgba(0,0,0,.74) 67%, rgba(0,0,0,.79) 75%, rgba(0,0,0,.8) 100%);
+}
+.oznaka { display: inline-block; padding: 0 .45em; height: 1.45em; line-height: 1.45em; font-size: 38px; font-weight: 700; background: var(--plava); white-space: nowrap; }
+.naslovna .dno { position: absolute; left: 64px; right: 64px; bottom: 132px; }
+.naslovna .naslov { margin-top: 22px; font-size: 90px; font-weight: 700; line-height: 1.03; letter-spacing: -.022em; }
+.naslovna .autor { margin-top: 26px; font-size: 28px; color: rgba(255,255,255,.86); }
+.potpis { position: absolute; right: 26px; bottom: 200px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 20px; color: rgba(255,255,255,.66); white-space: nowrap; }
+
+/* ---- Slajdovi s tekstom ---- */
+.s { background: none; }
+.s > svg { position: absolute; left: 0; top: 0; }
+.s > .t { position: absolute; left: 96px; top: 104px; width: 888px; }
+.s h2 { margin: 0; font-size: 74px; font-weight: 700; line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+.s .t p { margin: 28px 0 0; font-size: 46px; line-height: 1.36; color: rgba(255,255,255,.88); text-wrap: pretty; }
+.s .t p b { font-weight: 700; color: #fff; }
+.s.kratko h2 { font-size: 80px; line-height: 1.05; }
+.s.kratko .t p { font-size: 46px; }
+.s .broj { display: block; font-size: 246px; font-weight: 900; line-height: .84; letter-spacing: -.045em; margin: -8px 0 58px -12px; white-space: nowrap; }
+.s .broj + h2 { font-size: 74px; }
+.s > .n { position: absolute; left: 96px; bottom: 72px; width: 720px; margin: 0; font-size: 28px; line-height: 1.36; color: rgba(255,255,255,.76); text-wrap: pretty; }
+.s .adresa { color: var(--narandza); }
+/* svijetli slajdovi */
+.s.svijetao { color: var(--tinta); }
+.s.svijetao .t p, .s.svijetao > .n { color: rgba(20,20,20,.8); }
+.s.svijetao .t p b { color: var(--tinta); }
+.s.plav .t p { color: #fff; }
+/* tekst dolje (slajd 9) i na dozatoru (slajd 6) */
+.s.dolje > .t { top: auto; bottom: 124px; }
+.s.dolje h2 { font-size: 60px; }
+.s.dolje .t p { font-size: 43px; }
+.s.dozator > .t { top: 214px; left: 126px; width: 840px; }
+.s.dozator h2 { font-size: 74px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Naslovna -->
+<section class="slide naslovna">
+	<div class="foto-mjesto"><span>[ovdje ide fotografija]</span></div>
+	<img class="foto" src="foto.jpg" alt="" onerror="this.remove()">
+	<div class="prelaz"></div>
+	<div class="dno">
+		<span class="oznaka">Vijesti o školi</span>
+		<h1 class="naslov">Učenici Druge gimnazije<br>već dvije godine<br>nemaju sapuna<br>ni toalet-papira</h1>
+		<p class="autor">Piše: [ime i prezime]</p>
+	</div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<div class="potpis">Foto: [ime i prezime]</div>
+</section>
+
+<!-- 2–9 -->
+<section class="slide s" data-x="0">
+	<svg width="1080" height="1440" viewBox="0 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Dvije godine obilazimo učeničke toalete i nijednom nismo našli ni sapun ni toalet-papir.</h2><p>Najbliže sapunu što smo našli bio je <b>šampon protiv peruti.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s svijetao" data-x="1080">
+	<svg width="1080" height="1440" viewBox="1080 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><span class="broj">73 posto</span><h2>učenika iz naše ankete izbjegava školski toalet, najčešće jer nema papira i sapuna.</h2></div>
+	<p class="n">Odgovorio je 131 učenik.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+<section class="slide s plav" data-x="2160">
+	<svg width="1080" height="1440" viewBox="2160 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Uprava škole kaže da učenici sapun rasipaju i uništavaju.</h2><p>Samo nas zbunjuje redoslijed: <b>da bi ga neko prosuo, sapun prvo mora negdje stajati.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s dozator svijetao" data-x="3240">
+	<svg width="1080" height="1440" viewBox="3240 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Protiv rasipanja je, uostalom, odavno izmišljena posuda koja se vijcima pričvrsti za zid.</h2><p>Zove se dozator i <b>u odgovoru Uprave se ne spominje.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s" data-x="4320">
+	<svg width="1080" height="1440" viewBox="4320 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Uprava kaže i da za sapun i papir nema dovoljno novca.</h2><p>U planu nabavki se ne spominju, ali se spominje harmonika za 5.000 KM. <b>Protiv harmonike nemamo ništa.</b></p></div>
+	<p class="n">Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s svijetao" data-x="5400">
+	<svg width="1080" height="1440" viewBox="5400 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Prva gimnazija ima manje novca za materijal, a u toaletima ima i sapuna i papira.</h2></div>
+	<p class="n">Iznosi su za 2026. O toaletima nam je govorila učenica Prve. Druga od Kantona dobija tri puta manje nego Prva, a ostatak pokriva vlastitim prihodima.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+</section>
+<section class="slide s plav dolje" data-x="6480">
+	<svg width="1080" height="1440" viewBox="6480 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Pitali smo i kada će sapuna biti.</h2><p>Uprava kaže da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja“. <b>Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s kratko" data-x="7560">
+	<svg width="1080" height="1440" viewBox="7560 0 1080 1440" aria-hidden="true"></svg>
+	<div class="t"><h2>Cijeli tekst pročitajte na <span class="adresa">drugaperspektiva.org</span>.</h2><p>U njemu piše i ko bi sapun trebao platiti.</p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+
+<script src="crtez.js"></script>
+<script>
+/* Bosanska tipografija: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
+(function () {
+	var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	var n;
+	while ((n = walker.nextNode())) {
+		if (n.parentNode.closest('script, style')) continue;
+		n.nodeValue = n.nodeValue
+			.replace(/\.\.\./g, '…')
+			.replace(/ - /g, ' – ')
+			.replace(/(?<=^|[\s\u00a0(„])([aiouskvzAIOUSKVZ]) +/g, '$1\u00a0')
+			.replace(/(\d) KM/g, '$1\u00a0KM');
+	}
+})();
+/* Isti crtež u svakom slajdu; viewBox bira njegov dio. */
+document.querySelectorAll('.s > svg').forEach(function (s) { s.innerHTML = window.CRTEZ; });
+</script>
+</body>
+</html>
