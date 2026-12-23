@@ -240,3 +240,17 @@ Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
 10. U drugom polugodištu ponovo obilazimo toalete. Nadamo se da će ovaj put podatke biti teže obraditi.
 11. Cijeli tekst pročitajte na drugaperspektiva.org. U njemu piše i ko bi sapun trebao platiti.
 
+
+## Kratka verzija: prijedlog (8 slajdova)
+
+1. **Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira**
+2. **Dvije godine obilazimo učeničke toalete i nijednom nismo našli ni sapun ni toalet-papir.** Najbliže sapunu bio je šampon protiv peruti.
+3. **73 posto učenika iz naše ankete izbjegava školski toalet, najčešće jer nema papira i sapuna.**
+   *Sitno:* Odgovorio je 131 učenik.
+4. **Uprava škole nam je odgovorila da učenici sapun rasipaju i uništavaju.** Samo, da bi ga neko prosuo, sapun prvo mora negdje stajati.
+5. **Uprava kaže i da za sapun i papir nema dovoljno novca.** U planu nabavki se ne spominju, ali se spominje harmonika za 5.000 KM. Protiv harmonike nemamo ništa.
+   *Sitno:* Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.
+6. **Prva gimnazija ima manje novca za materijal, a u toaletima ima i sapuna i papira.**
+   *Sitno:* Iznosi su za 2026. Tako kaže učenica Prve gimnazije. Od Kantona naša škola dobija tri puta manje nego njihova, a ostatak pokriva vlastitim prihodima.
+7. **Pitali smo i kada će sapuna biti.** Uprava kaže da bi „u narednom periodu trebalo razmotriti mogućnosti“. Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.
+8. **Cijeli tekst pročitajte na drugaperspektiva.org.** U njemu piše i ko bi sapun trebao platiti.
