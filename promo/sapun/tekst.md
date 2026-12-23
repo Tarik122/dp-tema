@@ -113,7 +113,7 @@ Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
 - 16: druga rečenica je predugačka.
 - 18 slajdova je previše. Pet ih ide u rezervu.
 
-## Krug 5: konačno
+## Krug 5 (odbačen: rečenice poput „Dobro se pjeni“ ne znače ništa bez članka)
 
 ### Karusel (13 slajdova)
 
@@ -169,3 +169,28 @@ Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
   Standardi za srednje škole imaju 103 stranice.
 - R5. **Osnivač škole je Kanton Sarajevo, pa smo pitali i Ministarstvo za odgoj i obrazovanje. Nisu nam odgovorili.**
   Kanton je Drugoj za materijal u cijeloj 2026. predvidio 8.300 KM. Uprava je u pravu da to nije dovoljno.
+
+## Krug 6: cijele rečenice, razumljive bez članka
+
+1. **Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira**
+2. Kolegica iz razreda i ja već dvije godine provjeravamo učeničke toalete u našoj školi. Sredinom svakog polugodišta sedmicu dana obilazimo svih šest i zapisujemo ima li sapuna i toalet-papira. Nijednom nismo našli ni jedno ni drugo.
+3. Najbliže sapunu što smo u dvije godine našli bio je šampon protiv peruti. Neko od učenika ga je ostavio između dva umivaonika, jer sapuna nije bilo.
+4. U toaletu za osobe s invaliditetom sapuna je uglavnom bilo, a u toaletu za profesore ga ponekad ima. Znači da ga škola ipak kupuje. U učeničkim toaletima ga nismo vidjeli nijednom.
+5. Pitali smo i druge učenike. Anketu je popunio 131 učenik, a 90 posto njih kaže da ove školske godine u toaletu nijednom nije našlo sapun. Za toalet-papir to kaže 92 posto.
+6. Čak 73 posto njih izbjegava školski toalet, najčešće zato što u njemu nema papira i sapuna. „Ne ulazim u WC bez da ponesem svoje maramice“, napisala je jedna učenica.
+7. Uprava škole nam je odgovorila da učenici sapun rasipaju i uništavaju. Samo, ne može se prosuti sapun kojeg nema, a mi ga za dvije godine nismo vidjeli ni na jednom umivaoniku.
+8. Uprava kaže i da za sapun i papir nema dovoljno novca. U školskom planu nabavki za 2026. oni se ne spominju, ali se spominje harmonika za 5.000 KM.
+   *Sitno:* Ovo je plan, pa ne znamo šta je stvarno kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.
+9. Učenica Prve gimnazije kaže nam da oni u toaletima imaju i sapun i papir. A za materijal je u 2026. njihovoj školi predviđeno 25.900 KM, dok je našoj 67.300 KM.
+   *Sitno:* Od Kantona naša škola dobija tri puta manje nego Prva, ali ima mnogo veće vlastite prihode.
+10. Pitali smo i kada će sapuna biti. Uprava je odgovorila da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. Naredni period je zgodan rok, jer nikad ne istekne.
+11. Jedan član Vijeća učenika iz hobija pravi sapun i ponudio je da ga donira školi. Lijepo od njega, ali sapun u školi ne bi trebao zavisiti od nečije dobre volje.
+12. U drugom polugodištu ponovo ćemo obići toalete. Nadamo se da ćemo ovaj put naći i sapun i papir.
+13. Cijeli tekst pročitajte na drugaperspektiva.org. U njemu piše i ko bi sapun i papir trebao platiti.
+
+### Rezerva
+
+- R1. Kanton od 2022. obezbjeđuje besplatne uloške učenicama svih srednjih škola. U našoj školi je kutija za njih u ženskom toaletu uglavnom prazna.
+- R2. Uprava se slaže da su sapun i toalet-papir „osnovne higijenske potrepštine koje bi učenicima trebale biti dostupne“. S tim se potpuno slažemo i mi.
+- R3. Propis o tome šta srednja škola mora imati ima 103 stranice. U njemu piše čak i da kabinet fizike treba šest vrsta termometara, a toalet-papir se ne spominje nijednom.
+- R4. Pitali smo i Ministarstvo za odgoj i obrazovanje koliko je novca naša škola dobila za materijalne troškove i mora li imati sapun i papir za učenike. Do objave teksta nisu odgovorili.
