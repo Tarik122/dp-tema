@@ -194,3 +194,30 @@ Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
 - R2. Uprava se slaže da su sapun i toalet-papir „osnovne higijenske potrepštine koje bi učenicima trebale biti dostupne“. S tim se potpuno slažemo i mi.
 - R3. Propis o tome šta srednja škola mora imati ima 103 stranice. U njemu piše čak i da kabinet fizike treba šest vrsta termometara, a toalet-papir se ne spominje nijednom.
 - R4. Pitali smo i Ministarstvo za odgoj i obrazovanje koliko je novca naša škola dobila za materijalne troškove i mora li imati sapun i papir za učenike. Do objave teksta nisu odgovorili.
+
+## Krug 7: vraćen sarkazam, izbačen slajd o učeniku koji pravi sapun
+
+1. **Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira**
+2. Kolegica iz razreda i ja već dvije godine provjeravamo ima li u učeničkim toaletima sapuna i toalet-papira. Obilasci su prilično monotoni. Nijednom nismo našli ni jedno ni drugo, pa nam podatke bar nije teško obraditi.
+3. Najbliže sapunu što smo u dvije godine našli bio je šampon protiv peruti, koji je neko od učenika ostavio između dva umivaonika. Ako ništa, sad nam se bar ruke neće perutati.
+4. U učeničkim toaletima sapun nismo našli nikad. U toaletu za profesore ima ga ponekad, što je ipak mnogo češće nego nikad. Škola, dakle, zna gdje se sapun kupuje. Samo ga još nije donijela do nas.
+   *Sitno:* U toaletu za osobe s invaliditetom sapuna je uglavnom bilo.
+5. Pitali smo i druge učenike. Od 131 koji su popunili anketu, 90 posto kaže da ove školske godine u toaletu nijednom nije našlo sapun. Čak 73 posto njih izbjegava školski toalet, najčešće zato što nema papira i sapuna.
+6. Toalet nije lako izbjegavati kad u školi provodimo oko šest sati dnevno. Za to vrijeme čovjek stigne užinati i više puta se uhvatiti za kvaku koju je prije njega dohvatilo pola škole (bez sapuna).
+7. Uprava škole nam je odgovorila da učenici sapun rasipaju i uništavaju. Vjerujemo da je neko nekad prosuo sapun i da mu je bilo vrlo zabavno. Samo nas zbunjuje redoslijed: da bi ga neko prosuo, sapun prvo mora negdje stajati, a mi ga nismo vidjeli ni na jednom umivaoniku.
+8. Protiv rasipanja je, uostalom, odavno izmišljena posuda koja se vijcima pričvrsti za zid. Zove se dozator i u odgovoru Uprave se ne spominje.
+9. Uprava kaže i da za sapun i papir nema dovoljno novca. U planu nabavki za 2026. oni se ne spominju, ali se spominju tuševi za krizne situacije i harmonika za 5.000 KM. Protiv harmonike nemamo ništa. Samo bismo voljeli da, ako krizna situacija jednom zaista nastupi, pod tim tuševima bude i sapuna.
+   *Sitno:* Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.
+10. Da se može i drugačije, čuli smo iz Prve gimnazije. Tamo u toaletima ima i sapuna i papira, pa čak i higijenskih uložaka, iako im je za materijal u 2026. predviđeno 25.900 KM, a nama 67.300 KM.
+    *Sitno:* Tako kaže učenica Prve gimnazije. Od Kantona naša škola dobija tri puta manje nego njihova, a ostatak pokriva vlastitim prihodima.
+11. Pitali smo i kada će sapuna biti. Uprava je odgovorila da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.
+12. U drugom polugodištu ponovo obilazimo toalete. Nadamo se da će ovaj put podatke biti teže obraditi.
+13. Cijeli tekst pročitajte na drugaperspektiva.org. U njemu piše i ko bi sapun trebao platiti.
+
+### Rezerva
+
+- R1. Kanton učenicama obezbjeđuje besplatne uloške. U ženskom toaletu postoji kutija za njih, u kojoj uložaka ponekad ima, a ponekad nema, ali uglavnom nema.
+- R2. Standardi za srednje škole imaju 103 stranice i vrlo su temeljiti: kabinetu hemije pripada dvadeset četkica za pranje epruveta. Toalet-papir se ne spominje nijednom. Autori su vjerovatno mislili da se to podrazumijeva, i bilo bi lijepo da su bili u pravu.
+- R3. Kada smo Ministarstvo za odgoj i obrazovanje u augustu pitali o vještačkoj inteligenciji u školama, odgovorili su detaljno. Na pitanja o sapunu nisu odgovorili.
+- R4. Uprava kaže da je u toaletima za profesore „obim potrošnje drugačiji“. U to ne sumnjamo, jer nas učenika ima mnogo više i trošili bismo mnogo više sapuna. Iz toga bi se moglo zaključiti da nam ga treba više, ali je škola do sada zaključivala drugačije.
+- R5. „Ne ulazim u WC bez da ponesem svoje maramice“, napisala je jedna učenica u našoj anketi.
