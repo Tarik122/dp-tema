@@ -1,4 +1,4 @@
-/* Kratka verzija: jedan crtež 8640 × 1440 za slajdove 2–9. Kroz sve slajdove ide ista traka toalet-papira,
+/* Kratka verzija: jedan crtež 9720 × 1440 za slajdove 2–10. Kroz sve slajdove ide ista traka toalet-papira,
    a svaki slajd je svoja „prostorija“: druga boja DP palete i jedan veliki predmet.
    Pokreće se u pregledniku; dizajn.html ga umeće u svaki slajd s pomaknutim viewBoxom. */
 (function () {
@@ -61,7 +61,7 @@
 	}
 	function T2(t0, opc) { add(traka(uzorci(t0), opc)); }
 
-	/* ---- Boca sapuna: ista silueta puna (slajd 7) i iscrtkana (4 i 7) ---- */
+	/* ---- Boca sapuna: ista silueta puna (slajd 8) i iscrtkana (4, 7 i 8) ---- */
 	var OBLIK = 'M-104 0 C-128 0 -140 -14 -140 -38 V-262 C-140 -312 -112 -336 -66 -340 V-372 H-22 V-420 H-104 V-388 H-134 V-424 C-134 -442 -124 -452 -106 -452 H34 C46 -452 52 -446 52 -436 C52 -426 46 -420 34 -420 H22 V-372 H66 V-340 C112 -336 140 -312 140 -262 V-38 C140 -14 128 0 104 0 Z';
 	function sapun(natpis) {
 		return p('M-22 -372 V-420 H-104 V-388 H-134 V-424 C-134 -442 -124 -452 -106 -452 H34 C46 -452 52 -446 52 -436 C52 -426 46 -420 34 -420 H22 V-372Z', SJ2)
@@ -94,7 +94,7 @@
 	}
 
 	/* ---- Pozadine ---- */
-	var BOJE = [LJ, SV, P, LJ, T, SV, P, LJ];
+	var BOJE = [LJ, SV, P, LJ, T, LJ, SV, P, LJ];
 	BOJE.forEach(function (b, i) { add(r(i * S, 0, S + 1, 1440, b)); });
 	var X;
 
@@ -156,7 +156,7 @@
 
 	/* ==== 6: harmonika kojoj je mijeh od toalet-papira ==== */
 	X = 4 * S;
-	T2([[X + 860, 1040, -4, W, 1], [X + 1080, 950, -14, W, 1], [X + 1290, 924, 0, W, 1]], { faza: 150 });
+	T2([[X + 860, 1040, -4, W, 1], [X + 1080, 1090, 16, W, 1], [X + 1560, 1186, 0, W, 1], [X + 2160, 952, -20, W, 1], [X + 2370, 924, 0, W, 1]], { faza: 150 });
 	add('<g transform="translate(' + (X + 540) + ' 962) scale(.93) translate(' + (-X - 540) + ' -985)">');
 	(function () {
 		var cx = X + 540, cy = 2140, kut = 15.5, n = 13, r1 = 940, r2 = 1372, i, s = '';
@@ -186,8 +186,24 @@
 	})();
 	add('</g>');
 
-	/* ==== 9: prazan tuljac (na njega dolazi zadnji listić iz trake ispod) ==== */
-	X = 7 * S;
+	/* ==== 7: tuš za krizne situacije, a pod njim obris sapuna ==== */
+	X = 5 * S;
+	(function () {
+		var k = '', red, i;
+		k += r(400, 596, 482, 44, SJ2, 22) + r(422, 624, 440, 16, '#9c93b6') + r(838, 618, 44, 472, SJ2) + r(866, 618, 16, 472, '#9c93b6');   // stub i krak
+		k += r(739, 636, 12, 124, SJ2) + p('M684 766 H806 L745 866Z', 'none', 'stroke="' + N + '" stroke-width="24" stroke-linejoin="round"');           // ručka za povlačenje
+		k += '<g transform="translate(0 -44)">' + r(392, 676, 56, 40, SJ2) + p('M356 706 H484 C560 716 610 750 622 800 H218 C230 750 280 716 356 706Z', N) + p('M484 706 C560 716 610 750 622 800 H520 C520 756 506 722 470 706Z', N2) + r(200, 794, 440, 34, N2, 17) + '</g>';
+		for (red = 0; red < 4; red++) for (i = 0; i < 4; i++) {                                                                                           // voda
+			var x = [232, 286, 554, 608][i], y = 812 + red * 62 + (i % 2) * 28;
+			if (y < 1046) k += p('M' + x + ' ' + y + ' v24', 'none', 'stroke="#8ea2ff" stroke-width="11" stroke-linecap="round"');
+		}
+		k += '<g transform="translate(420 1069) scale(.53)">' + p(OBLIK, LJ, 'stroke="' + LJ + '" stroke-width="60" stroke-linejoin="round"') + p(OBLIK, 'none', 'stroke="' + B + '" stroke-width="18" stroke-dasharray="46 34" stroke-linecap="round" stroke-linejoin="round"') + '</g>';
+		k += r(96, 1078, 860, 62, SV, 18) + p('M96 1116 H956 V1122 A18 18 0 0 1 938 1140 H114 A18 18 0 0 1 96 1122Z', SJ);                                 // kada
+		add('<g transform="translate(' + X + ' 0)">' + k + '</g>');
+	})();
+
+	/* ==== 10: prazan tuljac (na njega dolazi zadnji listić iz trake ispod) ==== */
+	X = 8 * S;
 	(function () {
 		var x1 = 520, x2 = 930, y1 = 600, y2 = 1160, q = (x2 - x1) / 2, m = (x1 + x2) / 2, e = 64;
 		var oblik = 'M' + (X + x1) + ' ' + y1 + ' V' + y2 + ' A' + q + ' ' + e + ' 0 0 0 ' + (X + x2) + ' ' + y2 + ' V' + y1 + 'Z';
@@ -197,8 +213,8 @@
 		add(el(X + m, y1, q, e, N3) + el(X + m, y1 + 4, q - 32, e * .74, TAMNO));
 	})();
 
-	/* ==== 8: naredni period je beskonačan; traka odatle ide do tuljca na slajdu 9 ==== */
-	X = 6 * S;
+	/* ==== 9: naredni period je beskonačan; traka odatle ide do tuljca na slajdu 10 ==== */
+	X = 7 * S;
 	(function () {
 		var cx = X + 540, cy = 408, R = 188, d = 240, w = 168, fi = Math.acos(R / d), i, put = [];
 		function luk(sx, a, b) { for (i = 0; i <= 90; i++) { var q = a + (b - a) * i / 90; put.push([sx + R * Math.cos(q), cy + R * Math.sin(q), w]); } }
@@ -212,7 +228,7 @@
 		var izlaz = uzorci([[cx + d, cy + R, 0, w, 1.05], [X + 1120, 812, 12, 196, 1], [X + 1770, 916, -2, 470, 1]]);
 		function ob(u, opc) { return traka(u, Object.assign({ samoOblik: true }, opc)); }
 		var krug = ob(prvi) + ' ' + ob(drugi), pod = 'transform="translate(0 16)"';
-		add('<clipPath id="od9">' + r(X, 0, 4000, 1440, T) + '</clipPath><g clip-path="url(#od9)">');   // na slajdu 7 traka je iza stuba
+		add('<clipPath id="od9">' + r(X, 0, 4000, 1440, T) + '</clipPath><g clip-path="url(#od9)">');   // na slajdu 8 traka je iza stuba
 		add('<g opacity=".22" ' + pod + '>' + p(ob(ulaz), T) + p(ob(izlaz, { poderano: true }), T) + p(ob(prvi), T) + p(ob(drugi), T) + '</g>');
 		add(traka(ulaz, { bezSjene: true, faza: 40 }) + traka(izlaz, { bezSjene: true, faza: 90, poderano: true }));
 		add('<clipPath id="repovi">' + p(ob(ulaz), T) + p(ob(izlaz), T) + '</clipPath><g clip-path="url(#repovi)"><g opacity=".22" ' + pod + '>' + p(ob(prvi), T) + p(ob(drugi), T) + '</g></g>');
@@ -221,8 +237,8 @@
 		add(traka(drugi, { bezSjene: true, faza: 120 }) + '</g>');
 	})();
 
-	/* ==== 7: visina stuba je iznos; Prva ima i sapun i papir, kod Druge su samo obrisi ==== */
-	X = 5 * S;
+	/* ==== 8: visina stuba je iznos; Prva ima i sapun i papir, kod Druge su samo obrisi ==== */
+	X = 6 * S;
 	(function () {
 		var pod = 1216, h2 = 520, h1 = Math.round(h2 * 25.9 / 67.3);
 		function rub(d) { return 'stroke="' + LJ + '" stroke-width="' + d + '" stroke-dasharray="' + d * 2.5 + ' ' + d * 1.9 + '" stroke-linecap="round" stroke-linejoin="round"'; }
