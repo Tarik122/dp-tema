@@ -221,3 +221,22 @@ Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
 - R3. Kada smo Ministarstvo za odgoj i obrazovanje u augustu pitali o vještačkoj inteligenciji u školama, odgovorili su detaljno. Na pitanja o sapunu nisu odgovorili.
 - R4. Uprava kaže da je u toaletima za profesore „obim potrošnje drugačiji“. U to ne sumnjamo, jer nas učenika ima mnogo više i trošili bismo mnogo više sapuna. Iz toga bi se moglo zaključiti da nam ga treba više, ali je škola do sada zaključivala drugačije.
 - R5. „Ne ulazim u WC bez da ponesem svoje maramice“, napisala je jedna učenica u našoj anketi.
+
+## Krug 8: konačno (11 slajdova)
+
+1. **Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira**
+2. Dvije godine obilazimo učeničke toalete i nijednom nismo našli ni sapun ni toalet-papir, pa podatke bar nije teško obraditi. Najbliže sapunu što smo našli bio je šampon protiv peruti koji je neko od učenika ostavio uz umivaonik.
+3. U toaletu za profesore sapuna ima ponekad, što je ipak mnogo češće nego nikad. Škola, dakle, zna gdje se sapun kupuje. Samo ga još nije donijela do učenika.
+   *Sitno:* U toaletu za osobe s invaliditetom sapuna je uglavnom bilo.
+4. 73 posto učenika iz naše ankete izbjegava školski toalet, najčešće jer nema papira i sapuna. Ni to ne pomaže mnogo: za šest sati u školi čovjek stigne užinati i više puta se uhvatiti za kvaku koju je prije njega dohvatilo pola škole (bez sapuna).
+   *Sitno:* Odgovorio je 131 učenik. Čak 90 posto njih ove školske godine nijednom nije našlo sapun.
+5. Uprava škole nam je odgovorila da učenici sapun rasipaju i uništavaju. Vjerujemo da je neko nekad prosuo sapun i da mu je bilo vrlo zabavno. Samo nas zbunjuje redoslijed: da bi ga neko prosuo, sapun prvo mora negdje stajati, a mi ga nismo vidjeli ni na jednom umivaoniku.
+6. Protiv rasipanja je, uostalom, odavno izmišljena posuda koja se vijcima pričvrsti za zid. Zove se dozator i u odgovoru Uprave se ne spominje.
+7. Uprava kaže i da za sapun i papir nema dovoljno novca. U planu nabavki za 2026. oni se ne spominju, ali se spominju tuševi za krizne situacije i harmonika za 5.000 KM. Protiv harmonike nemamo ništa. Samo bismo voljeli da, ako krizna situacija jednom zaista nastupi, pod tim tuševima bude i sapuna.
+   *Sitno:* Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.
+8. Da se može i drugačije, čuli smo iz Prve gimnazije. Tamo u toaletima ima i sapuna i papira, pa čak i higijenskih uložaka, iako im je za materijal u 2026. predviđeno 25.900 KM, a nama 67.300 KM.
+    *Sitno:* Tako kaže učenica Prve gimnazije. Od Kantona naša škola dobija tri puta manje nego njihova, a ostatak pokriva vlastitim prihodima.
+9. Pitali smo i kada će sapuna biti. Uprava je odgovorila da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.
+10. U drugom polugodištu ponovo obilazimo toalete. Nadamo se da će ovaj put podatke biti teže obraditi.
+11. Cijeli tekst pročitajte na drugaperspektiva.org. U njemu piše i ko bi sapun trebao platiti.
+
