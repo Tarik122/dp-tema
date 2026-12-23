@@ -2,4 +2,3 @@ export.xml
 node_modules
 tools/kalendar/node_modules
 tools/kalendar/izlaz
-__pycache__
