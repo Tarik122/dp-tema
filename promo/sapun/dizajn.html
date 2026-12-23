@@ -6,7 +6,7 @@
 <!--
 	Karusel uz tekst „Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira“ (decembar 2026).
 	Slajd 1 je naslovna: ubaciti fotografiju kao promo/sapun/foto.jpg i ponovo pokrenuti render.mjs.
-	Slajdovi 2–11: tekst gore lijevo, dolje jedna traka toalet-papira koja teče iz slajda u slajd (crtez.js).
+	Slajdovi 2–11: jedna traka toalet-papira teče kroz sve slajdove, a svaki slajd je druga boja i jedan veliki predmet (crtez.js).
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
@@ -43,17 +43,28 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .potpis { position: absolute; right: 26px; bottom: 200px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 20px; color: rgba(255,255,255,.66); white-space: nowrap; }
 
 /* ---- Slajdovi s tekstom ---- */
+.s { background: none; }
 .s > svg { position: absolute; left: 0; top: 0; }
-.s > .t { position: absolute; left: 96px; top: 108px; width: 888px; }
-.s h2 { margin: 0; font-size: 60px; font-weight: 700; line-height: 1.1; letter-spacing: -.022em; text-wrap: balance; }
-.s .t p { margin: 32px 0 0; font-size: 42px; line-height: 1.38; color: rgba(255,255,255,.86); text-wrap: pretty; }
+.s > .t { position: absolute; left: 96px; top: 104px; width: 888px; }
+.s h2 { margin: 0; font-size: 60px; font-weight: 700; line-height: 1.09; letter-spacing: -.022em; text-wrap: balance; }
+.s .t p { margin: 30px 0 0; font-size: 42px; line-height: 1.36; color: rgba(255,255,255,.88); text-wrap: pretty; }
 .s .t p b { font-weight: 700; color: #fff; }
-.s.kratko h2 { font-size: 78px; line-height: 1.06; }
-.s.kratko .t p { font-size: 48px; }
-.s .broj { display: block; font-size: 188px; font-weight: 700; line-height: .9; letter-spacing: -.04em; margin: 0 0 22px -9px; }
+.s.kratko h2 { font-size: 80px; line-height: 1.05; }
+.s.kratko .t p { font-size: 46px; }
+.s .broj { display: block; font-size: 228px; font-weight: 900; line-height: .84; letter-spacing: -.045em; margin: -8px 0 58px -12px; white-space: nowrap; }
 .s .broj + h2 { font-size: 52px; }
-.s > .n { position: absolute; left: 96px; bottom: 72px; width: 720px; margin: 0; font-size: 28px; line-height: 1.36; color: rgba(255,255,255,.72); text-wrap: pretty; }
+.s .broj ~ p { margin-top: 22px; font-size: 40px; }
+.s > .n { position: absolute; left: 96px; bottom: 72px; width: 720px; margin: 0; font-size: 28px; line-height: 1.36; color: rgba(255,255,255,.76); text-wrap: pretty; }
 .s .adresa { color: var(--narandza); }
+/* svijetli slajdovi */
+.s.svijetao { color: var(--tinta); }
+.s.svijetao .t p, .s.svijetao > .n { color: rgba(20,20,20,.8); }
+.s.svijetao .t p b { color: var(--tinta); }
+.s.plav .t p { color: #fff; }
+/* tekst dolje (slajd 9) i na dozatoru (slajd 6) */
+.s.dolje > .t { top: auto; bottom: 128px; }
+.s.dozator > .t { top: 214px; left: 126px; width: 840px; }
+.s.dozator h2 { font-size: 74px; }
 </style>
 </head>
 <body>
@@ -84,18 +95,18 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<p class="n">U toaletu za osobe s invaliditetom sapuna je uglavnom bilo.</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide s" data-x="2160">
+<section class="slide s svijetao" data-x="2160">
 	<svg width="1080" height="1440" viewBox="2160 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><span class="broj">73 posto</span><h2>učenika iz naše ankete izbjegava školski toalet, najčešće jer nema papira i sapuna.</h2><p>Ni to ne pomaže mnogo: za šest sati u školi čovjek stigne užinati i više puta se uhvatiti za <b>kvaku koju je prije njega dohvatilo pola škole (bez sapuna).</b></p></div>
 	<p class="n">Odgovorio je 131 učenik. Čak 90 posto njih ove školske godine nijednom nije našlo sapun.</p>
-	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
 </section>
-<section class="slide s" data-x="3240">
+<section class="slide s plav" data-x="3240">
 	<svg width="1080" height="1440" viewBox="3240 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Uprava škole nam je odgovorila da učenici sapun rasipaju i uništavaju.</h2><p>Vjerujemo da je neko nekad prosuo sapun i da mu je bilo vrlo zabavno. Samo nas zbunjuje redoslijed: <b>da bi ga neko prosuo, sapun prvo mora negdje stajati,</b> a mi ga nismo vidjeli ni na jednom umivaoniku.</p></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide s kratko" data-x="4320">
+<section class="slide s kratko dozator svijetao" data-x="4320">
 	<svg width="1080" height="1440" viewBox="4320 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Protiv rasipanja je, uostalom, odavno izmišljena posuda koja se vijcima pričvrsti za zid.</h2><p>Zove se dozator i <b>u odgovoru Uprave se ne spominje.</b></p></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
@@ -106,13 +117,13 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<p class="n">Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide s" data-x="6480">
+<section class="slide s svijetao" data-x="6480">
 	<svg width="1080" height="1440" viewBox="6480 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Da se može i drugačije, čuli smo iz Prve gimnazije.</h2><p>Tamo u toaletima ima i sapuna i papira, pa čak i higijenskih uložaka, <b>iako im je za materijal u 2026. predviđeno 25.900 KM, a nama 67.300 KM.</b></p></div>
 	<p class="n">Tako kaže učenica Prve gimnazije. Od Kantona naša škola dobija tri puta manje nego njihova, a ostatak pokriva vlastitim prihodima.</p>
-	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
 </section>
-<section class="slide s" data-x="7560">
+<section class="slide s plav dolje" data-x="7560">
 	<svg width="1080" height="1440" viewBox="7560 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Pitali smo i kada će sapuna biti.</h2><p>Uprava je odgovorila da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. <b>Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.</b></p></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
