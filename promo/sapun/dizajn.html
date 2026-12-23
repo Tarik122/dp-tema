@@ -6,8 +6,8 @@
 <!--
 	Karusel uz tekst „Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira“ (decembar 2026).
 	Slajd 1 je naslovna: ubaciti fotografiju kao promo/sapun/foto.jpg i ponovo pokrenuti render.mjs.
-	Slajdovi 2–11 su jedan dugi komad toalet-papira (10800×1440): svaki slajd je jedan listić, a
-	prevlačenjem se rolna odmotava. Crtež je u crtez.js, tekst je ovdje.
+	Slajdovi 2–10: mirna ljubičasta podloga, tekst gore lijevo, a dolje jedna 3D scena koja se nastavlja
+	iz slajda u slajd (papir koji se odmotava i predmeti na njemu). Scenu pravi folder 3d/.
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
@@ -43,18 +43,19 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .naslovna .autor { margin-top: 26px; font-size: 28px; color: rgba(255,255,255,.86); }
 .potpis { position: absolute; right: 26px; bottom: 200px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 20px; color: rgba(255,255,255,.66); white-space: nowrap; }
 
-/* ---- Papir ---- */
-.panorama { position: absolute; left: 0; top: 0; width: 10800px; height: 1440px; }
-.panorama > svg { position: absolute; inset: 0; }
-.dio { position: absolute; top: 0; width: 1080px; height: 1440px; color: var(--tinta); }
-.dio > * { position: absolute; left: 96px; }
-.papirni .logo { bottom: 122px; }
-.veliko { font-size: 80px; font-weight: 700; line-height: 1.05; letter-spacing: -.022em; }
-.srednje { font-size: 56px; font-weight: 700; line-height: 1.14; letter-spacing: -.018em; }
-.tekst { font-size: 46px; line-height: 1.3; color: rgba(20,20,20,.82); }
-.sitno { font-size: 28px; line-height: 1.36; color: rgba(20,20,20,.66); }
-.bijelo { color: #fff; }
-.bijelo.sitno { color: rgba(255,255,255,.76); }
+/* ---- Slajdovi s tekstom ---- */
+.s { background: var(--ljubicasta); color: #fff; }
+.s > .sloj { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; }
+.s > .t { position: absolute; left: 96px; top: 116px; width: 888px; }
+.s h2 { margin: 0; font-size: 80px; font-weight: 700; line-height: 1.05; letter-spacing: -.022em; }
+.s .t p { margin: 30px 0 0; font-size: 42px; line-height: 1.36; color: rgba(255,255,255,.84); }
+.s .t p b { font-weight: 700; color: #fff; }
+.s .broj { white-space: nowrap; font-size: 224px; font-weight: 700; line-height: .9; letter-spacing: -.04em; margin-left: -12px; }
+.s .broj + h2 { margin-top: 34px; }
+.s > .n { position: absolute; left: 96px; bottom: 72px; margin: 0; font-size: 28px; line-height: 1.36; color: rgba(255,255,255,.72); }
+.red { display: flex; justify-content: space-between; font-size: 42px; line-height: 84px; border-top: 2px solid rgba(255,255,255,.24); }
+.red b { font-weight: 700; }
+.red.nas { background: var(--narandza); border: 0; margin: 0 -24px; padding: 0 24px; }
 </style>
 </head>
 <body>
@@ -73,91 +74,58 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<div class="potpis">Foto: [ime i prezime]</div>
 </section>
 
-<!-- 2–11. Papir. Prvi listić nosi original, ostali kopiju pomjerenu ulijevo. -->
-<section class="slide papirni" id="prvi">
-	<div class="panorama" id="panorama">
-		<svg id="crtez" width="10800" height="1440" viewBox="0 0 10800 1440" aria-hidden="true"></svg>
-
-		<!-- 2 -->
-		<div class="dio" style="left:0">
-			<p class="veliko" style="left:336px;top:190px;font-size:74px">Dvije godine<br>obilazimo učeničke<br>toalete i zapisujemo<br>ima li u njima<br>sapuna i papira.</p>
-			<p class="tekst" style="left:336px;top:650px;width:620px">U Drugoj gimnaziji ih je šest. Sredinom svakog polugodišta odvojimo sedmicu i svaki dan ih obiđemo.</p>
-		</div>
-
-		<!-- 3 -->
-		<div class="dio" style="left:1080px">
-			<p class="veliko" style="top:190px">Nijednom nismo<br>našli ni sapun ni papir,<br>pa je podatke<br>lako obraditi.</p>
-		</div>
-
-		<!-- 4 -->
-		<div class="dio" style="left:2160px">
-			<p class="veliko" style="top:190px">Najbliže sapunu što<br>smo našli je šampon,<br>koji se dobro pjeni,<br>ali nije za pranje ruku.</p>
-			<p class="sitno" style="top:1236px;width:760px">U ženskom toaletu ga je ostavio<br>neko od učenika.</p>
-		</div>
-
-		<!-- 5 -->
-		<div class="dio" style="left:3240px">
-			<p class="tekst" style="top:176px">U učeničkim toaletima sapuna nema</p>
-			<p class="tekst" style="top:432px">u toaletu za profesore ima ga</p>
-			<p class="tekst" style="top:700px">a u toaletu za osobe s invaliditetom</p>
-			<p class="srednje" style="top:1040px;width:920px;font-size:54px">Škola, dakle, zna gdje se sapun<br>kupuje i gdje se u toaletu ostavlja.</p>
-		</div>
-
-		<!-- 6 -->
-		<div class="dio" style="left:4320px">
-			<p class="tekst" style="top:140px;width:900px;font-size:44px">„Ne ulazim u WC bez da ponesem svoje maramice“, napisala je jedna učenica.</p>
-			<p class="veliko bijelo" style="top:740px;width:880px;font-size:74px">učenika iz naše ankete<br>izbjegava školski toalet,<br>najčešće zato što nema<br>papira i sapuna.</p>
-			<p class="sitno bijelo" style="top:1236px;width:760px">Na anketu je odgovorio 131 učenik.<br>I na ovom listiću fali 73 posto papira.</p>
-		</div>
-
-		<!-- 7 -->
-		<div class="dio" style="left:5400px">
-			<p class="veliko" style="top:190px">Uprava škole kaže<br>da neki učenici<br>rasipaju sapun.</p>
-			<p class="srednje" style="top:600px;font-size:50px">Zbunjuje nas samo<br>redoslijed, jer sapun<br>mora negdje stajati<br>da bi ga neko prosuo.</p>
-			<p class="sitno" style="top:1236px;width:760px">Uprava se slaže da bi sapun i papir<br>učenicima trebali biti dostupni.</p>
-		</div>
-
-		<!-- 8 -->
-		<div class="dio" style="left:6480px">
-			<p class="tekst" style="top:160px;width:900px;font-size:44px">Pitali smo kada će sapuna biti. Uprava odgovara da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“.</p>
-			<p class="veliko" style="top:1010px">je zgodna mjera za vrijeme,<br>jer nikad ne istekne.</p>
-		</div>
-
-		<!-- 9 -->
-		<div class="dio" style="left:7560px">
-			<p class="tekst" style="left:222px;top:180px;width:640px;font-size:44px">Uprava kaže i da za sapun<br>nema dovoljno novca.</p>
-			<p class="veliko" style="left:222px;top:344px;font-size:66px">U planu nabavki je<br>ipak harmonika<br>za 5.000 KM, a sapun<br>i toalet-papir<br>se ne spominju.</p>
-			<p class="srednje" style="left:222px;top:800px">Protiv harmonike<br>nemamo ništa.</p>
-			<p class="sitno" style="left:222px;top:1160px;width:620px">Za čišćenje je planirano 15.000 KM, ali se ne zna ima li tu i sapuna. Planirano ne znači i kupljeno.</p>
-		</div>
-
-		<!-- 10 -->
-		<div class="dio" style="left:8640px">
-			<p class="veliko" style="top:190px;font-size:76px">Prva gimnazija ima manje<br>novca od nas, a u toaletima<br>ima i sapuna i papira,<br>pa čak i higijenskih uložaka.</p>
-			<p class="tekst" style="top:1010px;width:860px">Od Kantona, istina, dobijamo tri puta manje nego oni, a ostatak škola pokriva vlastitim prihodima.</p>
-			<p class="sitno" style="top:1236px;width:780px">Iznosi za materijal su iz Budžeta Kantona za 2026.<br>O toaletima nam je govorila učenica Prve gimnazije.</p>
-		</div>
-
-		<!-- 11 -->
-		<div class="dio" style="left:9720px">
-			<p class="veliko" style="top:190px;font-size:72px">Ako ni u drugom<br>polugodištu<br>ne bude sapuna,<br>znamo nekoga<br>ko ga pravi.</p>
-			<p class="srednje" style="top:890px">Ko bi sapun trebao<br>platiti, pročitajte<br>u cijelom tekstu na</p>
-			<p style="top:1100px"><span class="oznaka" style="background:var(--narandza);color:#fff;font-size:56px;letter-spacing:-.02em">drugaperspektiva.org</span></p>
-		</div>
-	</div>
-	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
+<!-- 2–10 -->
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-2.webp" alt="">
+	<div class="t"><h2>Za dvije godine nijednom<br>nismo našli ni sapun<br>ni toalet-papir.</h2><p>Sredinom svakog polugodišta sedmicu dana<br>obilazimo šest učeničkih toaleta u Drugoj<br>gimnaziji. <b>Podatke je lako obraditi.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide papirni" data-pomak="1"><img class="logo" src="../../dp-objave/assets/logo-crni.png" alt=""></section>
-<section class="slide papirni" data-pomak="2"><img class="logo" src="../../dp-objave/assets/logo-crni.png" alt=""></section>
-<section class="slide papirni" data-pomak="3"><img class="logo" src="../../dp-objave/assets/logo-crni.png" alt=""></section>
-<section class="slide papirni" data-pomak="4"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
-<section class="slide papirni" data-pomak="5"><img class="logo" src="../../dp-objave/assets/logo-crni.png" alt=""></section>
-<section class="slide papirni" data-pomak="6"><img class="logo" src="../../dp-objave/assets/logo-crni.png" alt=""></section>
-<section class="slide papirni" data-pomak="7"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
-<section class="slide papirni" data-pomak="8"><img class="logo" src="../../dp-objave/assets/logo-crni.png" alt=""></section>
-<section class="slide papirni" data-pomak="9"><img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt=""></section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-3.webp" alt="">
+	<div class="t"><h2>Najbliže sapunu što smo<br>našli je šampon.</h2><p>Ostavio ga je neko od učenika. <b>Dobro se pjeni,<br>iako nije predviđen za pranje ruku.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-4.webp" alt="">
+	<div class="t"><h2>U toaletu za profesore<br>sapuna ima ponekad,<br>što je ipak mnogo češće<br>nego nikad.</h2><p>Škola, dakle, zna gdje se sapun kupuje<br>i gdje se u toaletu ostavlja.</p></div>
+	<p class="n">U toaletu za osobe s invaliditetom sapuna je uglavnom bilo.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-5.webp" alt="">
+	<div class="t"><div class="broj">73 posto</div><h2>učenika iz naše ankete<br>izbjegava školski toalet.</h2><p>„Ne ulazim u WC bez da ponesem svoje<br>maramice“, napisala je jedna učenica.</p></div>
+	<p class="n">Odgovorio je 131 učenik. Kao razlog najčešće navode<br>da nema papira i sapuna.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-6.webp" alt="">
+	<div class="t"><h2>Uprava škole kaže<br>da učenici rasipaju sapun.</h2><p><b>Zbunjuje nas samo redoslijed,</b> jer sapun mora<br>negdje stajati da bi ga neko prosuo.</p></div>
+	<p class="n">Uprava se slaže da bi sapun i papir trebali biti dostupni.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-7.webp" alt="">
+	<div class="t"><h2>Pitali smo kada se sapun<br>može očekivati.</h2><p>Uprava odgovara da bi „u narednom periodu<br>trebalo razmotriti mogućnosti unapređenja<br>sistema snabdijevanja i kontrole potrošnje“.</p><p><b>Naredni period je zgodna mjera za vrijeme,<br>jer nikad ne istekne.</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-8.webp" alt="">
+	<div class="t"><h2>U planu nabavki je<br>harmonika za 5.000 KM,<br>a sapun i toalet-papir<br>se ne spominju.</h2><p>Uprava kaže da za njih nema dovoljno novca.<br><b>Protiv harmonike nemamo ništa.</b></p></div>
+	<p class="n">Za čišćenje je planirano 15.000 KM, ali se ne zna ima li tu<br>i sapuna. Planirano ne znači i kupljeno.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-9.webp" alt="">
+	<div class="t"><h2>Prva gimnazija ima manje<br>novca, a u toaletima ima<br>i sapuna i papira.</h2><div style="margin-top:44px"><div class="red"><span>Prva gimnazija</span><b>25.900 KM</b></div><div class="red nas"><span>Druga gimnazija</span><b>67.300 KM</b></div></div></div>
+	<p class="n">Novac za materijal u 2026. Od Kantona Druga dobija tri puta<br>manje nego Prva, a ostatak pokriva vlastitim prihodima.<br>O toaletima nam je govorila učenica Prve gimnazije.</p>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
+<section class="slide s">
+	<img class="sloj" src="3d/sloj-10.webp" alt="">
+	<div class="t"><h2>Ako ni u drugom<br>polugodištu ne bude<br>sapuna, znamo nekoga<br>ko ga pravi.</h2><p>Ko bi sapun trebao platiti,<br>pročitajte u cijelom tekstu na</p><p style="margin-top:8px;font-size:60px;line-height:1.2;letter-spacing:-.02em"><b>drugaperspektiva.org</b></p></div>
+	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
+</section>
 
-<script src="crtez.js"></script>
 <script>
 /* Bosanska tipografija: „navodnici“, …, – i jednoslovne riječi vezane za sljedeću. */
 (function () {
