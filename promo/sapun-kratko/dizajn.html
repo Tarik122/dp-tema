@@ -6,7 +6,7 @@
 <!--
 	Karusel uz tekst „Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira“ (decembar 2026).
 	Slajd 1 je naslovna: ubaciti fotografiju kao promo/sapun-kratko/foto.jpg i ponovo pokrenuti render.mjs.
-	Kratka verzija (10 slajdova), duga je u promo/sapun. Slajdovi 2–10: jedna traka toalet-papira teče kroz sve slajdove, a svaki slajd je druga boja i jedan veliki predmet (crtez.js).
+	Kratka verzija (9 slajdova), duga je u promo/sapun. Slajdovi 2–9: jedna traka toalet-papira teče kroz sve slajdove, a svaki slajd je druga boja i jedan veliki predmet (crtez.js).
 -->
 <style>
 @font-face { font-family: "Lato"; font-weight: 400; src: url("../../dp-objave/assets/fonts/lato-400.woff2") format("woff2"); }
@@ -61,6 +61,9 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 .s.svijetao .t p b { color: var(--tinta); }
 .s.plav .t p { color: #fff; }
 /* tekst dolje (slajd 9) i na dozatoru (slajd 6) */
+/* slajd 6 ima najviše teksta */
+.s.duzi h2 { font-size: 64px; }
+.s.duzi .t p { font-size: 43px; }
 .s.dolje > .t { top: auto; bottom: 124px; }
 .s.dolje h2 { font-size: 60px; }
 .s.dolje .t p { font-size: 43px; }
@@ -84,7 +87,7 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<div class="potpis">Foto: [ime i prezime]</div>
 </section>
 
-<!-- 2–10 -->
+<!-- 2–9 -->
 <section class="slide s" data-x="0">
 	<svg width="1080" height="1440" viewBox="0 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Dvije godine obilazimo učeničke toalete i nijednom nismo našli ni sapun ni toalet-papir.</h2><p>Najbliže sapunu što smo našli bio je <b>šampon protiv peruti.</b></p></div>
@@ -106,31 +109,25 @@ body { background: #777; font-family: "Lato", sans-serif; color: #fff; padding: 
 	<div class="t"><h2>Protiv rasipanja je, uostalom, odavno izmišljena posuda koja se vijcima pričvrsti za zid.</h2><p>Zove se dozator i <b>u odgovoru Uprave se ne spominje.</b></p></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide s" data-x="4320">
+<section class="slide s duzi" data-x="4320">
 	<svg width="1080" height="1440" viewBox="4320 0 1080 1440" aria-hidden="true"></svg>
-	<div class="t"><h2>Uprava kaže i da za sapun i papir nema dovoljno novca.</h2><p>U planu nabavki se ne spominju, ali se spominje harmonika za 5.000 KM. <b>Protiv harmonike nemamo ništa.</b></p></div>
+	<div class="t"><h2>Uprava kaže i da za sapun i papir nema dovoljno novca.</h2><p>U planu nabavki se ne spominju, ali se spominju tuševi za krizne situacije i harmonika za 5.000 KM. Protiv harmonike nemamo ništa. <b>Samo bismo voljeli da, ako krizna situacija jednom zaista nastupi, pod tim tuševima bude i sapuna.</b></p></div>
 	<p class="n">Planirano ne znači i kupljeno. Za čišćenje je planirano 15.000 KM, ali ne piše na šta tačno.</p>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide s" data-x="5400">
+<section class="slide s svijetao" data-x="5400">
 	<svg width="1080" height="1440" viewBox="5400 0 1080 1440" aria-hidden="true"></svg>
-	<div class="t"><h2>U školskom planu nabavki su i tuševi za krizne situacije.</h2><p>Samo bismo voljeli da, ako krizna situacija jednom zaista nastupi, <b>pod tim tuševima bude i sapuna.</b></p></div>
-	<p class="n">Planirano ne znači i kupljeno.</p>
-	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
-</section>
-<section class="slide s svijetao" data-x="6480">
-	<svg width="1080" height="1440" viewBox="6480 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Prva gimnazija ima manje novca za materijal, a u toaletima ima i sapuna i papira.</h2></div>
 	<p class="n">Iznosi su za 2026. O toaletima nam je govorila učenica Prve. Druga od Kantona dobija tri puta manje nego Prva, a ostatak pokriva vlastitim prihodima.</p>
 	<img class="logo" src="../../dp-objave/assets/logo-crni.png" alt="">
 </section>
-<section class="slide s plav dolje" data-x="7560">
-	<svg width="1080" height="1440" viewBox="7560 0 1080 1440" aria-hidden="true"></svg>
+<section class="slide s plav dolje" data-x="6480">
+	<svg width="1080" height="1440" viewBox="6480 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Pitali smo i kada će sapuna biti.</h2><p>Uprava kaže da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja“. <b>Naredni period je zgodna mjera za vrijeme, jer nikad ne istekne.</b></p></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
-<section class="slide s kratko" data-x="8640">
-	<svg width="1080" height="1440" viewBox="8640 0 1080 1440" aria-hidden="true"></svg>
+<section class="slide s kratko" data-x="7560">
+	<svg width="1080" height="1440" viewBox="7560 0 1080 1440" aria-hidden="true"></svg>
 	<div class="t"><h2>Cijeli tekst pročitajte na <span class="adresa">drugaperspektiva.org</span>.</h2><p>U njemu piše i ko bi sapun trebao platiti.</p></div>
 	<img class="logo" src="../../dp-objave/assets/logo-bijeli.png" alt="">
 </section>
