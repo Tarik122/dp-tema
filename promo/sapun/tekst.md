@@ -1,0 +1,171 @@
+# Karusel o sapunu: tekst u pet krugova
+
+Prvi red svakog slajda je veliki tekst, a red ispod njega manji.
+
+## Krug 1
+
+1. Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira
+2. **Dvije godine obilazimo školske toalete.** Sredinom svakog polugodišta odvojimo sedmicu i svaki dan obiđemo svih šest. Zapisujemo ima li sapuna i papira.
+3. **Do sada ih nije bilo nijednom.** Svaki put zateknemo isto stanje, pa je podatke lako obraditi.
+4. **Prvog decembra se pojavio šampon.** Ostavio ga je neko od učenika. Dobro se pjeni, iako nije predviđen za pranje ruku.
+5. **Profesori sapun ponekad imaju.** To je ipak mnogo češće nego nikad.
+6. **90 posto učenika nijednom nije našlo sapun.** To kaže naša anketa.
+7. **73 posto učenika izbjegava školski toalet.** „Ne ulazim u WC bez da ponesem svoje maramice“, napisala je jedna učenica.
+8. **Uprava kaže da učenici rasipaju sapun.** Zbunjuje nas redoslijed, jer sapun mora negdje stajati da bi ga neko prosuo.
+9. **Drugi razlog je novac.** U planu nabavki se spominje harmonika za 5.000 KM.
+10. **Prva gimnazija ima manje novca, a ima sapun.** Njima je predviđeno 25.900 KM, a nama 67.300 KM.
+11. **Kada će biti sapuna?** U narednom periodu, a on nikad ne istekne.
+12. **Pravilnik ima 103 stranice.** Sapun spominje jednom, kod sobarice.
+13. **Ko bi to trebao platiti?** Pitali smo Ministarstvo, ali nisu odgovorili.
+14. **Znamo nekoga ko pravi sapun.** To je zasad jedini konkretan prijedlog.
+15. **Treba nam malo.** Dozatori, papir i neko ko ih puni.
+16. **Cijeli tekst je na drugaperspektiva.org.**
+
+**Kritika**
+- Pola naslova se ne razumije bez članka ili prethodnog slajda: „ih“ (3), „drugi razlog“ (9, razlog za šta?), „pravilnik“ (12, koji?), „to“ (13), „treba nam malo“ (15, čega?).
+- Šale su skraćene do zagonetke: „podatke je lako obraditi“, „zbunjuje nas redoslijed“, „kod sobarice“.
+- Šala na slajdu 5 ne radi jer nigdje ne piše da u učeničkim toaletima sapuna nema nikad.
+- Kratki naslovi pa objašnjenje, šesnaest puta isto. Zvuči kao reklama.
+
+## Krug 2
+
+Svaki naslov dobija cijelu rečenicu s onim o kome se govori.
+
+2. **Dvije godine provjeravamo ima li u toaletima Druge gimnazije sapuna i papira.** Dva puta godišnje, sedmicu dana, svaki dan obiđemo svih šest učeničkih toaleta.
+3. **Za dvije godine nijednom nismo našli ni sapun ni papir.** Nijednom nismo morali zapisati da ga ima.
+4. **Jednom smo umjesto sapuna našli šampon protiv peruti.** Neko od učenika ga je ostavio između dva umivaonika, jer sapuna nije bilo.
+5. **U toaletu za profesore sapuna ponekad ima. U učeničkim ga nema nikad.** Škola, dakle, zna gdje se sapun kupuje.
+6. **Pitali smo i druge učenike. 90 posto njih ove školske godine nijednom nije našlo sapun.** Papir nije našlo 92 posto. Odgovorio je 131 učenik.
+7. **Zbog toga 73 posto učenika izbjegava školski toalet.** „Ne ulazim u WC bez da ponesem svoje maramice“, napisala je jedna učenica.
+8. **Uprava kaže da sapuna nema jer ga učenici rasipaju i uništavaju.** Da bi se sapun prosuo, prvo mora stajati na umivaoniku. Nismo ga vidjeli ni na jednom.
+9. **Uprava kaže i da za sapun nema dovoljno novca.** U planu nabavki se sapun i toalet-papir ne spominju, a harmonika od 5.000 KM da.
+10. **Prva gimnazija za materijal ima dva i po puta manje novca od nas, a u toaletima ima i sapuna i papira.** Njima je predviđeno 25.900 KM, a nama 67.300 KM.
+11. **Pitali smo Upravu kada će biti sapuna.** Odgovorili su da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. Naredni period je zgodan rok, jer nikad ne istekne.
+12. **Propisi za srednje škole imaju 103 stranice i nijednom ne spominju toalet-papir.** Zato tačno piše da kabinetu fizike treba šest vrsta termometara.
+13. **Školu je osnovao Kanton, pa bi Kanton trebao osigurati i novac za njen rad.** Pitali smo Ministarstvo koliko je novca škola dobila. Do objave teksta nisu odgovorili.
+14. **Jedan učenik pravi sapun iz hobija i ponudio je da ga donira školi.** To je zasad jedini prijedlog u kojem se spominje pravi sapun.
+15. **Škola bi ovo mogla riješiti dozatorima, papirom i jednom osobom koja ih puni.** Učenici mogu paziti da se sapun ne rasipa.
+16. **Cijeli tekst pročitajte na drugaperspektiva.org.**
+
+**Kritika**
+- Sad je jasno, ali se slajdovi 2 i 3 ponavljaju. Mogu biti jedan.
+- „Jednom smo našli“ nije tačno, šampon je našla prijateljica.
+- „Zbog toga 73 posto“ tvrdi više od ankete. Papir i sapun su najčešći razlozi, ali nisu jedini.
+- „…a harmonika od 5.000 KM da“ niko ne bi tako rekao.
+- 13 zvuči kao zakon, a 15 kao zapisnik.
+- Humor je skoro nestao.
+
+## Krug 3
+
+2. **Dvije godine obilazimo učeničke toalete i zapisujemo ima li u njima sapuna i papira.** Radimo to dva puta godišnje, svaki dan po sedmicu dana. Svaki put smo zapisali isto: nema.
+3. **Početkom decembra je u ženskom toaletu osvanuo šampon protiv peruti.** Ostavio ga je neko od učenika da imaju čime oprati ruke. Dobro se pjeni.
+4. **Profesori u svom toaletu ponekad imaju sapun. Mi nikad.** Škola, dakle, zna gdje se sapun kupuje.
+5. **U anketi je 90 posto učenika reklo da ove školske godine u toaletu nijednom nije našlo sapun.** Toalet-papir nije našlo 92 posto.
+6. **73 posto učenika iz ankete zato izbjegava školski toalet.** A u školi provedemo oko šest sati dnevno.
+7. **„Ne ulazim u WC bez da ponesem svoje maramice.“** Učenica Druge gimnazije, u našoj anketi
+8. **Pitali smo Upravu škole zašto sapuna nema. Prvi razlog koji navode su učenici.** Kažu da ga rasipaju. Mi ga za dvije godine nismo vidjeli ni na jednom umivaoniku, pa nam nije jasno kad ga stignu prosuti.
+9. **Drugi razlog koji navode je novac.** U planu nabavki nema ni sapuna ni toalet-papira, ali ima harmonika za 5.000 KM.
+10. **U Prvoj gimnaziji ima i sapuna i papira, iako ta škola ima manje novca.** Za materijal je u 2026. Prvoj predviđeno 25.900 KM, a Drugoj 67.300 KM.
+11. **Uprava kaže da se slaže s nama.** Napisali su da su sapun i papir „osnovne higijenske potrepštine koje bi učenicima trebale biti dostupne“. To bismo potpisali bez ijedne izmjene.
+12. **Pitali smo i kada će biti sapuna.** Kažu da bi „u narednom periodu trebalo razmotriti mogućnosti…“. Naredni period je zgodan rok, jer nikad ne istekne.
+13. **U propisima piše da kabinetu fizike treba šest vrsta termometara. Toalet-papir se ne spominje.** Propisi imaju 103 stranice.
+14. **Školu finansira Kanton, pa smo pitali i Ministarstvo. Nisu odgovorili.** Kanton je za materijal predvidio 8.300 KM, što je premalo.
+15. **U ženskom toaletu postoji kutija za besplatne uloške. Uglavnom je prazna.** Kanton ih od 2022. obezbjeđuje svim srednjim školama.
+16. **Jedan učenik pravi sapun iz hobija i ponudio je da ga pokloni školi.** To ne bi trebao biti njegov posao, ali boljeg prijedloga zasad nema.
+17. **Za šest toaleta trebaju dozatori, papir i neko ko će ih puniti.** U drugom polugodištu ponovo obilazimo toalete. Nadamo se da ćemo ovaj put imati šta zapisati.
+18. **Cijeli tekst pročitajte na drugaperspektiva.org.**
+
+**Kritika**
+- Humor se vratio i razumije se bez članka. „Kad ga stignu prosuti“ i „uglavnom je prazna“ ostaju.
+- Slajd 8 ima predug i nespretan naslov. Dovoljno je reći šta Uprava kaže.
+- „Mi nikad“: ko je „mi“? Čitalac ne zna da su to učenici.
+- „Da imaju čime oprati ruke“ je moja pretpostavka. U članku piše samo da sapuna nije bilo.
+- „Zato“ na slajdu 6 je opet jače od ankete.
+- „Imati šta zapisati“ se ne slaže sa slajdom 2, jer smo i dosad zapisivali: „nema“.
+- „Boljeg prijedloga nema“ je sud. U članku piše da je to jedini prijedlog sa stvarnim sapunom.
+
+## Krug 4
+
+2. **Dvije godine obilazimo učeničke toalete i zapisujemo ima li u njima sapuna i papira.** Svih šest obilazimo dva puta godišnje, po sedmicu dana. Dosad smo svaki put zapisali isto: nema.
+3. **Početkom decembra je u ženskom toaletu osvanuo šampon protiv peruti.** Ostavio ga je neko od učenika, jer sapuna nije bilo. Dobro se pjeni.
+4. **Profesori u svom toaletu ponekad imaju sapun. Učenici nikad.** Škola, dakle, zna gdje se sapun kupuje.
+5. **90 posto učenika ove školske godine u toaletu nijednom nije našlo sapun.** Tako su odgovorili u našoj anketi. Toalet-papir nije našlo 92 posto.
+6. **73 posto učenika izbjegava školski toalet.** Najčešće kažu da ga izbjegavaju jer nema papira i sapuna.
+7. **„Ne ulazim u WC bez da ponesem svoje maramice.“** Učenica Druge gimnazije, u našoj anketi
+8. **Uprava škole kaže da učenici rasipaju sapun.** Mi ga za dvije godine nismo vidjeli ni na jednom umivaoniku, pa nam nije jasno kad ga stignu prosuti.
+9. **Uprava kaže i da nema dovoljno novca.** U planu nabavki nema ni sapuna ni toalet-papira, ali ima harmonika za 5.000 KM.
+10. **Prva gimnazija ima manje novca od Druge, ali u toaletima ima i sapuna i papira.** Za materijal je u 2026. Prvoj predviđeno 25.900 KM, a Drugoj 67.300 KM.
+11. **I Uprava kaže da bi sapun i papir „učenicima trebale biti dostupne“.** To bismo potpisali bez ijedne izmjene.
+12. **Pitali smo Upravu kada će biti sapuna.** Odgovorili su da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. Naredni period je zgodan rok, jer nikad ne istekne.
+13. **Prema propisima, kabinet fizike treba imati šest vrsta termometara. Toalet-papir se ne spominje.** Standardi za srednje škole imaju 103 stranice.
+14. **Pitali smo i Ministarstvo obrazovanja, ali nam nisu odgovorili.** Kanton je Drugoj gimnaziji za sav materijal u 2026. predvidio 8.300 KM.
+15. **U ženskom toaletu postoji kutija za besplatne uloške. Uglavnom je prazna.** Kanton ih od 2022. obezbjeđuje učenicama svih srednjih škola.
+16. **Jedan učenik pravi sapun iz hobija i ponudio je da ga pokloni školi.** To ne bi trebao biti posao jednog učenika, ali je, koliko znamo, jedini prijedlog koji uključuje sapun.
+17. **Za šest toaleta trebaju dozatori, papir i neko ko će ih puniti.** U drugom polugodištu ponovo idemo u obilazak. Nadamo se da ćemo tada prvi put zapisati: ima.
+18. **Cijeli tekst pročitajte na drugaperspektiva.org.** U njemu piše i ko bi sapun trebao platiti.
+
+**Kritika (poređenje s člankom, red po red)**
+- 4: „Učenici nikad“ nije tačno. U anketi je trinaestoro reklo da je sapun našlo rijetko ili ponekad. Tačno je da ga *mi* nismo našli nijednom.
+- 6: fali „iz ankete“. Nismo pitali cijelu školu.
+- 9: ne znamo da sapuna u planu nema. Znamo da se ne spominje, jer za čišćenje piše 15.000 KM bez objašnjenja.
+- 11: „sapun i papir… trebale biti dostupne“ se gramatički ne slaže. Citat mora početi od „potrepštine“.
+- 14: „sav materijal“ nije tačno, jer ostatak škola plaća sama. Ne vidi se ni zašto pitamo baš Ministarstvo.
+- 16: druga rečenica je predugačka.
+- 18 slajdova je previše. Pet ih ide u rezervu.
+
+## Krug 5: konačno
+
+### Karusel (13 slajdova)
+
+1. **Učenici Druge gimnazije već dvije godine nemaju sapuna ni toalet-papira**
+
+2. **Dvije godine obilazimo učeničke toalete i zapisujemo ima li u njima sapuna i papira.**
+   Svih šest obilazimo dva puta godišnje, po sedmicu dana. Dosad smo svaki put zapisali isto: nema.
+
+3. **Početkom decembra je u ženskom toaletu osvanuo šampon protiv peruti.**
+   Ostavio ga je neko od učenika, jer sapuna nije bilo. Dobro se pjeni.
+
+4. **U toaletu za profesore sapuna ponekad ima. U učeničkim ga nismo našli nijednom.**
+   Škola, dakle, zna gdje se sapun kupuje.
+
+5. **90 posto učenika iz naše ankete ove školske godine u toaletu nijednom nije našlo sapun.**
+   Toalet-papir nije našlo 92 posto. Anketu je popunio 131 učenik.
+
+6. **73 posto njih izbjegava školski toalet.**
+   Najčešće kažu da je to zato što nema papira i sapuna.
+
+7. **Uprava škole kaže da učenici rasipaju sapun.**
+   Mi ga za dvije godine nismo vidjeli ni na jednom umivaoniku, pa nam nije jasno kad ga stignu prosuti.
+
+8. **Uprava kaže i da nema dovoljno novca.**
+   U školskom planu nabavki se ne spominju ni sapun ni toalet-papir, ali se spominje harmonika za 5.000 KM.
+   *Sitno:* Za čišćenje je planirano 15.000 KM, ali ne piše šta će se tačno kupiti. Planirano ne znači i kupljeno.
+
+9. **Prva gimnazija ima manje novca od Druge, ali u toaletima ima i sapuna i papira.**
+   Za materijal je u 2026. Prvoj predviđeno 25.900 KM, a Drugoj 67.300 KM.
+   *Sitno:* Od Kantona Druga dobija tri puta manje, a ostatak pokriva vlastitim prihodima. O toaletima nam je govorila učenica Prve gimnazije.
+
+10. **Pitali smo Upravu kada će biti sapuna.**
+    Odgovorili su da bi „u narednom periodu trebalo razmotriti mogućnosti unapređenja sistema snabdijevanja i kontrole potrošnje“. Naredni period je zgodan rok, jer nikad ne istekne.
+
+11. **Jedan učenik pravi sapun iz hobija i ponudio je da ga pokloni školi.**
+    Koliko znamo, to je zasad jedini prijedlog koji uključuje sapun.
+
+12. **U drugom polugodištu ponovo idemo u obilazak.**
+    Nadamo se da ćemo tada prvi put zapisati: ima.
+
+13. **Cijeli tekst pročitajte na drugaperspektiva.org.**
+    U njemu piše i ko bi sapun trebao platiti.
+
+### Rezerva
+
+- R1. **„Ne ulazim u WC bez da ponesem svoje maramice.“**
+  Učenica Druge gimnazije, u našoj anketi
+- R2. **U ženskom toaletu postoji kutija za besplatne uloške. Uglavnom je prazna.**
+  Kanton Sarajevo ih od 2022. obezbjeđuje učenicama svih srednjih škola.
+- R3. **Uprava kaže da su sapun i papir „osnovne higijenske potrepštine koje bi učenicima trebale biti dostupne“.**
+  To bismo potpisali bez ijedne izmjene.
+- R4. **Prema propisima, kabinet fizike treba imati šest vrsta termometara. Toalet-papir se ne spominje.**
+  Standardi za srednje škole imaju 103 stranice.
+- R5. **Osnivač škole je Kanton Sarajevo, pa smo pitali i Ministarstvo za odgoj i obrazovanje. Nisu nam odgovorili.**
+  Kanton je Drugoj za materijal u cijeloj 2026. predvidio 8.300 KM. Uprava je u pravu da to nije dovoljno.
